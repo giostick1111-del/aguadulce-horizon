@@ -222,3 +222,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios. Mirados 20261122-11 (3327,1957) y 20261126-2 (1544,2531): en (1544,2531) la acera sigue con entrantes de terreno junto a las esquinas y dos pasos de cebra muy juntos; sin arreglar.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 2-1, 5: 2-0).
 - Rendimiento (perf2, nr): 436 calls, 551 951 tris (antes 437 / 527 607; −0,2 % / +4,6 %).
+- Publicado: commit 6282411. El workflow «Publicar juego» (run 46225270877) terminó en success. Web publicada.
