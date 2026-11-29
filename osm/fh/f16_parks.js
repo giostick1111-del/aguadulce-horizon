@@ -3,19 +3,43 @@
 const PARKS=__PARKS__,PKD=__PKD__;
 function parksPaint(g){for(const [t,P] of PARKS){g.fillStyle=t.startsWith('playground')?'#d9c49a':'#5f9a45';g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0]*8,p[1]*8):g.moveTo(p[0]*8,p[1]*8));g.closePath();g.fill()}}
 function parkInfo(P){let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9,A=0;for(let i=0,j=P.length-1;i<P.length;j=i++){A+=P[j][0]*P[i][1]-P[i][0]*P[j][1];x0=Math.min(x0,P[i][0]);x1=Math.max(x1,P[i][0]);z0=Math.min(z0,P[i][1]);z1=Math.max(z1,P[i][1])}return{x0,z0,x1,z1,A:Math.abs(A)/2}}
+/* césped de OSM (isletas, jardines) que pisa la calzada: se recorta con una rejilla fina por la curva de nivel
+   f = min(distancia con signo al polígono, distancia al borde de la calzada - margen); el bordillo va por el corte.
+   Antes el polígono de OSM se pintaba entero y la calzada (más ancha que la real) quedaba tapada por el césped */
+function carriageD(x,z){let m=1e9;for(const rp of roadsNear(x,z)){if(rp.cls>5||rp.st)continue;const d=distToRoad(rp,x,z)-rp.hw-(rp.cls===0?1:0);if(d<m)m=d}return m}
+function parkClip(P){const M=.4;let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}
+  let hit=false;for(let i=0;i<P.length&&!hit;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<=L;t+=1){const x=a[0]+(b[0]-a[0])*t/(L||1),z=a[1]+(b[1]-a[1])*t/(L||1);if(carriageD(x,z)<M){hit=true;break}}}
+  if(!hit)for(let x=x0;x<=x1&&!hit;x+=1.5)for(let z=z0;z<=z1;z+=1.5)if(inPoly(P,x,z)&&carriageD(x,z)<M){hit=true;break}
+  if(!hit)return null;
+  const A=(x1-x0)*(z1-z0),c=Math.max(.75,Math.sqrt(A)/45);x0-=c;z0-=c;x1+=c;z1+=c;const nx=Math.ceil((x1-x0)/c),nz=Math.ceil((z1-z0)/c);
+  const sdP=(x,z)=>{let m=1e9;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];const d=distSeg(x,z,a[0],a[1],b[0],b[1]);if(d<m)m=d}return inPoly(P,x,z)?m:-m};
+  const F=new Float32Array((nx+1)*(nz+1));for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*c,z=z0+j*c;const a=sdP(x,z);F[j*(nx+1)+i]=a<-2*c?a:Math.min(a,carriageD(x,z)-M)}
+  return{x0,z0,c,nx,nz,F}}
+function parkClipEmit(cl,B,CU,us){const{x0,z0,c,nx,nz,F}=cl;const V=(i,j)=>[x0+i*c,z0+j*c,F[j*(nx+1)+i]];
+  const put=(pts)=>{const v=B.p.length/3;for(const p of pts){B.p.push(p[0],0,p[1]);B.u.push(p[0]/us,p[1]/us)}for(let k=1;k<pts.length-1;k++)B.i.push(v,v+k,v+k+1)};
+  const lerp=(a,b)=>{const t=a[2]/(a[2]-b[2]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
+  const curb=(a,b)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1])<.02)return;const ha=H(a[0],a[1]),hb=H(b[0],b[1]),v=CU.p.length/3;CU.p.push(a[0],ha-.05,a[1],b[0],hb-.05,b[1],b[0],hb+.2,b[1],a[0],ha+.2,a[1]);CU.i.push(v,v+1,v+2,v,v+2,v+3)};
+  const full=(i,j)=>F[j*(nx+1)+i]>=0&&F[j*(nx+1)+i+1]>=0&&F[(j+1)*(nx+1)+i]>=0&&F[(j+1)*(nx+1)+i+1]>=0,run=Math.max(1,Math.round(6/c));
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+    // celdas enteras dentro: se juntan en tiras de hasta ~6 m (menos triángulos)
+    if(full(i,j)){let e=i+1;while(e<nx&&e-i<run&&full(e,j))e++;put([V(i,j),V(e,j),V(e,j+1),V(i,j+1)]);i=e-1;continue}
+    const q=[V(i,j),V(i+1,j),V(i+1,j+1),V(i,j+1)];
+    for(const T of [[q[0],q[1],q[2]],[q[0],q[2],q[3]]]){const ins=T.map(p=>p[2]>=0),ni=ins.filter(Boolean).length;if(!ni)continue;if(ni===3){put(T);continue}
+      // recorte del triángulo por f=0 (los puntos del corte son iguales desde los dos triángulos vecinos)
+      const out=[],cut=[];for(let k=0;k<3;k++){const a=T[k],b=T[(k+1)%3];if(ins[k])out.push(a);if(ins[k]!==ins[(k+1)%3]){const p=lerp(a,b);out.push(p);cut.push(p)}}put(out);if(cut.length===2)curb(cut[0],cut[1])}}}
 function buildParks(){const vc=new THREE.MeshLambertMaterial({vertexColors:true});const G={p:[],u:[],i:[]},PA={p:[],u:[],i:[]},CU={p:[],i:[]};
-  const trees=[],palms=[],benches=[],lamps=[],swings=[],slides=[],bins=[];const R=lcg(31337);let n=0;
+  const trees=[],palms=[],benches=[],lamps=[],swings=[],slides=[],bins=[];const R=lcg(31337);let n=0;let nClip=0;
   const tri=(B,pts,y,us)=>{let t=null;try{t=THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(p[0],p[1])),[])}catch(e){}if(!t)return;const v=B.p.length/3;for(const p of pts){B.p.push(p[0],y,p[1]);B.u.push(p[0]/us,p[1]/us)}for(const q of t)B.i.push(v+q[0],v+q[1],v+q[2])};
   for(const [tag,P0] of PARKS){const P=P0.slice();if(P.length>3&&P[0][0]===P[P.length-1][0]&&P[0][1]===P[P.length-1][1])P.pop();if(P.length<3)continue;const inf=parkInfo(P);if(inf.A<25)continue;
     const play=tag.startsWith('playground'),green=!play;n++;
     // césped (o arena del parque infantil) con bordillo perimetral; se apoya en el terreno vértice a vértice
-    const B=play?PA:G;tri(B,P,0,play?2:3);
-    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const ha=H(a[0],a[1]),hb=H(b[0],b[1]),v=CU.p.length/3;CU.p.push(a[0],ha-.05,a[1],b[0],hb-.05,b[1],b[0],hb+.2,b[1],a[0],ha+.2,a[1]);CU.i.push(v,v+1,v+2,v,v+2,v+3)}
+    const B=play?PA:G;const cl=parkClip(P);if(cl){nClip++;parkClipEmit(cl,B,CU,play?2:3)}else{tri(B,P,0,play?2:3);
+    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const ha=H(a[0],a[1]),hb=H(b[0],b[1]),v=CU.p.length/3;CU.p.push(a[0],ha-.05,a[1],b[0],hb-.05,b[1],b[0],hb+.2,b[1],a[0],ha+.2,a[1]);CU.i.push(v,v+1,v+2,v,v+2,v+3)}}
     const inside=(x,z)=>{if(!inPoly(P,x,z)||blockedAt(x,z,1)||!roadFree(x,z,1.2))return false;for(const rp of walkNear(x,z))if(distToRoad(rp,x,z)<rp.hw+1.5)return false;return true};
     // caminos: un paseo central a lo largo del eje largo y otro transversal en los parques grandes
     if(green&&inf.A>600){let best=0,ux=1,uz=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L>best){best=L;ux=(b[0]-a[0])/L;uz=(b[1]-a[1])/L}}
-      const cx=(inf.x0+inf.x1)/2,cz=(inf.z0+inf.z1)/2;for(const [dx,dz] of inf.A>2500?[[ux,uz],[-uz,ux]]:[[ux,uz]]){const seg=[];for(let s=-200;s<=200;s+=2){const x=cx+dx*s,z=cz+dz*s;if(inPoly(P,x,z))seg.push([x,z])}if(seg.length<3)continue;
-        const nx=-dz,nz=dx,w=1.4;for(let k=0;k<seg.length-1;k++){const a=seg[k],b=seg[k+1];const v=PA.p.length/3;PA.p.push(a[0]+nx*w,0,a[1]+nz*w,a[0]-nx*w,0,a[1]-nz*w,b[0]+nx*w,0,b[1]+nz*w,b[0]-nx*w,0,b[1]-nz*w);PA.u.push(0,k,1,k,0,k+1,1,k+1);PA.i.push(v,v+1,v+2,v+1,v+3,v+2)
+      const cx=(inf.x0+inf.x1)/2,cz=(inf.z0+inf.z1)/2;for(const [dx,dz] of inf.A>2500?[[ux,uz],[-uz,ux]]:[[ux,uz]]){const seg=[];for(let s=-200;s<=200;s+=2){const x=cx+dx*s,z=cz+dz*s;if(inPoly(P,x,z)&&carriageD(x,z)>1.8)seg.push([x,z])}if(seg.length<3)continue;
+        const nx=-dz,nz=dx,w=1.4;for(let k=0;k<seg.length-1;k++){const a=seg[k],b=seg[k+1];if(Math.hypot(b[0]-a[0],b[1]-a[1])>2.5)continue;const v=PA.p.length/3;PA.p.push(a[0]+nx*w,0,a[1]+nz*w,a[0]-nx*w,0,a[1]-nz*w,b[0]+nx*w,0,b[1]+nz*w,b[0]-nx*w,0,b[1]-nz*w);PA.u.push(0,k,1,k,0,k+1,1,k+1);PA.i.push(v,v+1,v+2,v+1,v+3,v+2)
           if(k%6===3){for(const s of [-1,1]){const x=a[0]+nx*s*2.3,z=a[1]+nz*s*2.3;if(!blockedAt(x,z,.4))benches.push([x,H(x,z)+.15,z,Math.atan2(-nx*s,-nz*s)])}}
           if(k%10===0){const x=a[0]+nx*2.4,z=a[1]+nz*2.4;if(!blockedAt(x,z,.4))lamps.push([x,H(x,z)+.15,z,0])}
           if(k%14===7){const x=a[0]-nx*2.4,z=a[1]-nz*2.4;if(!blockedAt(x,z,.4))bins.push([x,H(x,z)+.15,z,0])}}}}
@@ -29,7 +53,7 @@ function buildParks(){const vc=new THREE.MeshLambertMaterial({vertexColors:true}
   const mesh=(B,mat,dy,ord)=>{if(!B.i.length)return;for(let i=0;i<B.p.length;i+=3)B.p[i+1]=H(B.p[i],B.p[i+2])+dy;OVL.push({p:B.p,i:B.i});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));if(B.u)g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));g.setIndex(B.i);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=HQ;m.renderOrder=ord;scene.add(m)};
   if(!TX.grassP)TX.grassP=tileTex(128,128,(g,w,h)=>{g.fillStyle='#5b8f3c';g.fillRect(0,0,w,h);for(let i=0;i<4000;i++){const v=Math.random();g.fillStyle=v<.5?`rgba(25,55,10,${Math.random()*.3})`:`rgba(170,215,110,${Math.random()*.25})`;g.fillRect(Math.random()*w,Math.random()*h,1,2+Math.random()*2)}});
   if(!TX.albero)TX.albero=tileTex(128,128,(g,w,h)=>{g.fillStyle='#d8c08e';g.fillRect(0,0,w,h);noise(g,0,0,w,h,5000,.18)});
-  mesh(G,roadMat({map:TX.grassP,depthWrite:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),.16,6);mesh(PA,roadMat({map:TX.albero,depthWrite:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.18,7);
+  console.log('env parques recortados',nClip);mesh(G,roadMat({map:TX.grassP,depthWrite:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),.16,6);mesh(PA,roadMat({map:TX.albero,depthWrite:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.18,7);
   if(CU.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(CU.p,3));g.setIndex(CU.i);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xd6d2c8,side:THREE.DoubleSide}));m.receiveShadow=HQ;scene.add(m)}
   if(trees.length)instanced(mergeParts([[cylG(.14,.22,2.6,6),0,1.3,0,0,0,0,1,1,1,'#6b4a2f'],[new THREE.IcosahedronGeometry(1.7,1),0,3.5,0,0,0,0,1,.85,1,'#4c7d35'],[new THREE.IcosahedronGeometry(1.1,1),.9,3.1,.4,0,0,0,1,1,1,'#5a8f3d']]),vc,trees);
   if(palms.length)instanced(palmGeo(),new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),palms);

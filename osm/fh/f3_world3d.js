@@ -239,12 +239,14 @@ function buildRoundabouts(){const segs=WD.roads.filter(r=>r[4]===2&&r[0]<=5);con
     let dev=0,rmin=1e9;for(const p of pts){const d=Math.hypot(p[0]-cx,p[1]-cz);dev=Math.max(dev,Math.abs(d-R));rmin=Math.min(rmin,d)}if(dev>R*.2||R<6)continue;
     const ri=rmin-w/2-.9;if(ri<2)continue;ISLANDS.push([cx,cz,ri]);const hc=H(cx,cz);
     const N=28,ring=[];for(let k=0;k<N;k++){const a=k/N*TAU;ring.push([cx+Math.cos(a)*ri,cz+Math.sin(a)*ri])}
-    const top=hc+.28;const v0=G.p.length/3,A=cellUV(CELL.PLAIN);
-    G.p.push(cx,top,cz);G.n.push(0,1,0);G.c.push(.42,.62,.3);G.u.push(0,0);G.a.push(A[0],A[1],A[2],A[3]);
-    for(const p of ring){G.p.push(p[0],top,p[1]);G.n.push(0,1,0);G.c.push(.42,.62,.3);G.u.push(0,0);G.a.push(A[0],A[1],A[2],A[3])}
+    // césped de la isleta en anillos que siguen el terreno (antes era un disco plano a la cota del centro y el terreno asomaba por encima en las glorietas en ladera)
+    const NR=Math.max(2,Math.ceil(ri/2.5)),A=cellUV(CELL.PLAIN),hp=(x,z)=>{let h=H(x,z);for(const [ox,oz] of [[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]])h=Math.max(h,H(x+ox,z+oz)-.15);return h+.28};
+    const v0=G.p.length/3;G.p.push(cx,hp(cx,cz),cz);G.n.push(0,1,0);G.c.push(.42,.62,.3);G.u.push(0,0);G.a.push(A[0],A[1],A[2],A[3]);
+    for(let r=1;r<=NR;r++){const rr=ri*r/NR;for(let k=0;k<N;k++){const a=k/N*TAU,x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;G.p.push(x,hp(x,z),z);G.n.push(0,1,0);G.c.push(.42,.62,.3);G.u.push(0,0);G.a.push(A[0],A[1],A[2],A[3])}}
     for(let k=0;k<N;k++)G.i.push(v0,v0+1+k,v0+1+(k+1)%N);
-    for(let k=0;k<N;k++){const a=ring[k],b=ring[(k+1)%N];quad(G,[a[0],H(a[0],a[1])-.2,a[1],b[0],H(b[0],b[1])-.2,b[1],b[0],top,b[1],a[0],top,a[1]],(a[0]+b[0])/2-cx,0,(a[1]+b[1])/2-cz,col,[0,0,1,0,1,.15,0,.15],CELL.PLAIN,false)}
-    const np=ri>7?5:ri>4?3:1;for(let k=0;k<np;k++){const a=k/np*TAU+.4,d=np>1?ri*.45:0;palms.push([cx+Math.cos(a)*d,top,cz+Math.sin(a)*d,Math.random()*TAU,1+Math.random()*.25])}}
+    for(let r=1;r<NR;r++){const b0=v0+1+(r-1)*N,b1=v0+1+r*N;for(let k=0;k<N;k++){const k1=(k+1)%N;G.i.push(b0+k,b1+k,b1+k1,b0+k,b1+k1,b0+k1)}}
+    for(let k=0;k<N;k++){const a=ring[k],b=ring[(k+1)%N];quad(G,[a[0],H(a[0],a[1])-.2,a[1],b[0],H(b[0],b[1])-.2,b[1],b[0],hp(b[0],b[1]),b[1],a[0],hp(a[0],a[1]),a[1]],(a[0]+b[0])/2-cx,0,(a[1]+b[1])/2-cz,col,[0,0,1,0,1,.15,0,.15],CELL.PLAIN,false)}
+    const np=ri>7?5:ri>4?3:1;for(let k=0;k<np;k++){const a=k/np*TAU+.4,d=np>1?ri*.45:0,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;palms.push([x,hp(x,z),z,Math.random()*TAU,1+Math.random()*.25])}}
   if(G.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(G.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(G.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(G.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(G.u,2));g.setAttribute('atl',new THREE.Float32BufferAttribute(G.a,4));g.setIndex(G.i);g.computeBoundingSphere();
     const m=new THREE.Mesh(g,atlasMat(TX.atlas,renderer.capabilities.isWebGL2));m.receiveShadow=HQ;scene.add(m)}
   window.__islandPalms=palms}
@@ -495,12 +497,16 @@ function buildMedians(){const OW=ROADPATHS.map((r,i)=>Object.assign(r,{idx:i})).
       const side=distToRoad(best,sx,sz)<distToRoad(best,tx,tz)?1:-1;const cx=mx+nx*side*(A.hw+gap/2),cz=mz+nz*side*(A.hw+gap/2);
       // no cortar calles transversales
       let cross=false;for(const rp of roadsNear(cx,cz)){if(rp===A||rp===best)continue;if(distToRoad(rp,cx,cz)<rp.hw+gap/2+1.5){cross=true;break}}if(cross){flush();continue}
-      run.push([cx,cz,Math.max(.4,gap/2-.15),acc])}
+      // la isleta nunca pisa una calzada (la propia, la de enfrente, la glorieta o un ramal): se estrecha y, si no cabe, se corta
+      if(carriageD(cx,cz)<.5){flush();continue}let w=Math.max(.4,gap/2-.15);for(let it=0;it<8;it++){let dm=1e9;for(const s of [1,-1]){const d=carriageD(cx+nx*w*s,cz+nz*w*s);if(d<dm)dm=d}if(dm>=.3)break;w-=(.3-dm)+.05}
+      if(w<.4){flush();continue}run.push([cx,cz,w,acc])}
     flush()}
   rbMesh(top,roadMat({map:TX.walk,depthWrite:true}),.25,6);if(!TX.grassM)TX.grassM=tileTex(128,128,(g,w,h)=>{g.fillStyle='#5f8a3a';g.fillRect(0,0,w,h);for(let i=0;i<3500;i++){const v=Math.random();g.fillStyle=v<.5?`rgba(30,60,10,${Math.random()*.3})`:`rgba(170,210,110,${Math.random()*.25})`;g.fillRect(Math.random()*w,Math.random()*h,1,2+Math.random()*2)}});rbMesh(grass,roadMat({map:TX.grassM,depthWrite:true}),.25,6);
   if(curbs.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(curbs.p,3));g.setIndex(curbs.i);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}));m.receiveShadow=HQ;scene.add(m)}
   MEDPALMS=palms;return n}
 let MEDPALMS=[];
 function distToRoad(r,x,z){const P=r.P;let m=1e9;for(let i=0;i<P.length-2;i+=2){const d=distSeg(x,z,P[i],P[i+1],P[i+2],P[i+3]);if(d<m)m=d}return m}
-let _RN=null;function roadsNear(x,z){if(!_RN){_RN=new Map();for(const rp of ROADPATHS){if(rp.cls>5)continue;const P=rp.P,seen=new Set();for(let i=0;i<P.length;i+=2){const k=Math.floor(P[i+1]/40)*1000+Math.floor(P[i]/40);if(seen.has(k))continue;seen.add(k);(_RN.get(k)||_RN.set(k,[]).get(k)).push(rp)}}}
+/* índice espacial de calles: incremental. Antes se creaba una sola vez en la primera llamada (en mitad de buildRoads, con solo 7 calles
+   cargadas) y todas las comprobaciones «¿pisa otra calzada?» (aceras, pasos de cebra, isletas) veían el mapa casi vacío */
+let _RN=null,_RNn=0;function roadsNear(x,z){if(!_RN)_RN=new Map();if(_RNn<ROADPATHS.length){for(;_RNn<ROADPATHS.length;_RNn++){const rp=ROADPATHS[_RNn];if(rp.cls>5)continue;const P=rp.P,seen=new Set();for(let i=0;i<P.length;i+=2){const k=Math.floor(P[i+1]/40)*1000+Math.floor(P[i]/40);if(seen.has(k))continue;seen.add(k);(_RN.get(k)||_RN.set(k,[]).get(k)).push(rp)}}}
   const o=new Set(),gx=Math.floor(x/40),gz=Math.floor(z/40);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const l=_RN.get((gz+a)*1000+gx+b);if(l)for(const r of l)o.add(r)}return o}
