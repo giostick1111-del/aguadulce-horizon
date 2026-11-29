@@ -200,3 +200,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego, con goles.
 - Rendimiento (perf2, nr): 437 calls, 527 607 tris (antes 436 / 521 219; +0,2 % / +1,2 %).
 - Publicado: commit b9743b3. El workflow «Publicar juego» (run 46107976775) terminó en success. Web publicada.
+
+## 2026-11-29 — Inspector (semilla 333)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos en la cola (19 en total):
+  - 20261129-1 (3695,1478): cruce de Calle Lago de la Encina con Calle Baqueira Beret; franja de césped de mediana plana sobre el asfalto que atraviesa el cruce y dos pasos de cebra.
+  - 20261129-2 (722,1269): rotonda de la Carretera de Aguadulce a Alicún; césped de jardín sobre la calzada de entrada (hasta el paso de cebra) y cuadrado de terreno levantado en la isleta central.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m; ninguno >2,5 m), todos ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. A ras de suelo: (2065,761) escalón 132→134,4 m, (3502,1525), (4451,1747) caída 25,8→23,7 m siguen igual; Calle de Virginia (2369,1490) y Puerto de Piqueras (3421,1507) cuesta normal.
+- Motos 5–8 en Calle Suspiro del Moro (2150,2784), vista normal y vista interior (camMode 2), y la 7 conduciendo en interior por Calle Benavente (23 km/h, sobre el suelo): bien las 4.
+- Revisado: el contador `bins` (65, de Mapillary) no se dibuja; no hay papeleras en el mapa.
+- Rendimiento (inspector, sin reportes): 467 calls, 563 905 tris, 195 texturas, 1965 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (7: 3-0, 5: 5-2; el de 11 iba 0-0 a los 194 s).

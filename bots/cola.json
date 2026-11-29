@@ -118,6 +118,24 @@
   "prioridad": 2
  },
  {
+  "id": "20261129-1",
+  "origen": "visual",
+  "tipo": "mediana_sobre_calzada",
+  "x": 3695,
+  "z": 1478,
+  "cam": [
+   3688,
+   95.5,
+   1490,
+   3710,
+   93,
+   1460
+  ],
+  "detalle": "Cruce de Calle Lago de la Encina con Calle Baqueira Beret (zona Oscar Esplá, ladera norte): una franja verde de césped de mediana (isleta) está pintada plana sobre el asfalto, en cuña, y atraviesa el cruce y dos pasos de cebra (se ve encima de las rayas blancas). Desde arriba sigue ~60 m en diagonal por la calzada. Una isleta debería quedar entre los dos sentidos, con bordillo, y cortarse antes de los pasos de cebra y del cruce. Revisar `medians` (env medians 27).",
+  "reporte": null,
+  "prioridad": 2
+ },
+ {
   "id": "20261122-8",
   "origen": "auto",
   "tipo": "coche_en_el_aire",
@@ -191,6 +209,24 @@
   "z": 3395,
   "cam": null,
   "detalle": "Calle Ribadelago: la fachada de la derecha está pegada al bordillo; la acera de ese lado queda en unos 0,5 m mientras la de la izquierda es normal. Posible efecto del recorte roadBldFix (vértices a media anchura + 1 m, sin contar la acera). | 2026-11-27 Mecánico: no es el recorte roadBldFix (ningún edificio de Calle Ribadelago se recortó): las fachadas del Catastro están a 4,3–4,7 m del eje de OSM (x 587–628) y la calzada mide 7,6 m, así que entre fachadas solo quedan ~2,4 m para las dos aceras. Haría falta estrechar la calzada donde las fachadas están cerca; sin arreglar.",
+  "reporte": null,
+  "prioridad": 3
+ },
+ {
+  "id": "20261129-2",
+  "origen": "visual",
+  "tipo": "cesped_sobre_calzada",
+  "x": 722,
+  "z": 1269,
+  "cam": [
+   692,
+   151,
+   1299,
+   722,
+   116,
+   1269
+  ],
+  "detalle": "Rotonda de la Carretera de Aguadulce a Alicún junto a la Autovía del Mediterráneo: un polígono de césped claro (parque/jardín) tapa parte de la calzada de entrada a la rotonda y llega hasta el paso de cebra (a ras de suelo, el césped corta la calzada en cuña). Además, dentro de la isleta central hay un cuadrado de terreno con textura de ortofoto levantado sobre el césped de la isleta. Ninguno debería estar sobre el asfalto ni sobresalir.",
   "reporte": null,
   "prioridad": 3
  }
