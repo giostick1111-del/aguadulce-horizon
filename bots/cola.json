@@ -193,5 +193,20 @@
   "detalle": "Calle Ribadelago: la fachada de la derecha está pegada al bordillo; la acera de ese lado queda en unos 0,5 m mientras la de la izquierda es normal. Posible efecto del recorte roadBldFix (vértices a media anchura + 1 m, sin contar la acera). | 2026-11-27 Mecánico: no es el recorte roadBldFix (ningún edificio de Calle Ribadelago se recortó): las fachadas del Catastro están a 4,3–4,7 m del eje de OSM (x 587–628) y la calzada mide 7,6 m, así que entre fachadas solo quedan ~2,4 m para las dos aceras. Haría falta estrechar la calzada donde las fachadas están cerca; sin arreglar.",
   "reporte": null,
   "prioridad": 3
+ },
+ {
+  "id": "20261130-1",
+  "origen": "visual",
+  "tipo": "acera_terreno",
+  "x": 785,
+  "z": 2675,
+  "cam": [
+   804,
+   59,
+   2677
+  ],
+  "detalle": "Glorieta de Calle Numancia / Calle Eucaliptos (junto a la salida «Bajada de Alicún»): los extremos de acera de la isleta y del tramo que llega a la glorieta acaban en losas sueltas levantadas ~0,3-0,5 m sobre la arena y el césped, con el canto vertical a la vista (se ven como plataformas posadas, no como acera unida al terreno). Capturas sw7, c7a, c7b.",
+  "reporte": null,
+  "prioridad": 3
  }
 ]

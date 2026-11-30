@@ -223,3 +223,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 2-1, 5: 2-0).
 - Rendimiento (perf2, nr): 436 calls, 551 951 tris (antes 437 / 527 607; −0,2 % / +4,6 %).
 - Publicado: commit 6282411. El workflow «Publicar juego» (run 46225270877) terminó en success. Web publicada.
+
+## 2026-11-30 — Inspector (semilla 334)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 1 fallo nuevo en la cola (18 en total):
+  - 20261130-1 (785,2675): glorieta de Calle Numancia / Calle Eucaliptos; extremos de acera como losas levantadas ~0,3–0,5 m sobre la arena/césped con el canto a la vista (prioridad 3).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m; ninguno >2,5 m), todos ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. A ras de suelo: (2065,761) escalón 132→134,4 m, (3502,1525) y (3421,1507) cuesta entre bloques, (4451,1747) caída 26,0→23,7 m siguen igual; Calle de Virginia (2369,1490) cuesta normal.
+- Revisado y NO es fallo: en sw5 (Calle Mercado, 942,2832) y sw9 (Calle Bronce, 3458,1552) media imagen es una fachada vista de cerca porque la cámara de la captura va 4 m a un lado del eje y en calles estrechas queda pegada/dentro del bloque. En (4335,1882) (varadero del puerto) los cascos de barcos en tierra y la roca son correctos; el cilindro rosa es la salida del circuito.
+- Motos 5–8 en Calle Castilla (2019,2279), vista normal y vista interior (camMode 2), y la 8 conduciendo en interior (26 km/h, sobre el suelo): bien las 4.
+- Rendimiento (inspector, sin reportes): 456 calls, 641 420 tris, 199 texturas, 2023 geometrías (ayer 467 / 563 905: +14 % tris, ojo).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (7: 3-2, 5: 3-1; el de 11 iba 0-0 a los 194 s).
