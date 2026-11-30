@@ -193,36 +193,39 @@ function buildRoads(){
   const inB=(x,z)=>{const l=GBL[Math.floor(z/GC)*GWc+Math.floor(x/GC)];if(!l)return false;for(const b of l){if(b.kind===6||x<b.x0||x>b.x1||z<b.z0||z>b.z1)continue;if(pipf(x,z,b.p))return true}return false};
   const urban=(x,z)=>{const gx=Math.floor(x/GC),gz=Math.floor(z/GC),R=Math.ceil(30/GC);for(let a=-R;a<=R;a++)for(let c=-R;c<=R;c++){const l=GBL[(gz+a)*GWc+gx+c];if(!l)continue;for(const b of l)if(b.kind!==6&&x>b.x0-30&&x<b.x1+30&&z>b.z0-30&&z<b.z1+30)return true}return false};
   const offRoad=(q,x,z,m)=>{for(const rp of roadsNear(x,z)){if(rp===q.rp||rp.cls>5||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+m)return false}return true};
-  let wkN=0;
+  let wkN=0,wkDrop=0;
   for(const q of WALKQ){const P=q.PW,n=P.length/2;const T=[];for(let i=0;i<n;i++){const i0=Math.max(0,i-1),i1=Math.min(n-1,i+1);let tx=P[i1*2]-P[i0*2],tz=P[i1*2+1]-P[i0*2+1];const L=Math.hypot(tx,tz)||1;T.push(-tz/L,tx/L)}
-    for(const sd of [1,-1]){let run=[],ry=[],rw=[];
+    for(const sd of [1,-1]){let run=[],ry=[],rw=[],rb=0,rf=[];
       // anchura en cada vértice
-      const W=new Array(n).fill(0);for(let i=0;i<n;i++){const nx=T[i*2]*sd,nz=T[i*2+1]*sd,ex=P[i*2]+nx*q.hw,ez=P[i*2+1]+nz*q.hw;
-        if(!urban(ex,ez)){W[i]=0;continue}let w=3;for(let t=.6;t<=7;t+=.4){const x=ex+nx*t,z=ez+nz*t;if(inB(x,z)){w=Math.max(1.2,t-.35);break}if(t>=1.2&&!offRoad(q,x,z,.2)){w=Math.max(1.2,t-.5);break}if(t>3&&w===3&&t>3.2)break}
+      const W=new Array(n).fill(0),WB=new Array(n).fill(0);for(let i=0;i<n;i++){const nx=T[i*2]*sd,nz=T[i*2+1]*sd,ex=P[i*2]+nx*q.hw,ez=P[i*2+1]+nz*q.hw;
+        if(!urban(ex,ez)){W[i]=0;continue}let w=3;for(let t=.6;t<=7;t+=.4){const x=ex+nx*t,z=ez+nz*t;if(inB(x,z)){w=Math.max(1.2,t-.35);WB[i]=1;break}if(t>=1.2&&!offRoad(q,x,z,.2)){w=Math.max(1.2,t-.5);break}if(t>3&&w===3&&t>3.2)break}
         // si no hay fachada a menos de 7 m se deja en 3 m, pero se mira si la fachada está justo detrás (para no dejar una franja de tierra de 1-2 m)
-        if(w===3){for(let t=3.4;t<=7;t+=.4){const x=ex+nx*t,z=ez+nz*t;if(inB(x,z)){w=t-.35;break}if(!offRoad(q,x,z,.2))break}}
+        if(w===3){for(let t=3.4;t<=7;t+=.4){const x=ex+nx*t,z=ez+nz*t;if(inB(x,z)){w=t-.35;WB[i]=1;break}if(!offRoad(q,x,z,.2))break}}
         W[i]=w}
       // suavizado: mínimo local de 3 (evita picos en los callejones) y media
       const W2=W.map((v,i)=>v===0?0:Math.min(v,W[i-1]||v,W[i+1]||v));for(let i=1;i<n-1;i++)if(W2[i]&&W2[i-1]&&W2[i+1])W[i]=(W2[i-1]+W2[i]*2+W2[i+1])/4;else W[i]=W2[i];
-      const flush=()=>{if(run.length>=4){const m=run.length/2,b=walk.p.length/3;if(!walk.yc)walk.yc=new Array(b).fill(NaN);while(walk.yc.length<b)walk.yc.push(NaN);let acc=0;
+      const flush=()=>{let rl=0;for(let k=2;k<run.length;k+=2)rl+=Math.hypot(run[k]-run[k-2],run[k+1]-run[k-1]);
+        // trozos sueltos: tramo de menos de 6 m sin fachada detrás -> no se pone (quedaba como losa posada sobre la tierra)
+        if(run.length>=4&&rl<6&&!rb){wkDrop++;run=[];ry=[];rw=[];rb=0;rf=[];return}
+        if(run.length>=4){const m=run.length/2,b=walk.p.length/3;if(!walk.yc)walk.yc=new Array(b).fill(NaN);while(walk.yc.length<b)walk.yc.push(NaN);let acc=0;
           for(let k=0;k<m;k++){const x=run[k*2],z=run[k*2+1];if(k)acc+=Math.hypot(x-run[k*2-2],z-run[k*2-1]);const i0=Math.max(0,k-1),i1=Math.min(m-1,k+1);let tx=run[i1*2]-run[i0*2],tz=run[i1*2+1]-run[i0*2+1];const L=Math.hypot(tx,tz)||1;const nx=-tz/L*sd,nz=tx/L*sd;
             const a=q.hw,c=q.hw+rw[k];const yc=q.yc?ry[k]:NaN;const v0=sd>0?c:a,v1=sd>0?a:c;
-            walk.p.push(x+nx*v0,0,z+nz*v0,x+nx*v1,0,z+nz*v1);walk.u.push(v0*sd/2,acc/2,v1*sd/2,acc/2);walk.yc.push(yc,yc);if(k){const t=b+(k-1)*2;walk.i.push(t,t+1,t+2,t+1,t+3,t+2)}
+            walk.p.push(x+nx*v0,0,z+nz*v0,x+nx*v1,0,z+nz*v1);walk.u.push(v0*sd/2,acc/2,v1*sd/2,acc/2);const yo=rf[k]?yc:NaN;if(sd>0)walk.yc.push(yo,yc);else walk.yc.push(yc,yo);if(k){const t=b+(k-1)*2;walk.i.push(t,t+1,t+2,t+1,t+3,t+2)}
             // canto exterior de la acera (escalón hacia el solar o la tierra)
             if(k){const px=run[k*2-2],pz=run[k*2-1];const pk=k-1,pi0=Math.max(0,pk-1),pi1=Math.min(m-1,pk+1);let ux=run[pi1*2]-run[pi0*2],uz=run[pi1*2+1]-run[pi0*2+1];const Lu=Math.hypot(ux,uz)||1;const qnx=-uz/Lu*sd,qnz=ux/Lu*sd;
-              const x0=px+qnx*(q.hw+rw[pk]),z0=pz+qnz*(q.hw+rw[pk]),x1=x+nx*c,z1=z+nz*c;const dc=v=>v>5e3?v-1e4:v,ya=q.yc?dc(ry[pk]):null,yb=q.yc?dc(ry[k]):null;const vv=curbs.p.length/3;
+              const x0=px+qnx*(q.hw+rw[pk]),z0=pz+qnz*(q.hw+rw[pk]),x1=x+nx*c,z1=z+nz*c;const dc=v=>v>5e3?v-1e4:v,ya=q.yc&&rf[pk]?dc(ry[pk]):null,yb=q.yc&&rf[k]?dc(ry[k]):null;const vv=curbs.p.length/3;
               curbs.p.push(x0,H(x0,z0)-.08,z0,x1,H(x1,z1)-.08,z1,x1,surfY(x1,z1,yb,.17)+.004,z1,x0,surfY(x0,z0,ya,.17)+.004,z0);curbs.i.push(vv,vv+1,vv+2,vv,vv+2,vv+3)}}
           wkN+=m;
           // bordillo: solo donde hay acera, desde el borde de la calzada hasta el nivel de la acera
           for(let k=0;k<run.length/2-1;k++){const ax=run[k*2],az=run[k*2+1],bx=run[k*2+2],bz=run[k*2+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L,nz=(bx-ax)/L,off=sd*(q.hw+.02);
             const x0=ax+nx*off,z0=az+nz*off,x1=bx+nx*off,z1=bz+nz*off;const ya=q.yc?(ry[k]>5e3?ry[k]-1e4:ry[k]):null,yb=q.yc?(ry[k+1]>5e3?ry[k+1]-1e4:ry[k+1]):null;
-            const v=curbs.p.length/3;curbs.p.push(x0,surfY(x0,z0,ya,.05)-.06,z0,x1,surfY(x1,z1,yb,.05)-.06,z1,x1,surfY(x1,z1,yb,.17)+.005,z1,x0,surfY(x0,z0,ya,.17)+.005,z0);curbs.i.push(v,v+1,v+2,v,v+2,v+3)}}run=[];ry=[];rw=[]};
+            const v=curbs.p.length/3;curbs.p.push(x0,surfY(x0,z0,ya,.05)-.06,z0,x1,surfY(x1,z1,yb,.05)-.06,z1,x1,surfY(x1,z1,yb,.17)+.005,z1,x0,surfY(x0,z0,ya,.17)+.005,z0);curbs.i.push(v,v+1,v+2,v,v+2,v+3)}}run=[];ry=[];rw=[];rb=0;rf=[]};
       for(let i=0;i<n;i++){if(!W[i]){flush();continue}const x=P[i*2]+T[i*2]*sd*(q.hw+.9),z=P[i*2+1]+T[i*2+1]*sd*(q.hw+.9);
-        if(!offRoad(q,x,z,.4))flush();else{run.push(P[i*2],P[i*2+1]);rw.push(W[i]);if(q.yc)ry.push(q.yc[i])}}flush()}}
+        if(!offRoad(q,x,z,.4))flush();else{run.push(P[i*2],P[i*2+1]);rw.push(W[i]);rf.push(WB[i]);if(WB[i])rb=1;if(q.yc)ry.push(q.yc[i])}}flush()}}
   // esquinas: un disco de acera en cada cruce urbano; la calzada se pinta encima, así solo quedan las esquinas pavimentadas
   {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,hw,n:1});else{o.hw=Math.max(o.hw,hw);o.n++}}}
     let nj=0;for(const j of J.values()){if(j.n<2||!urban(j.x,j.z))continue;const b=walk.p.length/3;disc(walk,j.x,j.z,j.hw+3.2,2);while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);nj++}
-    console.log('env aceras',wkN,'esquinas',nj)}
+    console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
   rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);

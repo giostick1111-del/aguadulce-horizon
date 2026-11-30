@@ -233,3 +233,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Castilla (2019,2279), vista normal y vista interior (camMode 2), y la 8 conduciendo en interior (26 km/h, sobre el suelo): bien las 4.
 - Rendimiento (inspector, sin reportes): 456 calls, 641 420 tris, 199 texturas, 2023 geometrías (ayer 467 / 563 905: +14 % tris, ojo).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (7: 3-2, 5: 3-1; el de 11 iba 0-0 a los 194 s).
+
+## 2026-11-30 — Mecánico
+- Arreglado 1 fallo (pasa a procesados):
+  - 20261130-1 (785,2675), glorieta de Calle Numancia / Calle Eucaliptos: extremos de acera como losas sueltas levantadas 0,3–0,5 m sobre la arena/césped. Causa: en `buildRoads` (WALKQ) cada tramo de acera iba entero a la cota de la calzada (yc, que puede estar hasta 0,35 m sobre el terreno), también los trozos de pocos metros que quedan entre una calzada y otra o junto a la glorieta.
+    Arreglo (regla general, `f3_world3d.js`): (1) los tramos de menos de 6 m sin fachada detrás no se ponen (105 en todo el mapa; log `env aceras … sueltas 105`); (2) donde no hay fachada, el borde exterior de la acera (y su canto) sigue el terreno (+0,17 m) en vez de la cota de la calzada; junto a fachadas no cambia. Probé además tapar los extremos de cada tramo con un canto vertical y lo descarté: en Calle Córdoba (2218,1848) creaba un murete sobre la acera vecina.
+    Revisado: misma vista a ras de suelo y cenital (ya no hay losas sueltas; la acera se une al césped) y 8 vistas al azar de `walk.py` antes/después: sin cambios raros.
+- No reproducible: 20261124-8 (175,3314): allí está la Avenida de las Losas y no hay paso de cebra fuera de la calzada.
+- No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 4-2, 5: 2-2).
+- Rendimiento (perf2, nr): 436 calls, 547 107 tris (antes 436 / 552 943; 0 % / −1,1 %).

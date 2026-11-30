@@ -545,5 +545,39 @@
   "causa": "(1) La isleta de mediana de buildMedians entre los dos ramales de entrada/salida de la glorieta pisaba la calzada: el ancho salía del hueco entre ejes y el corte en cruces usaba roadsNear(), que estaba casi vacío. (2) La isla central de la glorieta era un disco plano a la cota del centro y el terreno de la ladera asomaba por encima.",
   "arreglo": "buildMedians: la isleta se estrecha hasta quedar a ≥0,3 m de cualquier calzada (y se corta si no cabe o si el centro pisa una calzada); con roadsNear arreglado el corte en cruces/glorietas funciona (medianas 27→22). buildRoundabouts: el césped de la isla va en anillos que siguen el terreno (+0,28 m sobre el máximo local), igual que las palmeras. Aquí la cuña ya no existe (queda el terreno entre los ramales) y no asoma tierra en la isla.",
   "fecha": "2026-11-29"
+ },
+ {
+  "id": "20261124-8",
+  "origen": "visual",
+  "tipo": "paso_cebra",
+  "x": 175,
+  "z": 3314,
+  "cam": null,
+  "detalle": "Calle de Nevada (sur-oeste): el paso de cebra de la derecha parece pintado sobre el arcén/acera claro, fuera de la calzada (captura al azar sw4). Detalle menor; confirmar. | 2026-11-30 Mecánico: no reproducible: en (175,3314) está la Avenida de las Losas, sin paso de cebra pintado fuera de la calzada (vista cenital y a ras de suelo).",
+  "reporte": null,
+  "prioridad": 3,
+  "estado": "no reproducible",
+  "fecha": "2026-11-30",
+  "causa": "No reproducible en las coordenadas dadas (allí está la Avenida de las Losas, sin paso de cebra fuera de la calzada).",
+  "arreglo": "Ninguno."
+ },
+ {
+  "id": "20261130-1",
+  "origen": "visual",
+  "tipo": "acera_terreno",
+  "x": 785,
+  "z": 2675,
+  "cam": [
+   804,
+   59,
+   2677
+  ],
+  "detalle": "Glorieta de Calle Numancia / Calle Eucaliptos (junto a la salida «Bajada de Alicún»): los extremos de acera de la isleta y del tramo que llega a la glorieta acaban en losas sueltas levantadas ~0,3-0,5 m sobre la arena y el césped, con el canto vertical a la vista (se ven como plataformas posadas, no como acera unida al terreno). Capturas sw7, c7a, c7b. | 2026-11-30 Mecánico: arreglado. Los tramos de acera de menos de 6 m sin fachada detrás ya no se ponen (105 trozos sueltos en todo el mapa) y, donde no hay fachada, el borde exterior de la acera baja al terreno (+0,17 m) en vez de quedarse a la cota de la calzada (hasta 0,35 m por encima), así la acera se une a la arena/césped sin canto vertical.",
+  "reporte": null,
+  "prioridad": 3,
+  "estado": "arreglado",
+  "fecha": "2026-11-30",
+  "causa": "En buildRoads (WALKQ) cada tramo de acera se dibujaba entero a la cota de la calzada (yc, hasta 0,35 m sobre el terreno) aunque fuera un trozo de pocos metros cortado por otra calzada o por la glorieta; quedaban losas sueltas con el canto exterior de 0,3–0,5 m a la vista sobre la arena/césped.",
+  "arreglo": "Regla general en f3_world3d.js: (1) tramos de acera de menos de 6 m sin fachada detrás no se ponen (log «sueltas 105»); (2) donde no hay fachada, el borde exterior de la acera sigue el terreno (+0,17 m) y el canto exterior también; junto a fachadas se deja como estaba."
  }
 ]
