@@ -243,3 +243,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 4-2, 5: 2-2).
 - Rendimiento (perf2, nr): 436 calls, 547 107 tris (antes 436 / 552 943; 0 % / −1,1 %).
+- Publicado: commit 23bdfe3. El workflow «Publicar juego» (run 46353905347) falló dos veces en `deploy-pages` («No artifacts named github-pages», fallo de GitHub: el artefacto sí se subía); al tercer intento (relanzado) terminó en success. Web publicada.
