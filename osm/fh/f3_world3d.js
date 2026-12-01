@@ -135,6 +135,10 @@ function buildGround(){
 function densify(P,step){const o=[P[0],P[1]];for(let i=2;i<P.length;i+=2){const ax=o[o.length-2],az=o[o.length-1],bx=P[i],bz=P[i+1],L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/step));for(let k=1;k<=n;k++)o.push(ax+(bx-ax)*k/n,az+(bz-az)*k/n)}return o}
 function RB(){return{p:[],u:[],i:[]}}
 function trimP(P,a,b){const n=P.length/2;let L=0;const cum=[0];for(let i=1;i<n;i++){L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);cum.push(L)}if(L-a-b<3)return null;const o=[];for(let i=0;i<n;i++)if(cum[i]>=a&&cum[i]<=L-b)o.push(P[i*2],P[i*2+1]);return o.length>=4?o:null}
+// recorte exacto (interpolado) a distancia a del inicio y b del final; Y: alturas por vértice (o null). Devuelve [P,Y]
+function cutPY(P,Y,a,b){const n=P.length/2;let L=0;const cum=[0];for(let i=1;i<n;i++){L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);cum.push(L)}if(L-a-b<3)return null;const e=L-b,o=[],y=Y?[]:null;
+  const at=d=>{let i=1;while(i<n-1&&cum[i]<d)i++;const t=Math.max(0,Math.min(1,(d-cum[i-1])/((cum[i]-cum[i-1])||1)));o.push(P[i*2-2]+(P[i*2]-P[i*2-2])*t,P[i*2-1]+(P[i*2+1]-P[i*2-1])*t);if(y)y.push(Y[i-1]+(Y[i]-Y[i-1])*t)};
+  at(a);for(let i=0;i<n;i++)if(cum[i]>a+.3&&cum[i]<e-.3){o.push(P[i*2],P[i*2+1]);if(y)y.push(Y[i])}at(e);return o.length>=4?[o,y]:null}
 let RIBYC=null;// alturas del eje de la calzada (perfil suavizado) para las autovías: plataforma plana, sin dientes del terreno
 function ribbon(rb,P,hw,off,us,vs,caps){const n=P.length/2;if(n<2)return;let acc=0;const b=rb.p.length/3;if(RIBYC&&!rb.yc)rb.yc=new Array(b*1).fill(NaN);if(rb.yc)while(rb.yc.length<b)rb.yc.push(NaN);
   for(let i=0;i<n;i++){const x=P[i*2],z=P[i*2+1];let tx,tz,k=1;
@@ -164,10 +168,17 @@ function centerY(r,P){const n=P.length/2,o=new Float32Array(n);if(!r.cy||!r.dp){
 function buildRoads(){
   const walk=RB(),prom=RB(),pier=RB(),asph=RB(),dash=RB(),line=RB(),zeb=RB(),shoulder=RB(),stop=RB(),curbs={p:[],i:[]};
   const nodes=new Map();for(const r of WD.roads){if(r[0]>7)continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];nodes.set(k,(nodes.get(k)||0)+1)}}
+  // cruces urbanos (calles cls 1-4): nº de calles y semianchura máxima; las aceras se cortan a JHW+5 m del cruce y la esquina se pavimenta aparte
+  const JC=new Map(),JHW=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];JC.set(k,(JC.get(k)||0)+1);JHW.set(k,Math.max(JHW.get(k)||0,hw))}}
   for(const r of WD.roads){const cls=r[0],wpx=r[1],ow=r[2];if(cls===8||cls===10)continue;let P=[];for(let i=5;i<r.length;i+=2){const x=r[i]*K,z=r[i+1]*K;const q=P.length;if(q&&Math.hypot(P[q-2]-x,P[q-1]-z)<.05)continue;P.push(x,z)}if(P.length<4)continue;
     P=densify(P,5);const hw=wpx*K/2;ROADPATHS.push({P,hw,cls,ow,rb:r[4]===2,name:r[3],st:r[4]===1||r[4]===3||r[4]===4});if(r[4]===1||r[4]===3||r[4]===4)continue;
     if(cls>=1&&cls<=3){RIBYC=centerY(r,P).map(v=>v+1e4)}
-    if(cls>=1&&cls<=4){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1,PW=trimP(P,j0?hw+5:0,j1?hw+5:0);if(PW){let yc=null;if(RIBYC){let s0=0;for(let q=0;q<P.length/2;q++)if(P[q*2]===PW[0]&&P[q*2+1]===PW[1]){s0=q;break}yc=RIBYC.slice(s0,s0+PW.length/2)}WALKQ.push({PW,hw,yc,rp:ROADPATHS[ROADPATHS.length-1]})}ribbon(asph,P,hw,0,6,6,true);
+    if(cls>=1&&cls<=4){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1;
+      {// aceras: se parte la calle en cada cruce intermedio y se corta exactamente a (semianchura mayor del cruce + 5 m); antes quedaba hasta 5 m más de hueco (vértice siguiente)
+        const tr=k=>Math.max(hw,JHW.get(k)||0)+5,k0=r[5]+','+r[6],k1=r[r.length-2]+','+r[r.length-1];const cut=[[0,j0?tr(k0):0]];const n=P.length/2;
+        if(!r[4])for(let i=7;i<r.length-2;i+=2){const k=r[i]+','+r[i+1];if((JC.get(k)||0)<2)continue;const x=r[i]*K,z=r[i+1]*K;for(let q=cut[cut.length-1][0]+1;q<n-1;q++)if(Math.abs(P[q*2]-x)<.01&&Math.abs(P[q*2+1]-z)<.01){cut.push([q,tr(k)]);break}}
+        cut.push([n-1,j1?tr(k1):0]);
+        for(let c=0;c+1<cut.length;c++){const qa=cut[c][0],qb=cut[c+1][0];const S=cutPY(P.slice(qa*2,qb*2+2),RIBYC?RIBYC.slice(qa,qb+1):null,cut[c][1],cut[c+1][1]);if(S)WALKQ.push({PW:S[0],hw,yc:S[1],rp:ROADPATHS[ROADPATHS.length-1]})}}ribbon(asph,P,hw,0,6,6,true);
       const PL=trimP(P,j0?hw+7:0,j1?hw+7:0);if(cls<=3&&hw>3.2&&PL){const keep=RIBYC;let s0=0;for(let q=0;q<P.length/2;q++)if(P[q*2]===PL[0]&&P[q*2+1]===PL[1]){s0=q;break}RIBYC=keep?keep.slice(s0,s0+PL.length/2):null;ribbon(line,PL,.06,hw-.35,.12,4,false);ribbon(line,PL,.06,-(hw-.35),.12,4,false);RIBYC=keep}}
     else if(cls===0){RIBYC=centerY(r,P);ribbon(shoulder,P,hw+1,0,6,6,true);ribbon(asph,P,hw,0,6,6,true);{// marcas viales de la autovía recortadas en los enlaces (antes se cruzaban en las bifurcaciones)
         const jA=(nodes.get(r[5]+','+r[6])||0)>1,jB=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1,cut=hw+14,PM=trimP(P,jA?cut:0,jB?cut:0);
@@ -222,9 +233,34 @@ function buildRoads(){
             const v=curbs.p.length/3;curbs.p.push(x0,surfY(x0,z0,ya,.05)-.06,z0,x1,surfY(x1,z1,yb,.05)-.06,z1,x1,surfY(x1,z1,yb,.17)+.005,z1,x0,surfY(x0,z0,ya,.17)+.005,z0);curbs.i.push(v,v+1,v+2,v,v+2,v+3)}}run=[];ry=[];rw=[];rb=0;rf=[]};
       for(let i=0;i<n;i++){if(!W[i]){flush();continue}const x=P[i*2]+T[i*2]*sd*(q.hw+.9),z=P[i*2+1]+T[i*2+1]*sd*(q.hw+.9);
         if(!offRoad(q,x,z,.4))flush();else{run.push(P[i*2],P[i*2+1]);rw.push(W[i]);rf.push(WB[i]);if(WB[i])rb=1;if(q.yc)ry.push(q.yc[i])}}flush()}}
-  // esquinas: un disco de acera en cada cruce urbano; la calzada se pinta encima, así solo quedan las esquinas pavimentadas
-  {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,hw,n:1});else{o.hw=Math.max(o.hw,hw);o.n++}}}
-    let nj=0;for(const j of J.values()){if(j.n<2||!urban(j.x,j.z))continue;const b=walk.p.length/3;disc(walk,j.x,j.z,j.hw+3.2,2);while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);nj++}
+  // esquinas: en cada cruce urbano se pavimenta el hueco entre cada par de brazos consecutivos, desde el centro hasta donde empieza
+  // la acera de cada brazo (JHW+5 m) y hasta su borde exterior (fachada o 3 m), cerrando por el punto donde se cortan los dos bordes
+  // exteriores (o en arco si el ángulo es abierto). Antes era un disco de radio hw+3,2 m y quedaban cuñas de tierra en las esquinas.
+  {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,n:1,A:[]});else o.n++}}
+    for(const r of WD.roads){if(r[0]>7||r[4]===1||r[4]===3||r[4]===4)continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const j=J.get(r[i]+','+r[i+1]);if(!j)continue;
+      for(const d of [-2,2]){if(i+d<5||i+d>=r.length)continue;const La=Math.max(hw,JHW.get(r[i]+','+r[i+1])||0)+5;let acc=0,q=i,px=j.x,pz=j.z,ex=px,ez=pz;
+        while(q+d>=5&&q+d<r.length){const nx=r[q+d]*K,nz=r[q+d+1]*K,l=Math.hypot(nx-px,nz-pz);if(acc+l>=La){const t=(La-acc)/(l||1);ex=px+(nx-px)*t;ez=pz+(nz-pz)*t;acc=La;break}acc+=l;px=nx;pz=nz;ex=px;ez=pz;q+=d}
+        const L=Math.hypot(ex-j.x,ez-j.z);if(L<.5)continue;j.A.push({ax:(ex-j.x)/L,az:(ez-j.z)/L,hw,L:La,ang:Math.atan2(ez-j.z,ex-j.x)})}}}
+    const onRd=(x,z)=>{for(const rp of roadsNear(x,z)){if(rp.cls>7||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+.2)return true}return false};
+    const wOut=(x,z,nx,nz)=>{for(let t=.6;t<=7;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return Math.max(1.2,t-.35);if(t>=1.2&&onRd(X,Z))return Math.max(1.2,t-.5)}return 3};
+    let nj=0;const tri=(ax,az,bx,bz,cx,cz)=>{const b=walk.p.length/3;walk.p.push(ax,0,az,bx,0,bz,cx,0,cz);walk.u.push(ax/2,az/2,bx/2,bz/2,cx/2,cz/2);walk.i.push(b,b+1,b+2)};
+    for(const j of J.values()){if(j.n<2||!urban(j.x,j.z)||j.A.length<2)continue;const A=j.A.sort((p,q)=>p.ang-q.ang);nj++;
+      for(let k=0;k<A.length;k++){const a=A[k],b=A[(k+1)%A.length];let th=b.ang-a.ang;if(k===A.length-1)th+=TAU;if(th<.05)continue;
+        const nax=-a.az,naz=a.ax,nbx=b.az,nbz=-b.ax;// normales hacia el hueco entre los dos brazos
+        const pax=j.x+a.ax*a.L+nax*a.hw,paz=j.z+a.az*a.L+naz*a.hw,pbx=j.x+b.ax*b.L+nbx*b.hw,pbz=j.z+b.az*b.L+nbz*b.hw;
+        const wa=wOut(pax,paz,nax,naz),wb=wOut(pbx,pbz,nbx,nbz);
+        const oax=pax+nax*wa,oaz=paz+naz*wa,obx=pbx+nbx*wb,obz=pbz+nbz*wb;const ra=Math.hypot(oax-j.x,oaz-j.z),rb=Math.hypot(obx-j.x,obz-j.z);
+        let pts=null;
+        if(th<2.97){// cruce de los dos bordes exteriores: (oa + a*s) = (ob + b*t)
+          const det=a.ax*(-b.az)-a.az*(-b.ax);if(Math.abs(det)>1e-3){const dx=obx-oax,dz=obz-oaz,s1=(dx*(-b.az)-dz*(-b.ax))/det;const cx=oax+a.ax*s1,cz=oaz+a.az*s1;
+            if(Math.hypot(cx-j.x,cz-j.z)<1.6*Math.max(ra,rb)&&!inB(cx,cz))pts=[[oax,oaz],[cx,cz],[obx,obz]]}}
+        if(!pts&&th<=Math.PI)pts=[[oax,oaz],[obx,obz]];// ángulo abierto (casi recto de lado a lado): borde exterior en línea recta
+        if(!pts){// ángulo de más de 180°: los bordes exteriores se prolongan hasta el centro y se unen con un arco de radio semianchura+acera
+          const qa=a.hw+wa,qb=b.hw+wb;pts=[[oax,oaz],[j.x+nax*qa,j.z+naz*qa]];const a0=a.ang+Math.PI/2;let a1=b.ang-Math.PI/2;while(a1<a0)a1+=TAU;const ns=Math.max(1,Math.ceil((a1-a0)/.4));
+          for(let m=1;m<ns;m++){const f=m/ns,an=a0+(a1-a0)*f,rr=qa+(qb-qa)*f;pts.push([j.x+Math.cos(an)*rr,j.z+Math.sin(an)*rr])}pts.push([j.x+nbx*qb,j.z+nbz*qb],[obx,obz])}
+        pts.unshift([pax,paz]);pts.push([pbx,pbz]);// desde el borde de la calzada (el centro queda bajo el asfalto, que se pinta encima)
+        for(let m=0;m+1<pts.length;m++)tri(j.x,j.z,pts[m][0],pts[m][1],pts[m+1][0],pts[m+1][1])}}
+    while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);
     console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
   rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);

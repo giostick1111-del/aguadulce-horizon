@@ -579,5 +579,27 @@
   "fecha": "2026-11-30",
   "causa": "En buildRoads (WALKQ) cada tramo de acera se dibujaba entero a la cota de la calzada (yc, hasta 0,35 m sobre el terreno) aunque fuera un trozo de pocos metros cortado por otra calzada o por la glorieta; quedaban losas sueltas con el canto exterior de 0,3–0,5 m a la vista sobre la arena/césped.",
   "arreglo": "Regla general en f3_world3d.js: (1) tramos de acera de menos de 6 m sin fachada detrás no se ponen (log «sueltas 105»); (2) donde no hay fachada, el borde exterior de la acera sigue el terreno (+0,17 m) y el canto exterior también; junto a fachadas se deja como estaba."
+ },
+ {
+  "id": "20261201-1",
+  "origen": "visual",
+  "tipo": "acera_terreno",
+  "x": 3045,
+  "z": 1748,
+  "cam": null,
+  "detalle": "Calle de Oregón, esquina junto al paso de cebra (captura sw1, semilla 335): falta la acera en la esquina de la manzana de la izquierda y en su lugar asoma el terreno con la ortofoto de una piscina estirada, una mancha azul celeste a la altura de la calzada que parece agua sobre la calle. | 2026-12-01 Mecánico: arreglado. En los cruces las aceras se cortaban en el primer vértice más allá de semianchura+5 m (hasta 5 m más de hueco) y la esquina era solo un disco de radio semianchura+3,2 m, así que quedaban cuñas de tierra en las esquinas. Ahora la acera se corta exactamente (interpolada) y la esquina se pavimenta entre cada par de brazos hasta el borde exterior de las dos aceras (fachada o 3 m). La esquina de Calle de Oregón ya tiene acera; detrás queda el solar con la piscina de la ortofoto (terreno real, fuera de la acera).",
+  "reporte": null,
+  "prioridad": 3
+ },
+ {
+  "id": "20261201-2",
+  "origen": "visual",
+  "tipo": "terreno_sobre_acera",
+  "x": 3079,
+  "z": 2811,
+  "cam": null,
+  "detalle": "Paseo Marítimo de Aguadulce, pasado el paso de cebra (captura sw2, semilla 335): una cuña de terreno beige asoma entre la acera y la fachada de los locales de la derecha, por encima del nivel de la acera. | 2026-12-01 Mecánico: arreglado con la misma regla de esquinas (cruce en (3062,2821) con las dos ramas del Paseo); además la acera de una calle que pasa de largo por un cruce se parte allí y se corta igual. Sin cuñas de terreno junto a los locales ni junto al paso de cebra.",
+  "reporte": null,
+  "prioridad": 3
  }
 ]
