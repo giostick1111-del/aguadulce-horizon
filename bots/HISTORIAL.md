@@ -244,3 +244,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 4-2, 5: 2-2).
 - Rendimiento (perf2, nr): 436 calls, 547 107 tris (antes 436 / 552 943; 0 % / −1,1 %).
 - Publicado: commit 23bdfe3. El workflow «Publicar juego» (run 46353905347) falló dos veces en `deploy-pages` («No artifacts named github-pages», fallo de GitHub: el artefacto sí se subía); al tercer intento (relanzado) terminó en success. Web publicada.
+
+## 2026-12-01 — Inspector (semilla 335)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos en la cola (18 en total), los dos de prioridad 3:
+  - 20261201-1 (3045,1748): Calle de Oregón, esquina sin acera junto al paso de cebra; asoma el terreno con la ortofoto de una piscina (mancha azul a la altura de la calzada).
+  - 20261201-2 (3079,2811): Paseo Marítimo, cuña de terreno beige entre la acera y la fachada de los locales, por encima de la acera.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m; ninguno >2,5 m), los mismos de ayer, todos ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Capturas a ras de suelo de los 5 mayores: sin cambios respecto a ayer.
+- Revisado y NO es fallo: sw7 (3492,1659) media imagen tapada por una fachada (la cámara de la captura queda pegada al bloque, como ayer); sw6 (Av. Carlos III, 3545,1837) paso de cebra que cruza la isleta, correcto.
+- Motos 5–8 en Calle de Pasadena / Calle Mirasierra (3040,1854), vista normal y vista interior (camMode 2) conduciendo (6, 13, 21 y 25 km/h, inclinación 0,07–0,65): bien las 4.
+- Rendimiento (inspector, sin reportes): 365 calls, 363 917 tris, 191 texturas, 1909 geometrías (ayer 456 / 641 420; la cifra depende de dónde queda la cámara con cada semilla).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-0, 5: 2-3).
