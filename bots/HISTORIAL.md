@@ -266,3 +266,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios. Las glorietas (20261122-11, 20261126-2) no entran en la regla nueva: el anillo es `r[4]=2` y sus entradas no cuentan como cruce; queda para otro turno.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 27, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 3-2, 5: 3-2).
 - Rendimiento (perf2, nr): 436 calls, 553 867 tris (antes 436 / 547 107; 0 % / +1,2 %).
+- Publicado: commit de3b5a2. El workflow «Publicar juego» (run 46576422062) terminó en success. Web publicada.
