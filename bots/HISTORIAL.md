@@ -267,3 +267,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 27, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 3-2, 5: 3-2).
 - Rendimiento (perf2, nr): 436 calls, 553 867 tris (antes 436 / 547 107; 0 % / +1,2 %).
 - Publicado: commit de3b5a2. El workflow «Publicar juego» (run 46576422062) terminó en success. Web publicada.
+
+## 2026-12-02 — Inspector (semilla 336)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos en la cola (18 en total):
+  - 20261202-1 (711,1331), prioridad 1: ramal junto a la glorieta de la Autovía del Mediterráneo (oeste): la calzada cae 7 m en 5 m (112,6→105,7) y acaba en un borde recto sobre la autovía; losa/pretil blanco inclinado sobre la calzada. El detector de curvatura no lo marca.
+  - 20261202-2 (3102,2034), prioridad 3: Paseo de los Castaños / Av. Carlos III: montículo de tierra entre edificios y cuñas de terreno beige por encima de las aceras e isletas del cruce.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de ayer, todos conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. A ras de suelo los 5 mayores sin cambios; Calle de Virginia (2369,1490) es una cuesta normal con cambio de rasante.
+- Revisado y NO es fallo: sw1/sw2 Calle Malva, sw5/sw6 Av. de la Paz, sw7 Calle Albayyana, sw4 (2248,1266), sw8 glorieta de Av. Carlos III (2458,2284) y sw9 Calle Don Juan de Austria (1937,3391): normales.
+- Motos 5–8 en Calle Albayyana (1679,3016), vista normal y vista interior (camMode 2) acelerando (2–13 km/h, altura sobre el suelo 0,05 m): bien las 4.
+- Rendimiento (inspector, sin reportes): 452 calls, 703 966 tris, 181 texturas, 1890 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 4-1, 5: 3-0).
