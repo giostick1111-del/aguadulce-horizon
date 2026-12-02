@@ -46,11 +46,14 @@ function strTwins(){const B=STR.list.filter(s=>s.kind==='b');for(const st of B){
     A.inSd=sideOf(A,C);C.inSd=sideOf(C,A);A.inO=C.inO=d/2;A.med=true}}
 function strY(st,s){const t=clamp(s/st.L,0,1);if(st.kind==='p'){const e=t*t*(3-2*t);return st.hA+(st.hB-st.hA)*e}return st.hA+(st.hB-st.hA)*t}
 /* ¿sobre/dentro de qué estructura está el punto? devuelve {st,s,d,y} */
-function strAt(x,z,yref){if(!STR.ready)return null;const l=STR.grid.get(Math.floor(z/16)*1000+Math.floor(x/16));if(!l)return null;let best=null;
+function strAt(x,z,yref){if(!STR.ready)return null;const l=STR.grid.get(Math.floor(z/16)*1000+Math.floor(x/16));if(!l)return null;let best=null;const per=new Map();
   for(const [st,i] of l){const P=st.P,ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;let t=((x-ax)*dx+(z-az)*dz)/L2;t=clamp(t,0,1);
     const px=ax+dx*t,pz=az+dz*t,d=Math.hypot(x-px,z-pz);if(d>st.hw+.7)continue;const s=st.S[i]+(st.S[i+1]-st.S[i])*t,y=strY(st,s);
     if(st.kind==='b'){if(yref!==undefined&&yref<y-2.6)continue;if(y<H(x,z)-.2)continue}else{const h=H(x,z);if(y>h-.4&&!(st.kind==='p'&&s>1))continue;if(yref!==undefined&&yref>y+3.2)continue}
-    if(!best||Math.abs(y-(yref===undefined?y:yref))<Math.abs(best.y-(yref===undefined?best.y:yref)))best={st,s,d,y,i,t}}return best}
+    const c={st,s,d,y,i,t};const o=per.get(st);if(!o||d<o.d)per.set(st,c)}
+  // por estructura, el tramo más cercano (no el de cota más parecida: en un tablero en pendiente eso elegía un tramo de atrás y strKeep frenaba el coche);
+  // entre estructuras distintas (cruces a dos niveles), la de cota más parecida
+  for(const c of per.values())if(!best||Math.abs(c.y-(yref===undefined?c.y:yref))<Math.abs(best.y-(yref===undefined?best.y:yref)))best=c;return best}
 /* altura del suelo teniendo en cuenta puentes y túneles */
 function GH(x,z,yref){const a=strAt(x,z,yref);return a?a.y:H(x,z)}
 /* mantiene el coche dentro del tablero o del túnel (pretiles y paredes) */

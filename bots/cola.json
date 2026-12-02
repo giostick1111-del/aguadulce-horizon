@@ -26,17 +26,6 @@
   "prioridad": 1
  },
  {
-  "id": "20261202-1",
-  "origen": "visual",
-  "tipo": "escalon",
-  "x": 711,
-  "z": 1331,
-  "cam": null,
-  "detalle": "Ramal (cls 1) junto a la glorieta de la Autovía del Mediterráneo (zona oeste, rótulo «Aguadulce · 115 m»): la cota de la calzada cae 7 m en 5 m (perfil cada 5 m desde −20 m: 115.1, 115.0, 114.8, 114.5, 113.9, 113.8, 113.8, 112.6, 105.7; el salto está unos 15–20 m más allá del punto, en el sentido de la calle). A ras de suelo el asfalto se acaba en un borde recto y debajo se ve la autovía; en la captura al azar aparece además una losa/pretil blanco inclinado atravesado sobre la calzada. El coche caería. El detector de curvatura no lo marca (cae justo en el final del tramo). No está a menos de 20 m de ningún fallo pendiente (el más cercano, 20261128-1, está a ~240 m).",
-  "reporte": null,
-  "prioridad": 1
- },
- {
   "id": "20261122-11",
   "origen": "visual",
   "tipo": "acera_terreno",

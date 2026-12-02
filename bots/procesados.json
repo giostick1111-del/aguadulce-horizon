@@ -601,5 +601,16 @@
   "detalle": "Paseo Marítimo de Aguadulce, pasado el paso de cebra (captura sw2, semilla 335): una cuña de terreno beige asoma entre la acera y la fachada de los locales de la derecha, por encima del nivel de la acera. | 2026-12-01 Mecánico: arreglado con la misma regla de esquinas (cruce en (3062,2821) con las dos ramas del Paseo); además la acera de una calle que pasa de largo por un cruce se parte allí y se corta igual. Sin cuñas de terreno junto a los locales ni junto al paso de cebra.",
   "reporte": null,
   "prioridad": 3
+ },
+ {
+  "id": "20261202-1",
+  "origen": "visual",
+  "tipo": "escalon",
+  "x": 711,
+  "z": 1331,
+  "cam": null,
+  "detalle": "Ramal (cls 1) junto a la glorieta de la Autovía del Mediterráneo (zona oeste, rótulo «Aguadulce · 115 m»): la cota de la calzada cae 7 m en 5 m (perfil cada 5 m desde −20 m: 115.1, 115.0, 114.8, 114.5, 113.9, 113.8, 113.8, 112.6, 105.7; el salto está unos 15–20 m más allá del punto, en el sentido de la calle). A ras de suelo el asfalto se acaba en un borde recto y debajo se ve la autovía; en la captura al azar aparece además una losa/pretil blanco inclinado atravesado sobre la calzada. El coche caería. El detector de curvatura no lo marca (cae justo en el final del tramo). No está a menos de 20 m de ningún fallo pendiente (el más cercano, 20261128-1, está a ~240 m). | 2026-12-02 Mecánico: arreglado. El ramal es un puente (vía 48, r[4]=1) sobre la autovía: el perfil del Inspector medía el terreno H() bajo el tablero, no GH(). La caída real era otra: al subir al tablero el coche chocaba y rebotaba en s≈6 m (20→5 m/s). Causa: strAt() elegía entre los tramos de 2 m del tablero el de cota más parecida a la del coche, no el más cercano; en un tablero en pendiente cogía un tramo de atrás, la distancia lateral salía >lim y strKeep empujaba el coche hacia atrás. Ahora se elige el tramo más cercano de cada estructura y, entre estructuras distintas, la de cota más parecida. Comprobado: el coche cruza el puente entero (714,1340)→(690,1441) sin frenazos.",
+  "reporte": null,
+  "prioridad": 1
  }
 ]

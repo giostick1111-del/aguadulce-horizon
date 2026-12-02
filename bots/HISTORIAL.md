@@ -278,3 +278,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Albayyana (1679,3016), vista normal y vista interior (camMode 2) acelerando (2–13 km/h, altura sobre el suelo 0,05 m): bien las 4.
 - Rendimiento (inspector, sin reportes): 452 calls, 703 966 tris, 181 texturas, 1890 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 4-1, 5: 3-0).
+
+## 2026-12-02 — Mecánico
+- Arreglado 1 fallo (pasa a procesados):
+  - 20261202-1 (711,1331), ramal junto a la glorieta de la Autovía del Mediterráneo: no es un escalón del terreno; el ramal (vía 48) es un puente sobre la autovía y el perfil medía `H()` (terreno bajo el tablero). Pero el coche sí se paraba: al entrar en el tablero chocaba y rebotaba hacia atrás a los ~6 m (20 → 5 m/s).
+    Causa (general, todos los puentes): `strAt()` (`f13_struct.js`), entre los tramos de 2 m del tablero que hay en la celda, se quedaba con el de cota más parecida a la del coche y no con el más cercano; en un tablero en pendiente elegía un tramo de atrás, la distancia «lateral» salía mayor que el límite y `strKeep` empujaba el coche contra el sentido de la marcha.
+    Arreglo: por cada estructura se toma el tramo más cercano; entre estructuras distintas (cruces a dos niveles) se sigue eligiendo la de cota más parecida. Comprobado conduciendo: el coche cruza el puente entero (714,1340)→(690,1441) a 16–39 m/s sin frenazos; vista cenital y a ras de suelo normales.
+- No arreglados: prioridad 1 (20261123-3, 20261124-1) ya diagnosticados, sin cambios. Mirados 20261122-11 (3327,1957) y 20261202-2 (3102,2034): en el segundo, el terreno de la ortofoto ocupa la mediana entre las dos calzadas de Av. Carlos III y los huecos entre edificios; queda para otro turno.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 4-2, 5: 4-1).
+- Rendimiento (perf2, nr): 436 calls, 547 899 tris (antes 436 / 553 867; 0 % / −1,1 %).
