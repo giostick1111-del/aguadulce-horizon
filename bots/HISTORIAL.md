@@ -312,3 +312,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados: prioridad 1 (20261123-3, 20261124-1) ya diagnosticados, sin cambios; el resto ya diagnosticados. 20261203-2 (624,1526) mirado en la cenital: la cuña está fuera del casco urbano (sin acera por regla), no se toca.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos; se ejecuta como `python3 dbgload.py`, no con `run.py`); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 1-1, 7: 3-0, 5: 3-2).
 - Rendimiento (perf2, nr): 436 calls, 548 660 tris (antes 436 / 547 899; 0 % / +0,1 %).
+- Publicado: commit 01e61b9. El workflow «Publicar juego» (run 47034992963) terminó en success. Web publicada.
