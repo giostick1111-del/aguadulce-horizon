@@ -26,17 +26,6 @@
   "prioridad": 1
  },
  {
-  "id": "20261122-11",
-  "origen": "visual",
-  "tipo": "acera_terreno",
-  "x": 3327,
-  "z": 1957,
-  "cam": null,
-  "detalle": "Rotonda de Calle del Rosal: el borde de la acera es irregular (dientes de sierra) y el terreno verde de la ortofoto atraviesa la acera junto a los comercios «Estetic»/«Cambio Energ…».",
-  "reporte": null,
-  "prioridad": 2
- },
- {
   "id": "20261122-12",
   "origen": "visual",
   "tipo": "calzada_cortada",
@@ -162,17 +151,6 @@
   "prioridad": 3
  },
  {
-  "id": "20261126-2",
-  "origen": "visual",
-  "tipo": "acera_terreno",
-  "x": 1544,
-  "z": 2531,
-  "cam": null,
-  "detalle": "Rotonda de Calle Alfaguara con Avenida de Carlos III: junto a la acera de los comercios el terreno de la ortofoto (tierra marrón borrosa) asoma en cuña por encima de la acera, entre la calzada y la fachada. En la vista cenital, al oeste de la rotonda (~1515,2530) hay además un polígono gris semitransparente encima de edificios y acera; sin confirmar qué es.",
-  "reporte": null,
-  "prioridad": 3
- },
- {
   "id": "20261127-3",
   "origen": "visual",
   "tipo": "edificio_en_acera",
@@ -191,21 +169,6 @@
   "z": 2034,
   "cam": null,
   "detalle": "Paseo de los Castaños / Avenida de Carlos III (cruce junto a «Consulta médica» y «Peluquería»): entre los edificios asoma un montículo de tierra oscura más alto que la acera, y en las isletas y aceras del cruce el terreno beige de la ortofoto queda por encima de la losa (cuñas de tierra sobre la acera, se ven a ras de suelo).",
-  "reporte": null,
-  "prioridad": 3
- },
- {
-  "id": "20261203-1",
-  "origen": "visual",
-  "tipo": "acera_terreno",
-  "x": 562,
-  "z": 3279,
-  "cam": [
-   562.01,
-   null,
-   3279.01
-  ],
-  "detalle": "Glorieta de Calle Ponferrada (zona sur-oeste): la acera del anillo está a trozos; entre las entradas de la glorieta asoman cuñas de terreno (ortofoto beige) y en una isleta una losa de acera con punta afilada sobresale hacia la calzada (capturas sw9 y cenital). Misma causa que 20261126-2/20261122-11 (las glorietas no entran en la regla de esquinas).",
   "reporte": null,
   "prioridad": 3
  },

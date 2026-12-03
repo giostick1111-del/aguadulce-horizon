@@ -1588,7 +1588,7 @@ function buildRoads(){
     if(cls>=1&&cls<=4){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1;
       {// aceras: se parte la calle en cada cruce intermedio y se corta exactamente a (semianchura mayor del cruce + 5 m); antes quedaba hasta 5 m más de hueco (vértice siguiente)
         const tr=k=>Math.max(hw,JHW.get(k)||0)+5,k0=r[5]+','+r[6],k1=r[r.length-2]+','+r[r.length-1];const cut=[[0,j0?tr(k0):0]];const n=P.length/2;
-        if(!r[4])for(let i=7;i<r.length-2;i+=2){const k=r[i]+','+r[i+1];if((JC.get(k)||0)<2)continue;const x=r[i]*K,z=r[i+1]*K;for(let q=cut[cut.length-1][0]+1;q<n-1;q++)if(Math.abs(P[q*2]-x)<.01&&Math.abs(P[q*2+1]-z)<.01){cut.push([q,tr(k)]);break}}
+        if(!r[4]||r[4]===2)for(let i=7;i<r.length-2;i+=2){const k=r[i]+','+r[i+1];if((JC.get(k)||0)<(r[4]===2?1:2))continue;const x=r[i]*K,z=r[i+1]*K;for(let q=cut[cut.length-1][0]+1;q<n-1;q++)if(Math.abs(P[q*2]-x)<.01&&Math.abs(P[q*2+1]-z)<.01){cut.push([q,tr(k)]);break}}
         cut.push([n-1,j1?tr(k1):0]);
         for(let c=0;c+1<cut.length;c++){const qa=cut[c][0],qb=cut[c+1][0];const S=cutPY(P.slice(qa*2,qb*2+2),RIBYC?RIBYC.slice(qa,qb+1):null,cut[c][1],cut[c+1][1]);if(S)WALKQ.push({PW:S[0],hw,yc:S[1],rp:ROADPATHS[ROADPATHS.length-1]})}}ribbon(asph,P,hw,0,6,6,true);
       const PL=trimP(P,j0?hw+7:0,j1?hw+7:0);if(cls<=3&&hw>3.2&&PL){const keep=RIBYC;let s0=0;for(let q=0;q<P.length/2;q++)if(P[q*2]===PL[0]&&P[q*2+1]===PL[1]){s0=q;break}RIBYC=keep?keep.slice(s0,s0+PL.length/2):null;ribbon(line,PL,.06,hw-.35,.12,4,false);ribbon(line,PL,.06,-(hw-.35),.12,4,false);RIBYC=keep}}
@@ -1648,16 +1648,16 @@ function buildRoads(){
   // esquinas: en cada cruce urbano se pavimenta el hueco entre cada par de brazos consecutivos, desde el centro hasta donde empieza
   // la acera de cada brazo (JHW+5 m) y hasta su borde exterior (fachada o 3 m), cerrando por el punto donde se cortan los dos bordes
   // exteriores (o en arco si el ángulo es abierto). Antes era un disco de radio hw+3,2 m y quedaban cuñas de tierra en las esquinas.
-  {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,n:1,A:[]});else o.n++}}
+  {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||(r[4]&&r[4]!==2))continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,n:1,A:[]});else o.n++}}
     for(const r of WD.roads){if(r[0]>7||r[4]===1||r[4]===3||r[4]===4)continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const j=J.get(r[i]+','+r[i+1]);if(!j)continue;
       for(const d of [-2,2]){if(i+d<5||i+d>=r.length)continue;const La=Math.max(hw,JHW.get(r[i]+','+r[i+1])||0)+5;let acc=0,q=i,px=j.x,pz=j.z,ex=px,ez=pz;
         while(q+d>=5&&q+d<r.length){const nx=r[q+d]*K,nz=r[q+d+1]*K,l=Math.hypot(nx-px,nz-pz);if(acc+l>=La){const t=(La-acc)/(l||1);ex=px+(nx-px)*t;ez=pz+(nz-pz)*t;acc=La;break}acc+=l;px=nx;pz=nz;ex=px;ez=pz;q+=d}
-        const L=Math.hypot(ex-j.x,ez-j.z);if(L<.5)continue;j.A.push({ax:(ex-j.x)/L,az:(ez-j.z)/L,hw,L:La,ang:Math.atan2(ez-j.z,ex-j.x)})}}}
+        const L=Math.hypot(ex-j.x,ez-j.z);if(L<.5)continue;j.A.push({ax:(ex-j.x)/L,az:(ez-j.z)/L,hw,L:La,rb:r[4]===2,ang:Math.atan2(ez-j.z,ex-j.x)})}}}
     const onRd=(x,z)=>{for(const rp of roadsNear(x,z)){if(rp.cls>7||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+.2)return true}return false};
     const wOut=(x,z,nx,nz)=>{for(let t=.6;t<=7;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return Math.max(1.2,t-.35);if(t>=1.2&&onRd(X,Z))return Math.max(1.2,t-.5)}return 3};
     let nj=0;const tri=(ax,az,bx,bz,cx,cz)=>{const b=walk.p.length/3;walk.p.push(ax,0,az,bx,0,bz,cx,0,cz);walk.u.push(ax/2,az/2,bx/2,bz/2,cx/2,cz/2);walk.i.push(b,b+1,b+2)};
     for(const j of J.values()){if(j.n<2||!urban(j.x,j.z)||j.A.length<2)continue;const A=j.A.sort((p,q)=>p.ang-q.ang);nj++;
-      for(let k=0;k<A.length;k++){const a=A[k],b=A[(k+1)%A.length];let th=b.ang-a.ang;if(k===A.length-1)th+=TAU;if(th<.05)continue;
+      for(let k=0;k<A.length;k++){const a=A[k],b=A[(k+1)%A.length];let th=b.ang-a.ang;if(k===A.length-1)th+=TAU;if(th<.05||(a.rb&&b.rb))continue;/* glorietas: entre dos tramos del anillo está la isleta central, no se pavimenta */
         const nax=-a.az,naz=a.ax,nbx=b.az,nbz=-b.ax;// normales hacia el hueco entre los dos brazos
         const pax=j.x+a.ax*a.L+nax*a.hw,paz=j.z+a.az*a.L+naz*a.hw,pbx=j.x+b.ax*b.L+nbx*b.hw,pbz=j.z+b.az*b.L+nbz*b.hw;
         const wa=wOut(pax,paz,nax,naz),wb=wOut(pbx,pbz,nbx,nbz);
@@ -4357,7 +4357,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261202-0524';
+const BUILD_ID='20261203-0517';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */

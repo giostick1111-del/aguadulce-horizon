@@ -300,3 +300,15 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Tomás Bretón (2245,1928), vista lateral y vista interior (camMode 2) acelerando (6, 12, 21 y 25 km/h, 0,05 m sobre el suelo): bien las 4.
 - Rendimiento (inspector, sin reportes): 419 calls, 409 728 tris, 204 texturas, 2087 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 5-0, 5: 4-0).
+
+## 2026-12-03 — Mecánico
+- Arreglados 3 fallos (pasan a procesados), con una regla general en `buildRoads` (`f3_world3d.js`):
+  - 20261122-11 (3327,1957), glorieta de Calle del Rosal / Rambla de la Gitana: acera del anillo en dientes de sierra y terreno de la ortofoto atravesando la acera.
+  - 20261126-2 (1544,2531), glorieta de Calle Alfaguara con Av. de Carlos III: cuñas de tierra entre la calzada y las fachadas. (El polígono gris de ~(1515,2530) no se vio en la vista cenital de hoy.)
+  - 20261203-1 (562,3279), glorieta de Calle Ponferrada: acera del anillo a trozos y cuñas de terreno entre las entradas.
+  - Causa: las glorietas no entraban en la regla de esquinas del 01-12: el anillo es `r[4]=2`, así que en el cruce entrada-anillo solo contaba la entrada (n=1, no se pavimentaba la esquina), y la acera del anillo no se cortaba en las entradas intermedias (quedaba cortada a vértices por `offRoad`).
+  - Arreglo: (1) el anillo cuenta en los cruces de la regla de esquinas, y nunca se pavimenta el hueco entre dos tramos del anillo (es el lado de la isleta central); (2) la acera del anillo se parte y se corta con `cutPY` en cada entrada (cls 1–4) como las demás calles.
+  - Revisado: cenital y a ras de suelo de los 3 fallos (acera continua alrededor del anillo, sin cuñas), y cenital antes/después de otras 4 glorietas/cruces (Paseo de los Sauces 2458,2284; Av. Carlos III 3102,2034; ramal oeste 624,1526; 2065,761): sin cambios a peor. Log: `env aceras 42542 esquinas 1016 sueltas 116` (antes 42726 / 894 / 122).
+- No arreglados: prioridad 1 (20261123-3, 20261124-1) ya diagnosticados, sin cambios; el resto ya diagnosticados. 20261203-2 (624,1526) mirado en la cenital: la cuña está fuera del casco urbano (sin acera por regla), no se toca.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos; se ejecuta como `python3 dbgload.py`, no con `run.py`); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 1-1, 7: 3-0, 5: 3-2).
+- Rendimiento (perf2, nr): 436 calls, 548 660 tris (antes 436 / 547 899; 0 % / +0,1 %).
