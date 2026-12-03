@@ -193,5 +193,42 @@
   "detalle": "Paseo de los Castaños / Avenida de Carlos III (cruce junto a «Consulta médica» y «Peluquería»): entre los edificios asoma un montículo de tierra oscura más alto que la acera, y en las isletas y aceras del cruce el terreno beige de la ortofoto queda por encima de la losa (cuñas de tierra sobre la acera, se ven a ras de suelo).",
   "reporte": null,
   "prioridad": 3
+ },
+ {
+  "id": "20261203-1",
+  "origen": "visual",
+  "tipo": "acera_terreno",
+  "x": 562,
+  "z": 3279,
+  "cam": [
+   562.01,
+   null,
+   3279.01
+  ],
+  "detalle": "Glorieta de Calle Ponferrada (zona sur-oeste): la acera del anillo está a trozos; entre las entradas de la glorieta asoman cuñas de terreno (ortofoto beige) y en una isleta una losa de acera con punta afilada sobresale hacia la calzada (capturas sw9 y cenital). Misma causa que 20261126-2/20261122-11 (las glorietas no entran en la regla de esquinas).",
+  "reporte": null,
+  "prioridad": 3
+ },
+ {
+  "id": "20261203-2",
+  "origen": "visual",
+  "tipo": "terreno_entre_calzadas",
+  "x": 624,
+  "z": 1526,
+  "cam": null,
+  "detalle": "Ramal de la Autovía de Roquetas que entra en la glorieta (oeste, junto a la Autovía del Mediterráneo): en la cuña entre el ramal y el anillo queda una mancha de terreno rojizo de la ortofoto sin acera ni bordillo, y la acera del ramal se corta en escalones sueltos (captura sw8 y cenital). A 60 m de 20261124-7, distinto sitio.",
+  "reporte": null,
+  "prioridad": 3
+ },
+ {
+  "id": "20261203-3",
+  "origen": "visual",
+  "tipo": "calzadas_solapadas",
+  "x": 478,
+  "z": 873,
+  "cam": null,
+  "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada.",
+  "reporte": null,
+  "prioridad": 3
  }
 ]

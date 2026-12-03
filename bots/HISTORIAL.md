@@ -288,3 +288,15 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 4-2, 5: 4-1).
 - Rendimiento (perf2, nr): 436 calls, 547 899 tris (antes 436 / 553 867; 0 % / −1,1 %).
 - Publicado: commit 2ae0ccf. El workflow «Publicar juego» (run 46810719718) terminó en success. Web publicada.
+
+## 2026-12-03 — Inspector (semilla 337)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 3 fallos nuevos en la cola (20 en total), los tres de prioridad 3:
+  - 20261203-1 (562,3279): glorieta de Calle Ponferrada, acera del anillo a trozos y cuñas de terreno entre las entradas (misma causa que las otras glorietas).
+  - 20261203-2 (624,1526): ramal de la Autovía de Roquetas a la glorieta oeste, mancha de terreno rojizo en la cuña y acera del ramal cortada a escalones.
+  - 20261203-3 (478,873): bifurcación de la Carretera de Aguadulce a Alicún / Camino de las Yeseras, calzadas solapadas con escalón visible y paso de cebra cortado.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de ayer, todos conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. (2297,1394) a ras de suelo: cuesta normal junto al campo de fútbol.
+- Revisado y NO es fallo: sw0 Calle Santa Fe, sw1/sw2 Calle Mayor, sw5 glorieta de Av. Carlos III (salida de carrera), sw6 Calle Pau Casals, sw7 Calle Puerto del Rosario: normales. sw4 (3604,2017): la captura cercana queda dentro de un bloque; la cenital no muestra nada raro.
+- Motos 5–8 en Calle Tomás Bretón (2245,1928), vista lateral y vista interior (camMode 2) acelerando (6, 12, 21 y 25 km/h, 0,05 m sobre el suelo): bien las 4.
+- Rendimiento (inspector, sin reportes): 419 calls, 409 728 tris, 204 texturas, 2087 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 5-0, 5: 4-0).
