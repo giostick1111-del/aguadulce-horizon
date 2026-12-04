@@ -324,3 +324,16 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Pueblo Blanco / Plaza Zoraida (1344,2682), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo; 0–7 km/h en 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 516 calls, 495 455 tris, 194 texturas, 2021 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 1-2, 5: 2-2).
+
+## 2026-12-04 — Mecánico
+- Arreglados 2 fallos (pasan a procesados), con dos reglas generales en `buildRoads` (`f3_world3d.js`):
+  - 20261204-1 (645,3300), Avenida de la Fabriquilla / Calle Miranda del Ebro: franjas de tierra entre la acera y las fachadas.
+    Causa: la acera solo llegaba hasta la fachada si estaba a menos de 7 m del bordillo; en esta avenida (dos calzadas de un sentido) las fachadas están a 11–13 m y quedaban 8–10 m de tierra.
+    Arreglo: la acera llega hasta la fachada si está a menos de 14 m (`FW`), sin cruzar otra calzada ni un parque (`inPk`, para no pisar el césped y que no parpadee); lo mismo en las esquinas (`wOut`).
+  - 20261204-2 (735,1285), glorieta junto a la Autovía de Roquetas: pasos de cebra que acababan en tierra.
+    Causa: los pasos de cebra se ponían también fuera del casco urbano, donde por regla no hay acera.
+    Arreglo: solo se pone paso de cebra si hay casco urbano (`urban`) a los dos lados (`inB`/`urban` se suben al principio de `buildRoads`). La isleta rojiza de (705,1305) es terreno fuera del casco urbano, como 20261203-2; no se toca.
+  - Revisado: cenital y a ras de suelo de los dos sitios; cenital antes/después en Av. Carlos III (3102,2034), Calle Isla Terreros (2300,2500), Calle Orquídea (1787,2569), (2700,2200) y Calle Don Juan de Austria (1344,2682): sin cambios a peor (algo más de acera hasta las fachadas). Log: `env aceras 42572 esquinas 1016 sueltas 104` (antes 42542 / 1016 / 116).
+- No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios este turno.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 1-4, 5: 5-2).
+- Rendimiento (perf2, nr): 436 calls, 548 328 tris (antes 436 / 548 660; 0 % / −0,1 %).

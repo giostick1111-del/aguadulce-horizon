@@ -649,5 +649,37 @@
   "detalle": "Glorieta de Calle Ponferrada (zona sur-oeste): la acera del anillo está a trozos; entre las entradas de la glorieta asoman cuñas de terreno (ortofoto beige) y en una isleta una losa de acera con punta afilada sobresale hacia la calzada (capturas sw9 y cenital). Misma causa que 20261126-2/20261122-11 (las glorietas no entran en la regla de esquinas). | 2026-12-03 Mecánico: arreglado. Las glorietas no entraban en la regla de esquinas (el anillo es r[4]=2 y el cruce entrada-anillo contaba como 1 calle): ahora el anillo cuenta en los cruces, se pavimentan las esquinas entre cada entrada y el anillo (nunca entre dos tramos del anillo, que es el lado de la isleta) y la acera del anillo se corta exactamente en cada entrada.",
   "reporte": null,
   "prioridad": 3
+ },
+ {
+  "id": "20261204-1",
+  "origen": "visual",
+  "tipo": "terreno_sobre_acera",
+  "x": 645,
+  "z": 3300,
+  "cam": [
+   658,
+   3301,
+   640,
+   3300
+  ],
+  "detalle": "Avenida de la Fabriquilla (cruce con Calle Miranda del Ebro, zona oeste): a ambos lados de la avenida queda una franja larga de terreno de la ortofoto (tierra) entre la acera y las fachadas de los bloques, en pleno casco urbano. Se ve en la cenital y a ras de suelo (captura sw9 y g9). Debería ser acera/explanada pavimentada hasta la fachada. | 2026-12-04 Mecánico: arreglado. La acera llegaba a la fachada solo si esta estaba a menos de 7 m del bordillo; en la avenida (calzadas de un sentido separadas) las fachadas están a 11-13 m y quedaba tierra. Ahora la acera llega hasta la fachada si está a menos de 14 m (sin cruzar otra calzada ni un parque), también en las esquinas (wOut).",
+  "reporte": null,
+  "prioridad": 3
+ },
+ {
+  "id": "20261204-2",
+  "origen": "visual",
+  "tipo": "paso_cebra_a_tierra",
+  "x": 735,
+  "z": 1285,
+  "cam": [
+   724,
+   1342,
+   724,
+   1272
+  ],
+  "detalle": "Glorieta junto a la Autovía de Roquetas / Autovía del Mediterráneo (~724,1272): los pasos de cebra de las entradas norte y este terminan en tierra (no hay acera al otro lado) y la isleta triangular de la entrada suroeste (~705,1305) tiene la mancha de terreno rojizo como en 20261203-2. Se ve en sw4 y en la cenital t4. Nota: el Mecánico dejó 20261203-2 sin tocar por estar fuera del casco urbano; aquí lo raro son sobre todo los pasos de cebra sin acera. | 2026-12-04 Mecánico: arreglado. Los pasos de cebra se ponían también fuera del casco urbano, donde no hay acera; ahora solo se ponen si hay casco urbano a los dos lados. La isleta rojiza de (705,1305) es terreno fuera del casco urbano, igual que 20261203-2 (no se toca).",
+  "reporte": null,
+  "prioridad": 3
  }
 ]
