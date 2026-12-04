@@ -313,3 +313,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos; se ejecuta como `python3 dbgload.py`, no con `run.py`); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 1-1, 7: 3-0, 5: 3-2).
 - Rendimiento (perf2, nr): 436 calls, 548 660 tris (antes 436 / 547 899; 0 % / +0,1 %).
 - Publicado: commit 01e61b9. El workflow «Publicar juego» (run 47034992963) terminó en success. Web publicada.
+
+## 2026-12-04 — Inspector (semilla 338)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos en la cola (19 en total), los dos de prioridad 3:
+  - 20261204-1 (645,3300): Avenida de la Fabriquilla / Calle Miranda del Ebro, franjas de tierra de la ortofoto entre la acera y las fachadas a ambos lados, en pleno casco urbano.
+  - 20261204-2 (735,1285): glorieta junto a la Autovía de Roquetas, pasos de cebra que acaban en tierra (sin acera) e isleta con mancha rojiza.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, todos conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. A ras de suelo: (2065,761) escalón 132,0→134,4 m; (3502,1525) y Puerto de Piqueras (3421,1507) +3 m en 5 m (pendiente real); (4451,1747) caída 26,0→23,7 m con la raja negra del borde; Calle de Virginia (2369,1490) cuesta normal.
+- Revisado y NO es fallo: sw0 Calle Florencia, sw2 glorieta con palmeras (Autovía de Roquetas), sw3 Calle Sierra de las Estancias, sw5 Calle Alfaguara, sw7 Av. de Carlos III, sw8 Calle Pueblo Blanco. sw6 (824,3008) salió con la cámara pegada a una fachada; a ras de suelo Calle Mayor está bien. sw1 (182,2800) es el borde ya apuntado en 20261122-12.
+- Motos 5–8 en Calle Pueblo Blanco / Plaza Zoraida (1344,2682), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo; 0–7 km/h en 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 516 calls, 495 455 tris, 194 texturas, 2021 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 1-2, 5: 2-2).
