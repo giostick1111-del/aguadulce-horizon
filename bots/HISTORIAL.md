@@ -337,3 +337,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados: prioridad 1 (20261123-3, 20261124-1) y el resto ya diagnosticados, sin cambios este turno.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 1-4, 5: 5-2).
 - Rendimiento (perf2, nr): 436 calls, 548 328 tris (antes 436 / 548 660; 0 % / −0,1 %).
+- Publicado: commit 672130f. El workflow «Publicar juego» (run 47266399003) terminó en success. Web publicada.
