@@ -6,7 +6,7 @@
     "x": 3506,
     "z": 1496,
     "cam": null,
-    "detalle": "curvatura 2.47 m en Calle Puerto de Bonalgua. A ras de suelo: escalón de 3.2 m en 5 m (90.2→93.4) entre edificios; luego pendiente irregular. | 2026-11-23 Mecánico: tras el arreglo de juntas (junctionFix) la curvatura medida aquí baja a 0.94 m; probablemente resuelto, falta confirmarlo a ras de suelo. | 2026-11-23 Mecánico (2º): aquí 0,89 m y coche soltado 0 m, pero a 30 m, en (3502,1525), queda un punto de 2,32 m en la misma calle; se deja para revisar. | 2026-11-23 Mecánico (3º): el punto (3502,1525) es el cambio de pendiente de 10 % a 45 % (calle real muy empinada) en el cruce con Puerto de Navacerrada; no arreglado. | 2026-11-24 Inspector: (3502,1525) sigue con curvatura 2,32 m. | 2026-11-25 Inspector: sigue: 2,32 m en (3502,1525); a ras de suelo la calzada sube en quiebro entre los edificios. | 2026-11-26 Inspector: sigue: 2,32 m en (3502,1525). | 2026-11-28 Inspector: sigue: 2,32 m en (3502,1525); a ras de suelo la calzada sube en quiebro entre los edificios. | 2026-12-02 Inspector: sigue: 2,32 m en (3502,1525); perfil a ras de suelo 78,7→82,1 m en 5 m.",
+    "detalle": "curvatura 2.47 m en Calle Puerto de Bonalgua. A ras de suelo: escalón de 3.2 m en 5 m (90.2→93.4) entre edificios; luego pendiente irregular. | 2026-11-23 Mecánico: tras el arreglo de juntas (junctionFix) la curvatura medida aquí baja a 0.94 m; probablemente resuelto, falta confirmarlo a ras de suelo. | 2026-11-23 Mecánico (2º): aquí 0,89 m y coche soltado 0 m, pero a 30 m, en (3502,1525), queda un punto de 2,32 m en la misma calle; se deja para revisar. | 2026-11-23 Mecánico (3º): el punto (3502,1525) es el cambio de pendiente de 10 % a 45 % (calle real muy empinada) en el cruce con Puerto de Navacerrada; no arreglado. | 2026-11-24 Inspector: (3502,1525) sigue con curvatura 2,32 m. | 2026-11-25 Inspector: sigue: 2,32 m en (3502,1525); a ras de suelo la calzada sube en quiebro entre los edificios. | 2026-11-26 Inspector: sigue: 2,32 m en (3502,1525). | 2026-11-28 Inspector: sigue: 2,32 m en (3502,1525); a ras de suelo la calzada sube en quiebro entre los edificios. | 2026-12-02 Inspector: sigue: 2,32 m en (3502,1525); perfil a ras de suelo 78,7→82,1 m en 5 m. | 2026-12-05 Inspector: sigue: 2,32 m en (3502,1525).",
     "reporte": null,
     "prioridad": 1
   },
@@ -107,6 +107,17 @@
     "prioridad": 2
   },
   {
+    "id": "20261205-1",
+    "origen": "visual",
+    "tipo": "calzada_ladera",
+    "x": 4486,
+    "z": 1764,
+    "cam": null,
+    "detalle": "Glorieta de la costa este, justo en la salida del «Circuito Carlos III» (aro rosa de la carrera): a ras de suelo, la calzada que llega a la glorieta desde el oeste queda tapada por una ladera de terreno (duna con textura de ortofoto) que sube por encima del asfalto; desde la salida se ve el terreno cortando la calle. En la cenital, entre la calzada y la glorieta hay tierra en lugar de asfalto. Está a ~37 m de 20261124-1 (escalón) pero es otro punto. Capturas sw2/c2g del 2026-12-05 (semilla 339).",
+    "reporte": null,
+    "prioridad": 2
+  },
+  {
     "id": "20261122-8",
     "origen": "auto",
     "tipo": "coche_en_el_aire",
@@ -191,6 +202,17 @@
     "z": 873,
     "cam": null,
     "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada.",
+    "reporte": null,
+    "prioridad": 3
+  },
+  {
+    "id": "20261205-2",
+    "origen": "visual",
+    "tipo": "terreno_sobre_acera",
+    "x": 2789,
+    "z": 3075,
+    "cam": null,
+    "detalle": "Paseo Marítimo de Aguadulce (zona oeste, junto a la playa): la acera del lado de tierra termina en un escalón y pegado a ella sube un talud de terreno marrón más alto que la acera, sin bordillo ni transición; a ras de suelo parece que la acera está hundida en la ladera. Capturas sw8/c8g del 2026-12-05.",
     "reporte": null,
     "prioridad": 3
   }

@@ -338,3 +338,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (7: 1-4, 5: 5-2).
 - Rendimiento (perf2, nr): 436 calls, 548 328 tris (antes 436 / 548 660; 0 % / −0,1 %).
 - Publicado: commit 672130f. El workflow «Publicar juego» (run 47266399003) terminó en success. Web publicada.
+
+## 2026-12-05 — Inspector (semilla 339)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos en la cola (19 en total):
+  - 20261205-1 (4486,1764), prioridad 2: glorieta de la costa este en la salida del «Circuito Carlos III», la calzada que llega desde el oeste queda tapada por una ladera de terreno.
+  - 20261205-2 (2789,3075), prioridad 3: Paseo Marítimo de Aguadulce, la acera acaba en escalón y pegado sube un talud de terreno más alto que ella.
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, todos conocidos (no se repiten las capturas a ras de suelo, ya hechas y sin cambios); ningún coche bajo el suelo, dentro de edificios ni expulsado.
+- Revisado y NO es fallo: sw0 Calle de Austin, sw1 Av. de Carlos III, sw3 Calle junto al C.E.I.P. Francisco Saiz Sanz, sw4 Calle de Santa Mónica (lo verde es un parque, cenital bien), sw5/sw6 Calle de Oregón, sw7 Calle José Luis Perales (la mancha turquesa es la ortofoto de un solar, plano y sin escalones), sw9 Paseo Marítimo. El aro/columna rosa de sw2/sw8 es el marcador de carrera, no una figura.
+- Motos 5–8 en Calle de Oregón (3054,1759), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo; 0–7 km/h en 1,8 s de acelerador, como el día 04).
+- Rendimiento (inspector, sin reportes): 618 calls, 790 472 tris, 191 texturas, 2008 geometrías (más que el día 04: 516 / 495 455; puede deberse a la posición de la cámara con esta semilla, a vigilar).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 2-0, 7: 2-3, 5: 4-1).
