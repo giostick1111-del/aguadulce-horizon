@@ -681,5 +681,16 @@
   "detalle": "Glorieta junto a la Autovía de Roquetas / Autovía del Mediterráneo (~724,1272): los pasos de cebra de las entradas norte y este terminan en tierra (no hay acera al otro lado) y la isleta triangular de la entrada suroeste (~705,1305) tiene la mancha de terreno rojizo como en 20261203-2. Se ve en sw4 y en la cenital t4. Nota: el Mecánico dejó 20261203-2 sin tocar por estar fuera del casco urbano; aquí lo raro son sobre todo los pasos de cebra sin acera. | 2026-12-04 Mecánico: arreglado. Los pasos de cebra se ponían también fuera del casco urbano, donde no hay acera; ahora solo se ponen si hay casco urbano a los dos lados. La isleta rojiza de (705,1305) es terreno fuera del casco urbano, igual que 20261203-2 (no se toca).",
   "reporte": null,
   "prioridad": 3
+ },
+ {
+  "id": "20261205-2",
+  "origen": "visual",
+  "tipo": "terreno_sobre_acera",
+  "x": 2789,
+  "z": 3075,
+  "cam": null,
+  "detalle": "Paseo Marítimo de Aguadulce (zona oeste, junto a la playa): la acera del lado de tierra termina en un escalón y pegado a ella sube un talud de terreno marrón más alto que la acera, sin bordillo ni transición; a ras de suelo parece que la acera está hundida en la ladera. Capturas sw8/c8g del 2026-12-05. | 2026-12-05 Mecánico: arreglado. Detrás del canto exterior de la acera (sin fachada) el terreno subía 1-2,5 m en 5 m y la acera quedaba hundida contra el talud. Regla general nueva en buildRoads (f3_world3d.js, `muro`): si el terreno sube más de 0,6 m en los 5 m de detrás de la acera o del borde exterior de una esquina (sin cruzar otra calzada ni fachada), se levanta un murete de hormigón hasta la altura de la ladera (máx. 3,5 m), en la misma malla que los bordillos (sin llamadas de dibujo nuevas). Queda un hueco sin acera de unos 8 m junto al cruce con la calle cls 4 de (2796,3065), anterior a este arreglo.",
+  "reporte": null,
+  "prioridad": 3
  }
 ]

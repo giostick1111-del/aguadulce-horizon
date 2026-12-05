@@ -207,7 +207,14 @@ function buildRoads(){
   /* parques (no se pavimenta encima: el césped va a la misma altura y parpadearía) */
   const FW=14,PKB=PARKS.map(([t,P])=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}return{P,x0,z0,x1,z1}});
   const inPk=(x,z)=>{for(const b of PKB)if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1&&inPoly(b.P,x,z))return true;return false};
-  let wkN=0,wkDrop=0;
+  let wkN=0,wkDrop=0,mur=0;
+  /* muro de contención: si detrás del canto exterior de la acera (sin fachada) el terreno sube más de 0,6 m en 5 m, se levanta un murete de
+     hormigón hasta la altura de la ladera (antes la acera quedaba hundida contra un talud de tierra sin bordillo ni transición) */
+  const muro=(x0,z0,x1,z1,qnx,qnz,nx,nz,t0,t1,free)=>{let g0=-1e9,g1=-1e9;
+    for(let t=.6;t<=4.81;t+=.6){const ax0=x0+qnx*t,az0=z0+qnz*t,ax1=x1+nx*t,az1=z1+nz*t;if(!free(ax0,az0)||!free(ax1,az1)||inB(ax0,az0)||inB(ax1,az1)){if(t<.7)return;break}/* otra calle o una fachada detrás: se mira solo hasta ella */g0=Math.max(g0,H(ax0,az0));g1=Math.max(g1,H(ax1,az1))}
+    if(g0-t0<=.6&&g1-t1<=.6)return;// (g = -1e9 si no se pudo mirar)
+    const w0=clamp(g0+.15,t0,t0+3.5),w1=clamp(g1+.15,t1,t1+3.5),vw=curbs.p.length/3;mur++;
+    curbs.p.push(x0,t0,z0,x1,t1,z1,x1,w1,z1,x0,w0,z0,x0+qnx*.35,w0,z0+qnz*.35,x1+nx*.35,w1,z1+nz*.35);curbs.i.push(vw,vw+1,vw+2,vw,vw+2,vw+3,vw+3,vw+2,vw+5,vw+3,vw+5,vw+4)};
   for(const q of WALKQ){const P=q.PW,n=P.length/2;const T=[];for(let i=0;i<n;i++){const i0=Math.max(0,i-1),i1=Math.min(n-1,i+1);let tx=P[i1*2]-P[i0*2],tz=P[i1*2+1]-P[i0*2+1];const L=Math.hypot(tx,tz)||1;T.push(-tz/L,tx/L)}
     for(const sd of [1,-1]){let run=[],ry=[],rw=[],rb=0,rf=[];
       // anchura en cada vértice
@@ -229,7 +236,8 @@ function buildRoads(){
             // canto exterior de la acera (escalón hacia el solar o la tierra)
             if(k){const px=run[k*2-2],pz=run[k*2-1];const pk=k-1,pi0=Math.max(0,pk-1),pi1=Math.min(m-1,pk+1);let ux=run[pi1*2]-run[pi0*2],uz=run[pi1*2+1]-run[pi0*2+1];const Lu=Math.hypot(ux,uz)||1;const qnx=-uz/Lu*sd,qnz=ux/Lu*sd;
               const x0=px+qnx*(q.hw+rw[pk]),z0=pz+qnz*(q.hw+rw[pk]),x1=x+nx*c,z1=z+nz*c;const dc=v=>v>5e3?v-1e4:v,ya=q.yc&&rf[pk]?dc(ry[pk]):null,yb=q.yc&&rf[k]?dc(ry[k]):null;const vv=curbs.p.length/3;
-              curbs.p.push(x0,H(x0,z0)-.08,z0,x1,H(x1,z1)-.08,z1,x1,surfY(x1,z1,yb,.17)+.004,z1,x0,surfY(x0,z0,ya,.17)+.004,z0);curbs.i.push(vv,vv+1,vv+2,vv,vv+2,vv+3)}}
+              curbs.p.push(x0,H(x0,z0)-.08,z0,x1,H(x1,z1)-.08,z1,x1,surfY(x1,z1,yb,.17)+.004,z1,x0,surfY(x0,z0,ya,.17)+.004,z0);curbs.i.push(vv,vv+1,vv+2,vv,vv+2,vv+3);
+              if(!rf[pk]&&!rf[k])muro(x0,z0,x1,z1,qnx,qnz,nx,nz,surfY(x0,z0,ya,.17)+.004,surfY(x1,z1,yb,.17)+.004,(x,z)=>offRoad(q,x,z,.3))}}
           wkN+=m;
           // bordillo: solo donde hay acera, desde el borde de la calzada hasta el nivel de la acera
           for(let k=0;k<run.length/2-1;k++){const ax=run[k*2],az=run[k*2+1],bx=run[k*2+2],bz=run[k*2+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L,nz=(bx-ax)/L,off=sd*(q.hw+.02);
@@ -263,9 +271,12 @@ function buildRoads(){
           const qa=a.hw+wa,qb=b.hw+wb;pts=[[oax,oaz],[j.x+nax*qa,j.z+naz*qa]];const a0=a.ang+Math.PI/2;let a1=b.ang-Math.PI/2;while(a1<a0)a1+=TAU;const ns=Math.max(1,Math.ceil((a1-a0)/.4));
           for(let m=1;m<ns;m++){const f=m/ns,an=a0+(a1-a0)*f,rr=qa+(qb-qa)*f;pts.push([j.x+Math.cos(an)*rr,j.z+Math.sin(an)*rr])}pts.push([j.x+nbx*qb,j.z+nbz*qb],[obx,obz])}
         pts.unshift([pax,paz]);pts.push([pbx,pbz]);// desde el borde de la calzada (el centro queda bajo el asfalto, que se pinta encima)
-        for(let m=0;m+1<pts.length;m++)tri(j.x,j.z,pts[m][0],pts[m][1],pts[m+1][0],pts[m+1][1])}}
+        for(let m=0;m+1<pts.length;m++)tri(j.x,j.z,pts[m][0],pts[m][1],pts[m+1][0],pts[m+1][1]);
+        // muro de contención también en el borde exterior de la esquina (si no, el talud se metía entre los tramos de acera del cruce)
+        for(let m=1;m+2<pts.length;m++){const [x0,z0]=pts[m],[x1,z1]=pts[m+1],L=Math.hypot(x1-x0,z1-z0);if(L<.3)continue;let nx=-(z1-z0)/L,nz=(x1-x0)/L;if(nx*((x0+x1)/2-j.x)+nz*((z0+z1)/2-j.z)<0){nx=-nx;nz=-nz}
+          muro(x0,z0,x1,z1,nx,nz,nx,nz,H(x0,z0)+.174,H(x1,z1)+.174,(x,z)=>!onRd(x,z))}}}
     while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);
-    console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop)}
+    console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop,'muros',mur)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
   rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);

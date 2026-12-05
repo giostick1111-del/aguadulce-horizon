@@ -349,3 +349,20 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle de Oregón (3054,1759), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo; 0–7 km/h en 1,8 s de acelerador, como el día 04).
 - Rendimiento (inspector, sin reportes): 618 calls, 790 472 tris, 191 texturas, 2008 geometrías (más que el día 04: 516 / 495 455; puede deberse a la posición de la cámara con esta semilla, a vigilar).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 2-0, 7: 2-3, 5: 4-1).
+
+## 2026-12-05 — Mecánico
+- Arreglado 1 fallo (pasa a procesados), con una regla general nueva en `buildRoads` (`f3_world3d.js`, función `muro`):
+  - 20261205-2 (2789,3075), Paseo Marítimo de Aguadulce: la acera del lado de tierra acababa en escalón contra un talud de terreno más alto.
+    Causa: detrás del canto exterior de la acera (sin fachada) el terreno sube 1–2,5 m en 5 m (3,4→6,0 m) y no había nada entre la acera y la ladera.
+    Arreglo: si detrás del canto exterior de una acera sin fachada, o del borde exterior de una esquina pavimentada, el terreno sube más de 0,6 m en 5 m
+    (sin cruzar otra calzada ni un edificio: se mira solo hasta ellos), se levanta un murete de hormigón en el canto hasta la altura de la ladera
+    (+0,15 m, máx. 3,5 m) con albardilla de 0,35 m. Va en la misma malla que los bordillos (0 llamadas de dibujo nuevas); empieza justo encima del
+    canto del bordillo para no solapar caras (sin parpadeos). Log: `muros 1770`.
+  - Revisado: a ras de suelo en los dos sentidos del Paseo y en cenital, antes/después; 8 vistas de `walk.py` y Av. de Carlos III (3102,2034) sin nada raro.
+    Queda un hueco sin acera de ~8 m junto al cruce con la calle cls 4 de (2796,3065) (anterior a este arreglo).
+- No arreglados:
+  - 20261205-1 (4486,1764): revisado a ras de suelo; el Paseo Marítimo que llega por el oeste está bien. Lo tapado es la calle sin nombre cls 3 (z≈1740)
+    que entra a la glorieta por el oeste a 7 m de la vía cls 1 (5 m más alta): misma causa que 20261124-1 (rejilla de terreno de 6 m). Se deja en la cola con la nota.
+  - Prioridad 1 (20261123-3, 20261124-1) y el resto: ya diagnosticados, sin cambios este turno.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 4-1).
+- Rendimiento (perf2, nr): 436 calls, 552 348 tris (antes 436 / 548 328; 0 % / +0,7 %).

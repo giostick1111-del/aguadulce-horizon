@@ -113,7 +113,7 @@
     "x": 4486,
     "z": 1764,
     "cam": null,
-    "detalle": "Glorieta de la costa este, justo en la salida del «Circuito Carlos III» (aro rosa de la carrera): a ras de suelo, la calzada que llega a la glorieta desde el oeste queda tapada por una ladera de terreno (duna con textura de ortofoto) que sube por encima del asfalto; desde la salida se ve el terreno cortando la calle. En la cenital, entre la calzada y la glorieta hay tierra en lugar de asfalto. Está a ~37 m de 20261124-1 (escalón) pero es otro punto. Capturas sw2/c2g del 2026-12-05 (semilla 339).",
+    "detalle": "Glorieta de la costa este, justo en la salida del «Circuito Carlos III» (aro rosa de la carrera): a ras de suelo, la calzada que llega a la glorieta desde el oeste queda tapada por una ladera de terreno (duna con textura de ortofoto) que sube por encima del asfalto; desde la salida se ve el terreno cortando la calle. En la cenital, entre la calzada y la glorieta hay tierra en lugar de asfalto. Está a ~37 m de 20261124-1 (escalón) pero es otro punto. Capturas sw2/c2g del 2026-12-05 (semilla 339). | 2026-12-05 Mecánico: revisado a ras de suelo y en cenital: la calzada del Paseo Marítimo que llega por el oeste está bien; lo que queda tapado es la calle sin nombre cls 3 (ri 29, z≈1740, a 22 m) que entra en la glorieta por el oeste pegada a 7 m de la vía cls 1 a 27 m: es la misma causa que 20261124-1 (dos calzadas paralelas con 5 m de desnivel y rejilla de terreno de 6 m). Sin arreglar.",
     "reporte": null,
     "prioridad": 2
   },
@@ -202,17 +202,6 @@
     "z": 873,
     "cam": null,
     "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
-    "id": "20261205-2",
-    "origen": "visual",
-    "tipo": "terreno_sobre_acera",
-    "x": 2789,
-    "z": 3075,
-    "cam": null,
-    "detalle": "Paseo Marítimo de Aguadulce (zona oeste, junto a la playa): la acera del lado de tierra termina en un escalón y pegado a ella sube un talud de terreno marrón más alto que la acera, sin bordillo ni transición; a ras de suelo parece que la acera está hundida en la ladera. Capturas sw8/c8g del 2026-12-05.",
     "reporte": null,
     "prioridad": 3
   }
