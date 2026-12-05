@@ -366,3 +366,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
   - Prioridad 1 (20261123-3, 20261124-1) y el resto: ya diagnosticados, sin cambios este turno.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 4-1).
 - Rendimiento (perf2, nr): 436 calls, 552 348 tris (antes 436 / 548 328; 0 % / +0,7 %).
+- Publicado: commit 5553511. El workflow «Publicar juego» del push (run 47478982511) falló en deploy-pages («Deployment failed, try again later»; al relanzar el job, «Multiple artifacts named github-pages»). Se lanzó a mano (workflow_dispatch, run 47479475787) y terminó en success. Web publicada.
