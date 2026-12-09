@@ -61,6 +61,12 @@ function strKeep(c){const a=strAt(c.x,c.z,c.y);if(!a||Math.abs(c.y-a.y)>1.6)retu
   if(st.inSd){const P=st.P,i=a.i,tx=P[i*2+2]-P[i*2],tz=P[i*2+3]-P[i*2+1],ax=P[i*2],az=P[i*2+1];if(Math.sign((c.x-ax)*-tz+(c.z-az)*tx)===st.inSd)lim=st.inO-.35-CARS[c.t].W*.45}
   if(a.d>lim){const P=st.P,i=a.i,ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],px=ax+(bx-ax)*a.t,pz=az+(bz-az)*a.t,ux=(c.x-px)/a.d,uz=(c.z-pz)/a.d;c.x=px+ux*lim;c.z=pz+uz*lim;const vn=c.vx*ux+c.vz*uz;if(vn>0){c.vx-=vn*ux*1.3;c.vz-=vn*uz*1.3;if(vn>6)onCrash(c,vn)}}
   if(st.kind==='p'&&a.s>st.L-3){c.vx*=.5;c.vz*=.5}}
+/* cámara de persecución: si el coche va por un puente y la cámara queda pegada a la barandilla o fuera del tablero, se mete hacia dentro
+   (a 0,75 m del canto): metida en el pretil, la barandilla de 7 cm se ve de canto como un gran plano gris que tapa el cielo */
+function strCamKeep(c,p){const a=strAt(c.x,c.z,c.y);if(!a||a.st.kind!=='b'||Math.abs(c.y-a.y)>1.6)return;const st=a.st,P=st.P;const l=STR.grid.get(Math.floor(p.z/16)*1000+Math.floor(p.x/16));if(!l)return;let b=null;
+  for(const [s2,i] of l){if(s2!==st)continue;const ax=P[i*2],az=P[i*2+1],dx=P[i*2+2]-ax,dz=P[i*2+3]-az,L2=dx*dx+dz*dz||1;const t=clamp(((p.x-ax)*dx+(p.z-az)*dz)/L2,0,1),px=ax+dx*t,pz=az+dz*t,d=Math.hypot(p.x-px,p.z-pz);if(!b||d<b.d)b={d,px,pz,sd:Math.sign((p.x-ax)*-dz+(p.z-az)*dx)||1,s:st.S[i]+(st.S[i+1]-st.S[i])*t}}
+  if(!b||b.d<.01||b.s<.5||b.s>st.L-.5)return;if(b.sd===st.inSd)return;// lado de la otra calzada gemela: sin barandilla
+  const lim=st.hw+.7-.75;if(b.d<=lim||b.d>st.hw+3)return;const k=lim/b.d;p.x=b.px+(p.x-b.px)*k;p.z=b.pz+(p.z-b.pz)*k}
 function strCeil(x,z,y){const a=strAt(x,z,y);return a&&a.st.kind!=='b'?a.y+4.9:Infinity}
 
 /* ---- geometría ---- */

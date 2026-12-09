@@ -377,3 +377,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Hilarión Eslava (2091,1586), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo, no bloqueadas; 0–8 km/h tras 1,8 s de acelerador, como días anteriores).
 - Rendimiento (inspector, sin reportes): 386 calls, 243 323 tris, 189 texturas, 1981 geometrías (menos que el día 05: 618 / 790 472; depende de la posición de la cámara con cada semilla).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 6-2, 5: 3-3).
+
+## 2026-12-09 — Mecánico
+- Arreglado 1 fallo (pasa a procesados), con una regla general nueva para la cámara:
+  - 20261209-1 (952,2645), Avenida de Carlos III, paso elevado: el «gran plano gris triangular» es la barandilla de acero del puente (tira de 7 cm a 1,25–1,32 m sobre el tablero) vista de canto desde 0,3 m.
+    Causa: la cámara quedaba metida en el pretil (a 3,96 m del eje; canto del tablero a 4,51 m). En juego, la cámara de persecución puede ir a parar ahí o incluso fuera del tablero (prueba: coche junto al pretil girado hacia dentro → cámara a 8,85 m del eje, en el aire fuera del puente, viendo el canto del tablero).
+    Arreglo: `strCamKeep` (f13_struct.js), llamada en `updateCamera` (f6_main.js) en vista de persecución: si el coche va por un puente y la cámara queda a menos de 0,75 m del canto o fuera del tablero en el lado con barandilla, se mete hacia dentro hasta 0,75 m del canto (el lado de la calzada gemela, sin barandilla, no se toca). Con el arreglo, misma prueba: cámara a 3,76 m del eje, sin plano gris. No cambia geometría ni iluminación.
+- No arreglados este turno: el resto de la cola (prioridad 1: 20261123-3 y 20261124-1, y los de prioridad 2–3), ya diagnosticados en turnos anteriores como nudos de terreno/rejilla de 6 m o geometría de OSM; sin cambios.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 33, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-2, 5: 6-3).
+- Rendimiento (perf2, nr): 436 calls, 551 006 tris (antes 436 / 552 348; 0 % / −0,2 %).

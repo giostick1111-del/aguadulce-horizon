@@ -152,7 +152,7 @@ function updateCamera(dt){const c=ME,T=CARS[c.t],sp=Math.hypot(c.vx,c.vz);
     const ly=LOOK.yaw+(keys.KeyB?Math.PI:0),tx=(c.steer||0)*3.2;const fw=new THREE.Vector3(e.x+Math.sin(ly)*12+tx*Math.cos(ly),e.y-(I.down||.55)+LOOK.pitch*12,e.z+Math.cos(ly)*12);
     b.localToWorld(e);b.localToWorld(fw);camP.copy(e);camL.copy(fw);const up=new THREE.Vector3(0,1,0).applyQuaternion(b.getWorldQuaternion(new THREE.Quaternion()));camera.up.copy(up)}
   else if(camMode===2){camP.set(c.x+Math.sin(c.yaw)*.35,c.y+hgt,c.z+Math.cos(c.yaw)*.35);camL.set(c.x+Math.sin(c.yaw)*20,c.y+hgt-.6+Math.sin(-c.pitch)*-20,c.z+Math.cos(c.yaw)*20)}
-  else{const tgt=new THREE.Vector3(tx,ty,tz);if(!camInit)camP.copy(tgt);const kx=Math.min(1,dt*10),ky=Math.min(1,dt*5);camP.x+=(tgt.x-camP.x)*kx;camP.z+=(tgt.z-camP.z)*kx;camP.y+=(tgt.y-camP.y)*ky;const h2=GH(camP.x,camP.z,c.y)+.8;if(camP.y<h2)camP.y=h2;const hc=strCeil(c.x,c.z,c.y)-.3;if(camP.y>hc)camP.y=hc;camL.set(c.x+fx*4,c.y+look,c.z+fz*4)}
+  else{const tgt=new THREE.Vector3(tx,ty,tz);if(!camInit)camP.copy(tgt);const kx=Math.min(1,dt*10),ky=Math.min(1,dt*5);camP.x+=(tgt.x-camP.x)*kx;camP.z+=(tgt.z-camP.z)*kx;camP.y+=(tgt.y-camP.y)*ky;strCamKeep(c,camP);const h2=GH(camP.x,camP.z,c.y)+.8;if(camP.y<h2)camP.y=h2;const hc=strCeil(c.x,c.z,c.y)-.3;if(camP.y>hc)camP.y=hc;camL.set(c.x+fx*4,c.y+look,c.z+fz*4)}
   if(!inside&&camera.up.y!==1)camera.up.set(0,1,0);
   {const nr=inside?.12:.45;if(camera.near!==nr){camera.near=nr;camera.updateProjectionMatrix()}const gm=c.m.userData.glass;if(gm){const op=inside?.1:.4;if(gm.opacity!==op)gm.opacity=op}}
   camera.position.copy(camP);if(shakeT>0){shakeT-=dt;camera.position.x+=rnd(-.12,.12)*shakeT*3;camera.position.y+=rnd(-.12,.12)*shakeT*3}camera.lookAt(camL);camInit=true;
