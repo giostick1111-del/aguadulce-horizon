@@ -367,3 +367,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 4-1).
 - Rendimiento (perf2, nr): 436 calls, 552 348 tris (antes 436 / 548 328; 0 % / +0,7 %).
 - Publicado: commit 5553511. El workflow «Publicar juego» del push (run 47478982511) falló en deploy-pages («Deployment failed, try again later»; al relanzar el job, «Multiple artifacts named github-pages»). Se lanzó a mano (workflow_dispatch, run 47479475787) y terminó en success. Web publicada.
+
+## 2026-12-09 — Inspector (semilla 343)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 1 fallo nuevo en la cola (19 en total):
+  - 20261209-1 (952,2645), prioridad 3: Avenida de Carlos III, al empezar el paso elevado sobre el camino de tierra: a ras de suelo desde la acera derecha, mirando al este, se ve un gran plano gris triangular que tapa el cielo. Desde 8 m de altura no aparece (cara del puente/pretil delante de la cámara).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- Revisado y NO es fallo: sw0/sw1 Calle Alhamilla, sw2 Calle del Mare Nostrum (lo inclinado es un tronco de palmera), sw3/sw4 Av. de Carlos III, sw5 Calle Hilarión Eslava, sw6/sw7 Calle Julio Visconti (cenital de la glorieta bien; lo turquesa es ortofoto), sw9 Carretera de Alicún. El aro rosa es el marcador de carrera.
+- Motos 5–8 en Calle Hilarión Eslava (2091,1586), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo, no bloqueadas; 0–8 km/h tras 1,8 s de acelerador, como días anteriores).
+- Rendimiento (inspector, sin reportes): 386 calls, 243 323 tris, 189 texturas, 1981 geometrías (menos que el día 05: 618 / 790 472; depende de la posición de la cámara con cada semilla).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 6-2, 5: 3-3).

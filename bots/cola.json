@@ -204,5 +204,20 @@
     "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada.",
     "reporte": null,
     "prioridad": 3
+  },
+  {
+    "id": "20261209-1",
+    "origen": "visual",
+    "tipo": "plano_flotante",
+    "x": 952,
+    "z": 2645,
+    "cam": [
+      953.2,
+      59.9,
+      2649.3
+    ],
+    "detalle": "Avenida de Carlos III, al empezar el paso elevado sobre el camino de tierra (calzada a 57,6 m; bajo el puente el suelo baja a 52,5 m hacia x≈982): mirando hacia el este (dirección 0.98,-0.20) desde la acera derecha a 2,2 m de altura se ve un gran plano gris triangular que sube por encima del horizonte a la derecha de la calzada. Desde 8 m de altura o desde otros ángulos no aparece, así que es una cara del puente/estribo o del pretil que queda delante de la cámara y tapa el cielo; el jugador lo ve con la cámara de persecución al ir por la acera o el borde.",
+    "reporte": null,
+    "prioridad": 3
   }
 ]
