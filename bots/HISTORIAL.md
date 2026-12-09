@@ -386,3 +386,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - No arreglados este turno: el resto de la cola (prioridad 1: 20261123-3 y 20261124-1, y los de prioridad 2–3), ya diagnosticados en turnos anteriores como nudos de terreno/rejilla de 6 m o geometría de OSM; sin cambios.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 33, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-2, 5: 6-3).
 - Rendimiento (perf2, nr): 436 calls, 551 006 tris (antes 436 / 552 348; 0 % / −0,2 %).
+- Publicado: commit 3ceb350. El workflow «Publicar juego» (run 48228341391) terminó en success. Web publicada.
