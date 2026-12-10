@@ -387,3 +387,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 33, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-2, 5: 6-3).
 - Rendimiento (perf2, nr): 436 calls, 551 006 tris (antes 436 / 552 348; 0 % / −0,2 %).
 - Publicado: commit 3ceb350. El workflow «Publicar juego» (run 48228341391) terminó en success. Web publicada.
+
+## 2026-12-10 — Inspector (semilla 344)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 0 fallos nuevos; la cola sigue con 18 (sin cambios).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- Revisado y NO es fallo: sw0 Calle Arrayanes (solar de tierra a la altura de la acera), sw1 Av. de la Fabriquilla (1118,3378): el muro blanco largo es un invernadero (cenital: cubierta a franjas), sw2 Calle Violeta, sw3 Calle Ponferrada, sw4 (141,2806) junto a 20261122-12 ya en cola, sw5 Calle Lago de la Encina (3695,1475; cenital de la curva bien, muros de contención), sw6 Calle Piamonte (3130,1458): calle estrecha con fachadas a ~5 m del eje por los dos lados (acera estrecha pero continua); lo de tierra del fondo es la ladera lejana (vista a ras de suelo 30 m más adelante), sw7 Autovía del Mediterráneo, sw8/sw9 Paseo El Palmeral.
+- Motos 5–8 en Paseo del Limonar (2282,2702), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo, no bloqueadas; 5/13/21/25 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 460 calls, 554 153 tris, 190 texturas, 1928 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 1-2, 5: 3-1).
