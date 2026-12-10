@@ -410,3 +410,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
   20261124-6 (198,2719): la «raja negra» está en el paso superior junto al ramal (hueco entre tableros/estribo, f13_struct); 20261203-3 (478,873): solape de la Carretera de Alicún (cls 2) y el Camino de las Yeseras (cls 4) en la Y.
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 4-2, 5: 2-2).
 - Rendimiento (perf2, nr): 437 calls, 550 879 tris (antes 436 / 551 006; +0,2 % / 0 %).
+- Publicado: commit b0dcc9a. El workflow «Publicar juego» (run 48472093064) terminó en success. Web publicada.
