@@ -91,7 +91,7 @@ function buildStructures(){const C=SGB(),A=SGB(),M=SGB(),Lt=SGB(),D=SGB();const 
           q(M,at(a,o-sd*.27,1.25),at(b,o-sd*.27,1.25),at(b,o-sd*.27,1.32),at(a,o-sd*.27,1.32),stl,[a.nx*sd,0,a.nz*sd])}
         q(D,at(a,-eS(-1),-1.1),at(b,-eS(-1),-1.1),at(b,eS(1),-1.1),at(a,eS(1),-1.1),dark,[0,-1,0])
         // pilas cada ~18 m donde hay hueco debajo (sin invadir otras calles)
-        if(Math.floor(a.s/18)!==Math.floor(b.s/18)&&a.s>6&&a.s<st.L-6){for(const o of hw>5?[-hw*.55,hw*.55]:[0]){const x=a.x+a.nx*o,z=a.z+a.nz*o,g=H(x,z);if(a.y-1.1-g<.6)continue;let under=false;for(const rp of roadsNear(x,z)){if(rp.st||rp.cls>5)continue;if(distToRoad(rp,x,z)<rp.hw+1.2){under=true;break}}if(under)continue;
+        if(Math.floor(a.s/18)!==Math.floor(b.s/18)&&a.s>6&&a.s<st.L-6){for(const o of hw>5?[-hw*.55,hw*.55]:[0]){const x=a.x+a.nx*o,z=a.z+a.nz*o,g=H(x,z);if(a.y-1.1-g<.6)continue;let under=false;for(const rp of roadsNear(x,z)){if(rp.st||rp.cls>5)continue;if(distToRoad(rp,x,z,rp.hw+1.2)<rp.hw+1.2){under=true;break}}if(under)continue;
             sgBox(C,x,z,a.tx,a.tz,a.nx,a.nz,-.7,.7,-.7,.7,g-.5,a.y-1.1,wall,true);pil++}}}
       else{// túnel o rampa: paredes, bóveda y luces
         const Hc=st.kind==='p'?3.2:5.2,e=hw+.5;

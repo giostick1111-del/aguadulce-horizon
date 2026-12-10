@@ -40,9 +40,11 @@ for(const r of WD.roads){if(r[4]!==1)continue;let sx=0,sz=0,n=0;for(let i=5;i<r.
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 const fmt=n=>Math.round(n).toLocaleString('es-ES')+' €';
 const IS_TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;
+/* tele (Android TV / cajas con Mi Nube): poca memoria y procesador lento; se juega con mando. Se detecta por la app o con ?tv=1 */
+const IS_TV=/[?&]tv=1\b/.test(location.search)||/MiNubeTV/i.test(navigator.userAgent);
 /* calidad gráfica: 0 baja, 1 media (móviles modernos: sombras reales), 2 alta (PC) */
 const GPUNAME=(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}})();
-const QL=(()=>{let q;try{const s=JSON.parse(localStorage.getItem('ag3d')||'{}');q=s&&s.set&&s.set.q}catch(e){}if(q===0||q===1||q===2)return q;if(!IS_TOUCH)return 2;
+const QL=(()=>{let q;try{const s=JSON.parse(localStorage.getItem('ag3d')||'{}');q=s&&s.set&&s.set.q}catch(e){}if(q===0||q===1||q===2)return q;if(IS_TV)return 0;if(!IS_TOUCH)return 2;
   if(/Apple GPU|Adreno \(TM\) (6[4-9]\d|7\d\d|8\d\d)|Mali-G(7[1-9]|[1-9]\d\d|6[1-9]0)|Immortalis|Xclipse|Maleoon/i.test(GPUNAME))return 1;if((navigator.deviceMemory||4)>=6)return 1;return 0})();
 const HQ=QL>=1,UHQ=QL>=2;
 let S=null;try{S=JSON.parse(localStorage.getItem('ag3d')||'null')}catch(e){}
@@ -143,7 +145,7 @@ function roadNear(x,z,lo,hi,named){let best=null,bd=1e9;const cx=Math.floor(x/GR
 function streetName(x,z){const r=roadNear(x,z,0,7,true);return r&&r.d<30?(WD.names[r.s.n]||''):''}
 
 /* ============ SUELO (textura de lejos) ============ */
-const TW=4096,TH=Math.round(TW*HM/WM);let groundCv;
+const TW=IS_TV?2048:4096,TH=Math.round(TW*HM/WM);let groundCv;
 /* ortofoto PNOA del IGN (máxima actualidad), mismo encuadre que el mapa: es la base del suelo */
 const ORTHO=new Image();const ORTHO_P=new Promise(r=>{ORTHO.onload=()=>r(1);ORTHO.onerror=()=>r(0)});ORTHO.src='__ORTHO__';
 function paintGround(){

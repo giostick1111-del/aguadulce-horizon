@@ -86,7 +86,7 @@ function sunFollow(x,y,z){if(!HQ||!sun)return;const tx=180/sun.shadow.mapSize.x;
   const A=Math.round(a/tx)*tx,B=Math.round(b/tx)*tx;const px=_sr.x*A+_su.x*B+_sd.x*c,py=_sr.y*A+_su.y*B+_sd.y*c,pz=_sr.z*A+_su.z*B+_sd.z*c;
   sun.target.position.set(px,py,pz);sun.position.set(px+_sd.x*330,py+_sd.y*330,pz+_sd.z*330)}
 function initScene(){
-  renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:HQ,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,UHQ?1.5:IS_TOUCH?1:1.2));
+  renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:HQ,powerPreference:'high-performance'});renderer.setPixelRatio(IS_TV?Math.min(devicePixelRatio||1,1280/Math.max(innerWidth,1)):Math.min(devicePixelRatio||1,UHQ?1.5:IS_TOUCH?1:1.2));
   renderer.setClearColor(0xcfe0ea);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   if(HQ){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap}
   scene=new THREE.Scene();const FOG=0xcfe0ea;scene.fog=new THREE.Fog(FOG,HQ?170:120,HQ?700:500);
@@ -195,7 +195,7 @@ function buildRoads(){
     if(cls>=2&&cls<=4&&hw>2)for(const end of [0,1]){const i0=end?r.length-2:5,k=r[i0]+','+r[i0+1];if((nodes.get(k)||0)<2)continue;
       const n=P.length/2;let ax=end?P[n*2-2]:P[0],az=end?P[n*2-1]:P[1];let bx=ax,bz=az,acc=0;for(let s=1;s<n&&acc<12;s++){const ix=end?n-1-s:s;const nx=P[ix*2],nz=P[ix*2+1];acc+=Math.hypot(nx-bx,nz-bz);bx=nx;bz=nz}
       const L=Math.hypot(bx-ax,bz-az);if(L<10)continue;const dx=(bx-ax)/L,dz=(bz-az)/L;{// el paso de cebra solo en tramos finales rectos y fuera de otras calzadas
-        const qx=end?P[n*2-4]:P[2],qz=end?P[n*2-3]:P[3],ql=Math.hypot(qx-ax,qz-az)||1;if(((qx-ax)*dx+(qz-az)*dz)/ql<.95)continue;const zx=ax+dx*8,zz=az+dz*8;let hit=false;for(const rp of roadsNear(zx,zz)){if(rp.P===P||rp.cls>5)continue;if(distToRoad(rp,zx,zz)<rp.hw+.5){hit=true;break}}if(hit)continue;/* fuera del casco urbano no hay acera: el paso de cebra acabaría en tierra */const px=-dz*(hw+1.5),pz=dx*(hw+1.5);if(!urban(zx+px,zz+pz)||!urban(zx-px,zz-pz))continue}ribbon(zeb,[ax+dx*6.5,az+dz*6.5,ax+dx*9.5,az+dz*9.5],hw-.2,0,1,3,false);
+        const qx=end?P[n*2-4]:P[2],qz=end?P[n*2-3]:P[3],ql=Math.hypot(qx-ax,qz-az)||1;if(((qx-ax)*dx+(qz-az)*dz)/ql<.95)continue;const zx=ax+dx*8,zz=az+dz*8;let hit=false;for(const rp of roadsNear(zx,zz)){if(rp.P===P||rp.cls>5)continue;if(distToRoad(rp,zx,zz,rp.hw+.5)<rp.hw+.5){hit=true;break}}if(hit)continue;/* fuera del casco urbano no hay acera: el paso de cebra acabaría en tierra */const px=-dz*(hw+1.5),pz=dx*(hw+1.5);if(!urban(zx+px,zz+pz)||!urban(zx-px,zz-pz))continue}ribbon(zeb,[ax+dx*6.5,az+dz*6.5,ax+dx*9.5,az+dz*9.5],hw-.2,0,1,3,false);
       if(!ow)ribbon(stop,[ax+dx*10,az+dz*10,ax+dx*10.4,az+dz*10.4],hw/2-.1,hw/2,1,1,false)}}
   RIBYC=null;
   /* aceras: se recortan donde pisarían la calzada de otra calle (cruces a mitad de manzana, curvas cerradas) */
@@ -203,7 +203,7 @@ function buildRoads(){
   const surfY=(x,z,yc,y)=>{const h=H(x,z)+y;return yc===null||yc===undefined||yc!==yc?h:clamp(yc+y+.05,h,h+.35)};
   /* acera de ancho variable: del bordillo hasta la fachada (si hay edificio a menos de 7 m), 3 m si no;
      fuera del casco urbano (sin edificios a 30 m) no hay acera */
-  const offRoad=(q,x,z,m)=>{for(const rp of roadsNear(x,z)){if(rp===q.rp||rp.cls>5||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+m)return false}return true};
+  const offRoad=(q,x,z,m)=>{for(const rp of roadsNear(x,z)){if(rp===q.rp||rp.cls>5||rp.st)continue;if(distToRoad(rp,x,z,rp.hw+m)<rp.hw+m)return false}return true};
   /* parques (no se pavimenta encima: el césped va a la misma altura y parpadearía) */
   const FW=14,PKB=PARKS.map(([t,P])=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}return{P,x0,z0,x1,z1}});
   const inPk=(x,z)=>{for(const b of PKB)if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1&&inPoly(b.P,x,z))return true;return false};
@@ -253,7 +253,7 @@ function buildRoads(){
       for(const d of [-2,2]){if(i+d<5||i+d>=r.length)continue;const La=Math.max(hw,JHW.get(r[i]+','+r[i+1])||0)+5;let acc=0,q=i,px=j.x,pz=j.z,ex=px,ez=pz;
         while(q+d>=5&&q+d<r.length){const nx=r[q+d]*K,nz=r[q+d+1]*K,l=Math.hypot(nx-px,nz-pz);if(acc+l>=La){const t=(La-acc)/(l||1);ex=px+(nx-px)*t;ez=pz+(nz-pz)*t;acc=La;break}acc+=l;px=nx;pz=nz;ex=px;ez=pz;q+=d}
         const L=Math.hypot(ex-j.x,ez-j.z);if(L<.5)continue;j.A.push({ax:(ex-j.x)/L,az:(ez-j.z)/L,hw,L:La,rb:r[4]===2,ang:Math.atan2(ez-j.z,ex-j.x)})}}}
-    const onRd=(x,z)=>{for(const rp of roadsNear(x,z)){if(rp.cls>7||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+.2)return true}return false};
+    const onRd=(x,z)=>{for(const rp of roadsNear(x,z)){if(rp.cls>7||rp.st)continue;if(distToRoad(rp,x,z,rp.hw+.2)<rp.hw+.2)return true}return false};
     const wOut=(x,z,nx,nz)=>{for(let t=.6;t<=7;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return Math.max(1.2,t-.35);if(t>=1.2&&onRd(X,Z))return Math.max(1.2,t-.5)}for(let t=7.4;t<=FW;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return t-.35;if(onRd(X,Z)||inPk(X,Z))break}return 3};
     let nj=0;const tri=(ax,az,bx,bz,cx,cz)=>{const b=walk.p.length/3;walk.p.push(ax,0,az,bx,0,bz,cx,0,cz);walk.u.push(ax/2,az/2,bx/2,bz/2,cx/2,cz/2);walk.i.push(b,b+1,b+2)};
     for(const j of J.values()){if(j.n<2||!urban(j.x,j.z)||j.A.length<2)continue;const A=j.A.sort((p,q)=>p.ang-q.ang);nj++;
@@ -310,6 +310,16 @@ function islandBlocked(x,z,r){for(const s of ISLANDS){const d=Math.hypot(x-s[0],
 const TINT=['#f3e6cc','#ecd4ac','#eab99b','#ddb07f','#f6f0e4','#ffffff','#e9cdb2','#f0dcb8','#dfc8a5','#f2d6c2','#e8c08f','#f7ead2','#e4b08e','#fbf6ec'];
 const TINT_HOUSE=['#ffffff','#fdfbf5','#f8f1e2','#f3e3c6','#efd6b8','#f5e3d0','#ffffff','#fbf3e3','#e9e3da'];
 function GB(){return{p:[],n:[],c:[],u:[],a:[],i:[]}}
+/* tele: listas compactas (4 bytes por número en vez de 8 o más) para la geometría de los edificios, que es lo que más memoria
+   ocupa mientras se construye el mapa. Solo se les añade al final y se mira cuántos hay, así que se comportan igual que las normales;
+   el resultado es el mismo porque la gráfica ya lo guarda en ese formato */
+class FA{constructor(T){this.T=T;this.b=new T(1024);this.length=0}
+  push(){const n=arguments.length;if(this.length+n>this.b.length){let c=this.b.length*2;while(c<this.length+n)c*=2;const nb=new this.T(c);nb.set(this.b.subarray(0,this.length));this.b=nb}
+    for(let k=0;k<n;k++)this.b[this.length++]=arguments[k];return this.length}
+  out(){return this.b.slice(0,this.length)}}
+function GBT(){return{p:new FA(Float32Array),n:new FA(Float32Array),c:new FA(Float32Array),u:new FA(Float32Array),a:new FA(Float32Array),i:new FA(Uint32Array)}}
+const fa=x=>x instanceof FA?x.out():x;
+function faIdx(g,x){if(!(x instanceof FA)){g.setIndex(x);return}const a=x.out();let mx=0;for(let k=0;k<a.length;k++)if(a[k]>mx)mx=a[k];g.setIndex(new THREE.BufferAttribute(mx>65535?a:new Uint16Array(a),1))}
 function cellUV(ci){return[(ci%4)/4,1-(Math.floor(ci/4)+1)/4,.25,.25]}
 function quad(G,P4,nx,ny,nz,col,uv4,ci,ao){const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;const v=G.p.length/3,A=cellUV(ci);for(let k=0;k<4;k++){G.p.push(P4[k*3],P4[k*3+1],P4[k*3+2]);G.n.push(nx,ny,nz);const d=ao&&k<2?.78:1;G.c.push(col.r*d,col.g*d,col.b*d);G.u.push(uv4[k*2],uv4[k*2+1]);G.a.push(A[0],A[1],A[2],A[3])}G.i.push(v,v+1,v+2,v,v+2,v+3)}
 function wall(G,a,c,y0,y1,u0,u1,v0,v1,ci,col,sg,ao){const L=Math.hypot(c[0]-a[0],c[1]-a[1]);const nx=sg*(c[1]-a[1])/L,nz=-sg*(c[0]-a[0])/L;quad(G,[a[0],y0,a[1],c[0],y0,c[1],c[0],y1,c[1],a[0],y1,a[1]],nx,0,nz,col,[u0,v0,u1,v0,u1,v1,u0,v1],ci,ao)}
@@ -327,7 +337,7 @@ const FACX=[];const ROOFDET={tank:[],ac:[],cas:[],casC:[],solar:[],posts:[]};
 function interiorPoint(b,R,m){for(let k=0;k<8;k++){const x=b.x0+m+R()*(b.x1-b.x0-2*m),z=b.z0+m+R()*(b.z1-b.z0-2*m);if(!pipf(x,z,b.p))continue;let ok=true;const p=b.p;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if(distSeg(x,z,p[j],p[j+1],p[i],p[i+1])<m){ok=false;break}if(ok)return[x,z]}return null}
 function seaNear(x,z,r){for(let a=0;a<8;a++)if(isSea(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r))return true;return false}
 function buildBuildings(webgl2){
-  const CH=256,CW=Math.ceil(WM/CH),map=new Map();const getG=b=>{const k=clamp(Math.floor((b.z0+b.z1)/2/CH),0,99)*CW+clamp(Math.floor((b.x0+b.x1)/2/CH),0,CW-1);let g=map.get(k);if(!g){g=GB();map.set(k,g)}return g};
+  const CH=256,CW=Math.ceil(WM/CH),map=new Map();const getG=b=>{const k=clamp(Math.floor((b.z0+b.z1)/2/CH),0,99)*CW+clamp(Math.floor((b.x0+b.x1)/2/CH),0,CW-1);let g=map.get(k);if(!g){g=IS_TV?GBT():GB();map.set(k,g)}return g};
   const col=new THREE.Color(),stone=new THREE.Color('#d8cdb8');
   // alturas de todos los edificios antes de levantar paredes: hace falta saber cuánto tapa el vecino
   for(const b of BL){let hx=-1e9,hn=1e9;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y>hx)hx=y;if(y<hn)hn=y}b._B=Math.max(hn,hx-2.2);
@@ -406,8 +416,9 @@ function buildBuildings(webgl2){
   console.log('env medianeras',shared);buildFacadeExtras();
   const mat=atlasMatPBR(TX.atlas,webgl2);
   for(const G of map.values()){if(!G.i.length)continue;const g=new THREE.BufferGeometry();
-    g.setAttribute('position',new THREE.Float32BufferAttribute(G.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(G.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(G.c,3));
-    g.setAttribute('uv',new THREE.Float32BufferAttribute(G.u,2));g.setAttribute('atl',new THREE.Float32BufferAttribute(G.a,4));g.setIndex(G.i);g.computeBoundingSphere();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(fa(G.p),3));g.setAttribute('normal',new THREE.Float32BufferAttribute(fa(G.n),3));g.setAttribute('color',new THREE.Float32BufferAttribute(fa(G.c),3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(fa(G.u),2));g.setAttribute('atl',new THREE.Float32BufferAttribute(fa(G.a),4));faIdx(g,G.i);g.computeBoundingSphere();
+    if(IS_TV){G.p=G.n=G.c=G.u=G.a=G.i=[]}// (tele: la copia de trabajo ya no hace falta)
     const m=new THREE.Mesh(g,mat);if(HQ){m.castShadow=true;m.receiveShadow=true}scene.add(m)}
   const vc=new THREE.MeshLambertMaterial({vertexColors:true});
   instanced(mergeParts([[cylG(.48,.48,1.15,8),0,0,0,0,0,0,1,1,1,'#f2f2f0'],[cylG(.12,.12,.1,5),0,.62,0,0,0,0,1,1,1,'#d8d8d8'],[boxG(1,.1,1),0,-.62,0,0,0,0,1,1,1,'#9a9a9a']]),vc,ROOFDET.tank);
@@ -550,7 +561,7 @@ function buildMedians(){const OW=ROADPATHS.map((r,i)=>Object.assign(r,{idx:i})).
       const nx=-dz,nz=dx;const sx=mx+nx*(A.hw+gap/2),sz=mz+nz*(A.hw+gap/2),tx=mx-nx*(A.hw+gap/2),tz=mz-nz*(A.hw+gap/2);
       const side=distToRoad(best,sx,sz)<distToRoad(best,tx,tz)?1:-1;const cx=mx+nx*side*(A.hw+gap/2),cz=mz+nz*side*(A.hw+gap/2);
       // no cortar calles transversales
-      let cross=false;for(const rp of roadsNear(cx,cz)){if(rp===A||rp===best)continue;if(distToRoad(rp,cx,cz)<rp.hw+gap/2+1.5){cross=true;break}}if(cross){flush();continue}
+      let cross=false;for(const rp of roadsNear(cx,cz)){if(rp===A||rp===best)continue;if(distToRoad(rp,cx,cz,rp.hw+gap/2+1.5)<rp.hw+gap/2+1.5){cross=true;break}}if(cross){flush();continue}
       // la isleta nunca pisa una calzada (la propia, la de enfrente, la glorieta o un ramal): se estrecha y, si no cabe, se corta
       if(carriageD(cx,cz)<.5){flush();continue}let w=Math.max(.4,gap/2-.15);for(let it=0;it<8;it++){let dm=1e9;for(const s of [1,-1]){const d=carriageD(cx+nx*w*s,cz+nz*w*s);if(d<dm)dm=d}if(dm>=.3)break;w-=(.3-dm)+.05}
       if(w<.4){flush();continue}run.push([cx,cz,w,acc])}
@@ -559,7 +570,11 @@ function buildMedians(){const OW=ROADPATHS.map((r,i)=>Object.assign(r,{idx:i})).
   if(curbs.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(curbs.p,3));g.setIndex(curbs.i);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}));m.receiveShadow=HQ;scene.add(m)}
   MEDPALMS=palms;return n}
 let MEDPALMS=[];
-function distToRoad(r,x,z){const P=r.P;let m=1e9;for(let i=0;i<P.length-2;i+=2){const d=distSeg(x,z,P[i],P[i+1],P[i+2],P[i+3]);if(d<m)m=d}return m}
+/* (rápido: un tramo cuya caja ya está más lejos que el mejor encontrado no puede ganar, así que ni se calcula; mismo resultado.
+   Con «lim», para preguntar «¿está a menos de lim?»: solo se miran los tramos que pueden estarlo y se para al primero) */
+function distToRoad(r,x,z,lim){const P=r.P;let m=lim===undefined?1e9:lim;for(let i=0;i<P.length-2;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3];
+  const ex=x<(ax<bx?ax:bx)?(ax<bx?ax:bx)-x:x>(ax>bx?ax:bx)?x-(ax>bx?ax:bx):0;if(ex>=m)continue;const ez=z<(az<bz?az:bz)?(az<bz?az:bz)-z:z>(az>bz?az:bz)?z-(az>bz?az:bz):0;if(ez>=m)continue;
+  const d=distSeg(x,z,ax,az,bx,bz);if(d<m){m=d;if(lim!==undefined)return m}}return m}
 /* índice espacial de calles: incremental. Antes se creaba una sola vez en la primera llamada (en mitad de buildRoads, con solo 7 calles
    cargadas) y todas las comprobaciones «¿pisa otra calzada?» (aceras, pasos de cebra, isletas) veían el mapa casi vacío */
 let _RN=null,_RNn=0;function roadsNear(x,z){if(!_RN)_RN=new Map();if(_RNn<ROADPATHS.length){for(;_RNn<ROADPATHS.length;_RNn++){const rp=ROADPATHS[_RNn];if(rp.cls>5)continue;const P=rp.P,seen=new Set();for(let i=0;i<P.length;i+=2){const k=Math.floor(P[i+1]/40)*1000+Math.floor(P[i]/40);if(seen.has(k))continue;seen.add(k);(_RN.get(k)||_RN.set(k,[]).get(k)).push(rp)}}}

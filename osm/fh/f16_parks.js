@@ -35,7 +35,7 @@ function buildParks(){const vc=new THREE.MeshLambertMaterial({vertexColors:true}
     // césped (o arena del parque infantil) con bordillo perimetral; se apoya en el terreno vértice a vértice
     const B=play?PA:G;const cl=parkClip(P);if(cl){nClip++;parkClipEmit(cl,B,CU,play?2:3)}else{tri(B,P,0,play?2:3);
     for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;const ha=H(a[0],a[1]),hb=H(b[0],b[1]),v=CU.p.length/3;CU.p.push(a[0],ha-.05,a[1],b[0],hb-.05,b[1],b[0],hb+.2,b[1],a[0],ha+.2,a[1]);CU.i.push(v,v+1,v+2,v,v+2,v+3)}}
-    const inside=(x,z)=>{if(!inPoly(P,x,z)||blockedAt(x,z,1)||!roadFree(x,z,1.2))return false;for(const rp of walkNear(x,z))if(distToRoad(rp,x,z)<rp.hw+1.5)return false;return true};
+    const inside=(x,z)=>{if(!inPoly(P,x,z)||blockedAt(x,z,1)||!roadFree(x,z,1.2))return false;for(const rp of walkNear(x,z))if(distToRoad(rp,x,z,rp.hw+1.5)<rp.hw+1.5)return false;return true};
     // caminos: un paseo central a lo largo del eje largo y otro transversal en los parques grandes
     if(green&&inf.A>600){let best=0,ux=1,uz=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L>best){best=L;ux=(b[0]-a[0])/L;uz=(b[1]-a[1])/L}}
       const cx=(inf.x0+inf.x1)/2,cz=(inf.z0+inf.z1)/2;for(const [dx,dz] of inf.A>2500?[[ux,uz],[-uz,ux]]:[[ux,uz]]){const seg=[];for(let s=-200;s<=200;s+=2){const x=cx+dx*s,z=cz+dz*s;if(inPoly(P,x,z)&&carriageD(x,z)>1.8)seg.push([x,z])}if(seg.length<3)continue;
@@ -87,7 +87,7 @@ function buildPK(){const out={km:0,hm:0};const pathsOf=nm=>ROADPATHS.filter(r=>r
     const s0=pkAt(P[0],P[1]),s1=pkAt(P[P.length-2],P[P.length-1]),Ltot=(()=>{let L=0;for(let i=0;i<P.length/2-1;i++)L+=Math.hypot(P[i*2+2]-P[i*2],P[i*2+3]-P[i*2+1]);return L})();if(Ltot<50)continue;
     place(P,r.hw,s=>s0+(s1-s0)*s/Ltot)}
   // A-1051 y A-391: PK 0 en su arranque
-  for(const [ref0,x0,z0] of PKD.zero){const nm=ref0==='A-1051'?'Autovía de Roquetas':null;const rs=nm?pathsOf(nm):ROADPATHS.filter(r=>r.cls<=2&&distToRoad(r,x0,z0)<15);
+  for(const [ref0,x0,z0] of PKD.zero){const nm=ref0==='A-1051'?'Autovía de Roquetas':null;const rs=nm?pathsOf(nm):ROADPATHS.filter(r=>r.cls<=2&&distToRoad(r,x0,z0,15)<15);
     for(const r of rs){const P=r.P;const d0=Math.hypot(P[0]-x0,P[1]-z0),d1=Math.hypot(P[P.length-2]-x0,P[P.length-1]-z0);if(Math.min(d0,d1)>1500)continue;const Q=d0<=d1?P:(()=>{const q=[];for(let i=P.length-2;i>=0;i-=2)q.push(P[i],P[i+1]);return q})();
       const base=Math.min(d0,d1);place(Q,r.hw,s=>base+s)}}
   return out}
@@ -116,9 +116,11 @@ const CARVED=[];function carveGround(){const n=TG.nx,m=TG.nz,cap=new Float32Arra
       const e1=Math.hypot(p[a]-p[b],p[a+2]-p[b+2]),e2=Math.hypot(p[b]-p[c],p[b+2]-p[c+2]),e3=Math.hypot(p[c]-p[a],p[c+2]-p[a+2]),N=Math.min(12,Math.max(1,Math.ceil(Math.max(e1,e2,e3)/1.5)));
       for(let u=0;u<=N;u++)for(let v=0;v<=N-u;v++){const l1=u/N,l2=v/N,l3=1-l1-l2,x=p[a]*l1+p[b]*l2+p[c]*l3,z=p[a+2]*l1+p[b+2]*l2+p[c+2]*l3,ty=p[a+1]*l1+p[b+1]*l2+p[c+1]*l3-.06;
         const fx=x/GS,fz=z/GS,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=n-1||j>=m-1)continue;const uu=fx-i,ww=fz-j;
-        const V=uu+ww<=1?[[j*n+i,1-uu-ww],[j*n+i+1,uu],[(j+1)*n+i,ww]]:[[(j+1)*n+i+1,uu+ww-1],[(j+1)*n+i,1-uu],[j*n+i+1,1-ww]];
-        let y=0;for(const [k,wt] of V)y+=M[k]*wt;const e=y-ty;if(e<=.02||e>1.5)continue;
-        let ws=0;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)ws+=wt;if(!ws)continue;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)M[k]=Math.max(ty,M0[k]-3,M[k]-e/ws);nf++}}}
+        // (sin crear listas en cada muestra: son millones; mismas cuentas y en el mismo orden que antes)
+        let k0,k1,k2,w0,w1,w2;if(uu+ww<=1){k0=j*n+i;w0=1-uu-ww;k1=j*n+i+1;w1=uu;k2=(j+1)*n+i;w2=ww}else{k0=(j+1)*n+i+1;w0=uu+ww-1;k1=(j+1)*n+i;w1=1-uu;k2=j*n+i+1;w2=1-ww}
+        let y=0;y+=M[k0]*w0;y+=M[k1]*w1;y+=M[k2]*w2;const e=y-ty;if(e<=.02||e>1.5)continue;
+        let ws=0;if(M[k0]>ty&&w0>.02)ws+=w0;if(M[k1]>ty&&w1>.02)ws+=w1;if(M[k2]>ty&&w2>.02)ws+=w2;if(!ws)continue;
+        if(M[k0]>ty&&w0>.02)M[k0]=Math.max(ty,M0[k0]-3,M[k0]-e/ws);if(M[k1]>ty&&w1>.02)M[k1]=Math.max(ty,M0[k1]-3,M[k1]-e/ws);if(M[k2]>ty&&w2>.02)M[k2]=Math.max(ty,M0[k2]-3,M[k2]-e/ws);nf++}}}
     fixed+=nf;if(!nf)break}
   let deep=0;for(let k=0;k<n*m;k++)if(M0[k]-M[k]>1)deep++;
   let moved=0,maxd=0;
