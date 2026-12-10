@@ -396,3 +396,17 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Paseo del Limonar (2282,2702), vista normal y vista interior (camMode 2): bien las 4 (0,05 m sobre el suelo, no bloqueadas; 5/13/21/25 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 460 calls, 554 153 tris, 190 texturas, 1928 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 1-2, 5: 3-1).
+
+## 2026-12-10 — Mecánico
+- Regla general nueva (edificios que pisan la calzada por una esquina), en `roadBldFix` (f1_world.js):
+  - Causa: el recorte calles-edificio solo actuaba si el eje de la calle pasaba ≥1 m por dentro del edificio o la calzada ≥3 m (muestreo a lo largo del eje y a ±0,8 de la semianchura).
+    Una esquina del Catastro que entra 0,3–2,2 m en el asfalto no se veía y quedaba encima de la calzada (medido: 340 edificios con algún vértice >0,3 m dentro de una calzada cls 1–4; peor caso Calle Alcazaba (395,2437), 2,18 m).
+  - Arreglo: si algún vértice queda a menos de semianchura − 0,3 m de un tramo, se aparta como los demás (hasta el borde +1 m). En este caso «solo esquina» el edificio nunca se quita
+    (la primera prueba quitaba 9 edificios enteros; se descartó). Resultado: vértices dentro de calzada 340 → 10; edificios recortados 99 → 429; edificios quitados 5 (igual que antes).
+  - Revisado antes/después en cenital y a ras de suelo: Calle Alcazaba (395,2437), Calle Trébol (2801,2005), Calle del Jardín (2726,2124), (2306,2566), Calle Alejandro Casona y Calle Bronce:
+    las esquinas que tapaban el asfalto quedan en la acera; sin huecos ni parpadeos nuevos (medianeras 70 979 → 70 814 por las paredes recolocadas).
+- Procesado: 20261122-19 (2092,3294) no reproducible (ningún edificio pisa calzada ni acera allí; el más cercano a 1,8 m del borde). Pasa a procesados con nota.
+- No arreglados: el resto de la cola (17), ya diagnosticados (rejilla de terreno de 6 m, nudos de puentes, geometría de OSM). Revisados de nuevo sin arreglo:
+  20261124-6 (198,2719): la «raja negra» está en el paso superior junto al ramal (hueco entre tableros/estribo, f13_struct); 20261203-3 (478,873): solape de la Carretera de Alicún (cls 2) y el Camino de las Yeseras (cls 4) en la Y.
+- Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 4-2, 5: 2-2).
+- Rendimiento (perf2, nr): 437 calls, 550 879 tris (antes 436 / 551 006; +0,2 % / 0 %).

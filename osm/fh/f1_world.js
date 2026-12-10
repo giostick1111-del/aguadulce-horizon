@@ -74,10 +74,14 @@ function roadBldFix(p,kind,x0,z0,x1,z1){if(!_rbx)_rbx=roadBldGrid();const {G,S}=
   if(!segs.size)return [p];const L=[...segs].filter(s=>Math.max(s.ax,s.bx)+s.hw+1>x0&&Math.min(s.ax,s.bx)-s.hw-1<x1&&Math.max(s.az,s.bz)+s.hw+1>z0&&Math.min(s.az,s.bz)-s.hw-1<z1);if(!L.length)return [p];
   const inside=(q,full)=>{let li=0,lc=0;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,SL=Math.hypot(dx,dz);if(!SL)continue;const m=Math.ceil(SL),nx=-dz/SL,nz=dx/SL;
       for(let k=0;k<m;k++){const t=(k+.5)/m,cx=s.ax+dx*t,cz=s.az+dz*t;if(pipf(cx,cz,q))li+=SL/m;if(full)for(const o of [-.8,.8])if(pipf(cx+nx*o*s.hw,cz+nz*o*s.hw,q))lc+=SL/m/2}}return [li,lc]};
-  const [li0,lc0]=inside(p,true);if(li0<1&&lc0<3)return [p];
+  const [li0,lc0]=inside(p,true);
+  // también cuando solo una esquina se mete en la calzada (>0,3 m): antes el muestreo por el eje no lo veía y la esquina quedaba sobre el asfalto/acera
+  const cornerIn=()=>{for(let i=0;i<p.length;i+=2)for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,SL2=dx*dx+dz*dz;if(!SL2)continue;const t=((p[i]-s.ax)*dx+(p[i+1]-s.az)*dz)/SL2;if(t<0||t>1)continue;if(Math.hypot(p[i]-s.ax-dx*t,p[i+1]-s.az-dz*t)<s.hw-.3)return true}return false};
+  const onlyCorner=li0<1&&lc0<3;if(onlyCorner&&!cornerIn())return [p];
   const q=p.slice();for(let i=0;i<q.length;i+=2){let x=q[i],z=q[i+1];for(let it=0;it<3;it++){let moved=false;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,SL2=dx*dx+dz*dz;if(!SL2)continue;let t=((x-s.ax)*dx+(z-s.az)*dz)/SL2;t=t<0?0:t>1?1:t;
       const px=s.ax+dx*t,pz=s.az+dz*t,d=Math.hypot(x-px,z-pz),need=s.hw+1;if(d<need&&d>.01){x=px+(x-px)/d*need;z=pz+(z-pz)/d*need;moved=true}}if(!moved)break}q[i]=x;q[i+1]=z}
-  const r=fixPoly(q);if(r.length<6)return [];const bad=g=>{const [li,lc]=inside(g,kind===2);return li>=1.5||(kind===2&&lc>=6)};if(!bad(r))return [r];
+  const r=fixPoly(q);if(onlyCorner)return r.length>=6?[r]:[p];// solo esquina: se aparta, nunca se quita el edificio
+  if(r.length<6)return [];const bad=g=>{const [li,lc]=inside(g,kind===2);return li>=1.5||(kind===2&&lc>=6)};if(!bad(r))return [r];
   // la calle cruza el edificio: se parte en dos por la calzada (a cada lado, a media anchura + 1 m del eje del tramo que más lo cruza)
   let best=null,bl=0;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,SL=Math.hypot(dx,dz);if(!SL)continue;const m=Math.ceil(SL);let l=0;for(let k=0;k<m;k++){const t=(k+.5)/m;if(pipf(s.ax+dx*t,s.az+dz*t,r))l+=SL/m}if(l>bl){bl=l;best=s}}
   const area=g=>{let a=0;for(let i=0,j=g.length-2;i<g.length;j=i,i+=2)a+=g[j]*g[i+1]-g[i]*g[j+1];return Math.abs(a)/2},A0=area(r),out=[];

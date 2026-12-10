@@ -707,5 +707,17 @@
     "detalle": "Avenida de Carlos III, al empezar el paso elevado sobre el camino de tierra (calzada a 57,6 m; bajo el puente el suelo baja a 52,5 m hacia x≈982): mirando hacia el este (dirección 0.98,-0.20) desde la acera derecha a 2,2 m de altura se ve un gran plano gris triangular que sube por encima del horizonte a la derecha de la calzada. Desde 8 m de altura o desde otros ángulos no aparece, así que es una cara del puente/estribo o del pretil que queda delante de la cámara y tapa el cielo; el jugador lo ve con la cámara de persecución al ir por la acera o el borde. | 2026-12-09 Mecánico: arreglado. Reproducido: el «plano gris» es la barandilla de acero del puente (tira de 7 cm a 1,25–1,32 m sobre el tablero) vista de canto a 0,3 m: la cámara estaba metida en el pretil (a 3,96 m del eje, el canto está a 4,51 m) y en juego la cámara de persecución puede quedar ahí o fuera del tablero. Regla general nueva strCamKeep (f13_struct.js, llamada en updateCamera): si el coche va por un puente y la cámara queda a menos de 0,75 m del canto o fuera del tablero (lado con barandilla), se mete hacia dentro. Comprobado en juego: sin el arreglo la cámara quedaba a 8,85 m del eje, fuera del puente; con él, a 3,76 m, sin plano gris.",
     "reporte": null,
     "prioridad": 3
+  },
+  {
+    "id": "20261122-19",
+    "origen": "visual",
+    "tipo": "edificio_en_acera",
+    "x": 2092,
+    "z": 3294,
+    "cam": null,
+    "detalle": "Calle Hermanos Álvarez Quintero: la esquina de un edificio invade la acera junto al paso de peatones y su planta alta vuela sobre la calle. | 2026-12-10 Mecánico: no reproducible en (2092,3294): a ras de suelo y en cenital ningún edificio pisa la calzada ni la acera (el más cercano, idx 9628, queda a 1,8 m del borde de la Calle de Bristol; la Calle Hermanos Álvarez Quintero de OSM está en (895,3063), lejos de estas coordenadas). Además se añadió una regla general (roadBldFix, «esquinas»): toda esquina de edificio que se meta >0,3 m en la calzada se aparta al borde +1 m; 330 edificios corregidos en todo el mapa (vértices dentro de calzada: 340 → 10).",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "no reproducible (regla general de esquinas añadida)"
   }
 ]

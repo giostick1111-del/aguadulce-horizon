@@ -129,17 +129,6 @@
     "prioridad": 3
   },
   {
-    "id": "20261122-19",
-    "origen": "visual",
-    "tipo": "edificio_en_acera",
-    "x": 2092,
-    "z": 3294,
-    "cam": null,
-    "detalle": "Calle Hermanos Álvarez Quintero: la esquina de un edificio invade la acera junto al paso de peatones y su planta alta vuela sobre la calle.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261124-6",
     "origen": "auto",
     "tipo": "bache",
