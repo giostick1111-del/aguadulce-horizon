@@ -411,3 +411,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: dbgload sin errores (solo ERR_TUNNEL de recursos externos); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 0-0, 7: 4-2, 5: 2-2).
 - Rendimiento (perf2, nr): 437 calls, 550 879 tris (antes 436 / 551 006; +0,2 % / 0 %).
 - Publicado: commit b0dcc9a. El workflow «Publicar juego» (run 48472093064) terminó en success. Web publicada.
+
+## 2026-12-11 — Inspector (semilla 345)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). No se intentó por otra vía; se siguió sin reportes.
+- 0 fallos nuevos; la cola sigue con 17 (sin cambios).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- Revisado y NO es fallo: sw0 Calle Abderramán, sw1 Calle Zaidín, sw2 Calle Felipe el Hermoso (muro blanco = invernadero), sw3/sw4 Calle Canadá, sw5 Av. de la Fabriquilla, sw6 Calle Capuchina (2123,2358): cámara pegada a la fachada en la acera (vista a 15 m bien); la mancha oscura rectangular en la calzada es la sombra de la parte alta del edificio de la esquina, sw7 Calle Juan de Padilla (cuesta con ladera al fondo), sw8 Av. de Carlos III, sw9 Calle Lago de Sanabria / Puerto de Guadarrama (3401,1429): urbanización en ladera, cenital bien; curvas junto a los baches ya en cola (20261123-3).
+- Motos 5–8 en Calle Felipe el Hermoso (1197,2480), vista normal y vista interior (camMode 2): bien las 4 (sobre el suelo, no bloqueadas; 6/15/23/28 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 387 calls, 532 291 tris, 195 texturas, 1996 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 4-2, 5: 2-1).
