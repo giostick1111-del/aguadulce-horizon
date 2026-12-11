@@ -146,7 +146,7 @@
     "x": 667,
     "z": 1486,
     "cam": null,
-    "detalle": "Calle Puerto de Guadarrama (zona oeste, cerca de la Autovía del Mediterráneo): mancha de asfalto de forma irregular, sin bordillo ni acera, que se derrama sobre el terreno en un cruce (captura al azar sw8).",
+    "detalle": "Calle Puerto de Guadarrama (zona oeste, cerca de la Autovía del Mediterráneo): mancha de asfalto de forma irregular, sin bordillo ni acera, que se derrama sobre el terreno en un cruce (captura al azar sw8). | 2026-12-11 Mecánico: revisado en cenital (30 y 60 m) y a ras de suelo: no se ve la mancha irregular en la glorieta; el anillo no tiene acera por fuera en el lado norte (cuña de tierra entre ramal y anillo, como 20261203-2). Se deja en la cola.",
     "reporte": null,
     "prioridad": 3
   },
@@ -162,24 +162,13 @@
     "prioridad": 3
   },
   {
-    "id": "20261202-2",
-    "origen": "visual",
-    "tipo": "terreno_sobre_acera",
-    "x": 3102,
-    "z": 2034,
-    "cam": null,
-    "detalle": "Paseo de los Castaños / Avenida de Carlos III (cruce junto a «Consulta médica» y «Peluquería»): entre los edificios asoma un montículo de tierra oscura más alto que la acera, y en las isletas y aceras del cruce el terreno beige de la ortofoto queda por encima de la losa (cuñas de tierra sobre la acera, se ven a ras de suelo).",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261203-2",
     "origen": "visual",
     "tipo": "terreno_entre_calzadas",
     "x": 624,
     "z": 1526,
     "cam": null,
-    "detalle": "Ramal de la Autovía de Roquetas que entra en la glorieta (oeste, junto a la Autovía del Mediterráneo): en la cuña entre el ramal y el anillo queda una mancha de terreno rojizo de la ortofoto sin acera ni bordillo, y la acera del ramal se corta en escalones sueltos (captura sw8 y cenital). A 60 m de 20261124-7, distinto sitio.",
+    "detalle": "Ramal de la Autovía de Roquetas que entra en la glorieta (oeste, junto a la Autovía del Mediterráneo): en la cuña entre el ramal y el anillo queda una mancha de terreno rojizo de la ortofoto sin acera ni bordillo, y la acera del ramal se corta en escalones sueltos (captura sw8 y cenital). A 60 m de 20261124-7, distinto sitio. | 2026-12-11 Mecánico: reproducido en cenital: la acera del ramal en la cuña acaba en dientes sueltos; el terreno no queda por encima de ninguna losa (0 puntos). Sin arreglar (WALKQ: tramos de acera cortados en la unión ramal-anillo).",
     "reporte": null,
     "prioridad": 3
   },

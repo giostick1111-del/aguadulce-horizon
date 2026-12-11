@@ -420,3 +420,11 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Felipe el Hermoso (1197,2480), vista normal y vista interior (camMode 2): bien las 4 (sobre el suelo, no bloqueadas; 6/15/23/28 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 387 calls, 532 291 tris, 195 texturas, 1996 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 4-2, 5: 2-1).
+
+## 2026-12-11 — Mecánico
+- Sin cambios en el juego este turno (no se publica `site/`: sería la misma versión con otro BUILD_ID).
+- Procesado: 20261202-2 (3102,2034), Paseo de los Castaños / Av. de Carlos III: no reproducible. Medido en la caja 3060–3150 × 1990–2080: el terreno no asoma por encima de ninguna losa (0 puntos >3 cm); a ras de suelo y en cenital los solares quedan a la altura de la acera (lo corrigió el 2º paso de `carveGround`). Pasa a procesados.
+- Revisados sin arreglo (notas en la cola): 20261124-7 (667,1486) no se ve la mancha irregular, se deja; 20261203-2 (624,1526) reproducido (acera del ramal en dientes sueltos en la cuña ramal-anillo, sin terreno por encima), sin arreglar; 20261203-3 (478,873) y 20261122-12 (133,2808) vistos en cenital, sin cambios. El resto (prioridad 1 y 2) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, nudos de puentes, geometría de OSM).
+- Pruebas (sobre el juego sin cambios): dbgload sin errores (solo ERR_TUNNEL de recursos externos; `run.py "" dbgload.py` falla porque dbgload.py es un script independiente: se ejecuta con `python3 dbgload.py`); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 1-0, 7: 1-1, 5: 3-0).
+- Rendimiento (perf2, nr): 437 calls, 551 523 tris (antes 437 / 550 879; 0 % / +0,1 %).
+- Cola: 16 fallos.

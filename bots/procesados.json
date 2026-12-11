@@ -719,5 +719,17 @@
     "reporte": null,
     "prioridad": 3,
     "estado": "no reproducible (regla general de esquinas añadida)"
+  },
+  {
+    "id": "20261202-2",
+    "origen": "visual",
+    "tipo": "terreno_sobre_acera",
+    "x": 3102,
+    "z": 2034,
+    "cam": null,
+    "detalle": "Paseo de los Castaños / Avenida de Carlos III (cruce junto a «Consulta médica» y «Peluquería»): entre los edificios asoma un montículo de tierra oscura más alto que la acera, y en las isletas y aceras del cruce el terreno beige de la ortofoto queda por encima de la losa (cuñas de tierra sobre la acera, se ven a ras de suelo). | 2026-12-11 Mecánico: no reproducible: medido en toda la caja (3060–3150, 1990–2080) el terreno no asoma por encima de ninguna losa de calzada, acera ni isleta (0 puntos >3 cm, muestreo cada ~1 m sobre cada triángulo); a ras de suelo hacia «Consulta médica»/«Peluquería» y en cenital, los solares de tierra quedan a la altura de la acera y no hay montículo entre edificios (lo corrigió el 2º paso de carveGround).",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "no reproducible"
   }
 ]
