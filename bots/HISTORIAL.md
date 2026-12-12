@@ -428,3 +428,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas (sobre el juego sin cambios): dbgload sin errores (solo ERR_TUNNEL de recursos externos; `run.py "" dbgload.py` falla porque dbgload.py es un script independiente: se ejecuta con `python3 dbgload.py`); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol: partidos de 11, 7 y 5 en juego (11: 1-0, 7: 1-1, 5: 3-0).
 - Rendimiento (perf2, nr): 437 calls, 551 523 tris (antes 437 / 550 879; 0 % / +0,1 %).
 - Cola: 16 fallos.
+
+## 2026-12-12 — Inspector (semilla 346)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). No se intentó por otra vía; se siguió sin reportes.
+- 0 fallos nuevos; la cola sigue con 16 (se añaden notas «sigue» a 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores, ya conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores sin cambios: (2065,761) 132,0→134,4 m; (3502,1525) 78,6→82,1 m; (4451,1747) 26,0→23,7 m; Calle de Virginia (2369,1490) y Puerto de Piqueras (3421,1507) cuesta entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 (1595,2919), sw1 (3661,1797), sw2 (950,2785) junto al campo de fútbol, sw3 Av. de la Paz (1918,2889), sw4 (1008,1206) cuña de tierra entre dos calles (cenital bien), sw5 (652,2953) glorieta (cenital bien), sw6 (683,1460) isleta entre ramales (cenital bien; junto a 20261124-7 ya en cola), sw7 (2026,1478), sw8 Calle Joaquín Rodrigo (483,3241), sw9 Autovía del Mediterráneo (4379,1277): antigua trinchera de túnel (`wasT`) con paredes verticales, calzada continua en cenital.
+- Motos 5–8 en Calle Joaquín Rodrigo (483,3241), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 7/15/23/28 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 433 calls, 516 953 tris, 202 texturas, 2024 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-2, 5: 3-1).
