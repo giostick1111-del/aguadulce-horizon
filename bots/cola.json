@@ -135,7 +135,7 @@
     "x": 198,
     "z": 2719,
     "cam": null,
-    "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m).",
+    "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m). | 2026-12-12 Mecánico: revisado a ras de suelo: la «raja» oscura está al final del tramo, en (202–217, 2747), donde la autovía pasa a dos tableros de puente separados (idx 105 y 106) sobre la Av. de Carlos III (idx 922, z≈2755): entre los dos tableros el terreno cae de 54,5 a 48,8 m y se ve el hueco hacia la calle de abajo. A lo largo de la calzada (193,2674)→(202,2747) el perfil baja suave (56,2→54,5 m, sin saltos). Sin arreglar: tocar el talud de autovía ya dio escalones en (199,2728).",
     "reporte": null,
     "prioridad": 3
   },
@@ -179,7 +179,7 @@
     "x": 478,
     "z": 873,
     "cam": null,
-    "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada.",
+    "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada. | 2026-12-12 Mecánico: revisado en cenital (35 y 70 m) y a ras de suelo desde 4 puntos: no se ve el escalón con losa clara ni el paso de cebra cortado; sí las cuñas de tierra entre calzadas: en la Y se solapan 6 vías de OSM (Carretera de Aguadulce a Alicún idx 6, Camino de las Yeseras idx 14 y cuatro ramales sin nombre cls 4 idx 747–750, de 7,5 m de ancho, casi paralelos), que dejan triángulos de tierra entre ellas. Geometría de OSM; sin arreglar.",
     "reporte": null,
     "prioridad": 3
   }

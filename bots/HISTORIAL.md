@@ -438,3 +438,11 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Joaquín Rodrigo (483,3241), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 7/15/23/28 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 433 calls, 516 953 tris, 202 texturas, 2024 geometrías (otra semilla, otra vista).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-2, 5: 3-1).
+
+## 2026-12-12 — Mecánico
+- Sin cambios en el juego este turno (no se publica `site/`; la versión publicada sigue siendo la del 2026-12-11). No se repiten las pruebas: el juego es el mismo que el Inspector probó hoy (todas OK).
+- Revisados sin arreglo (notas en la cola):
+  - 20261203-3 (478,873), Carretera de Aguadulce a Alicún / Camino de las Yeseras: no se ve el escalón con losa clara; las cuñas de tierra salen de 6 vías de OSM solapadas en la Y (idx 6, 14 y ramales cls 4 idx 747–750). Geometría de OSM.
+  - 20261124-6 (198,2719), Autovía de Roquetas: la «raja» oscura es el hueco entre los dos tableros del paso sobre la Av. de Carlos III (202–217, 2747), con el terreno 5,7 m más bajo entre ellos; el perfil de la calzada es suave. No se toca el talud de autovía (ya dio escalones en (199,2728)).
+- El resto (prioridad 1 y 2) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, nudos de puentes, geometría de OSM).
+- Cola: 16 fallos.
