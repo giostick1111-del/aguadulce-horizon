@@ -182,16 +182,5 @@
     "detalle": "Carretera de Aguadulce a Alicún / Camino de las Yeseras, bifurcación en Y: las dos calzadas se solapan y desde el ramal se ve un escalón entre el asfalto oscuro y una losa más clara que queda por encima, con un paso de cebra cortado en el borde (captura sw3). Cenital: la isleta del centro es una cuña pálida mal recortada. | 2026-12-12 Mecánico: revisado en cenital (35 y 70 m) y a ras de suelo desde 4 puntos: no se ve el escalón con losa clara ni el paso de cebra cortado; sí las cuñas de tierra entre calzadas: en la Y se solapan 6 vías de OSM (Carretera de Aguadulce a Alicún idx 6, Camino de las Yeseras idx 14 y cuatro ramales sin nombre cls 4 idx 747–750, de 7,5 m de ancho, casi paralelos), que dejan triángulos de tierra entre ellas. Geometría de OSM; sin arreglar.",
     "reporte": null,
     "prioridad": 3
-  },
-  {
-    "id": "20261213-1",
-    "origen": "visual",
-    "tipo": "pasos_cebra_superpuestos",
-    "x": 982,
-    "z": 1172,
-    "cam": null,
-    "detalle": "Camino de la Gamberra, cruce en T junto al ramal (982,1172): dos pasos de cebra se cruzan uno encima del otro en ángulo (a ras de suelo se ven las franjas formando una «X»; en cenital, dos pasos solapados en la boca del ramal). A 50 m del estribo 20261128-1, pero es otro fallo. Detalle visual.",
-    "reporte": null,
-    "prioridad": 3
   }
 ]

@@ -731,5 +731,17 @@
     "reporte": null,
     "prioridad": 3,
     "estado": "no reproducible"
+  },
+  {
+    "id": "20261213-1",
+    "origen": "visual",
+    "tipo": "pasos_cebra_superpuestos",
+    "x": 982,
+    "z": 1172,
+    "cam": null,
+    "detalle": "Camino de la Gamberra, cruce en T junto al ramal (982,1172): dos pasos de cebra se cruzan uno encima del otro en ángulo (a ras de suelo se ven las franjas formando una «X»; en cenital, dos pasos solapados en la boca del ramal). A 50 m del estribo 20261128-1, pero es otro fallo. Detalle visual. | 2026-12-13 Mecánico: arreglado. Reproducido en cenital: en el nudo (995.6,1184.1) llegan casi en paralelo varias vías de OSM (idx 570, 618, 1003) y cada final de vía en un cruce ponía su paso de cebra a 6,5–9,5 m, así que dos se montaban en «X». Regla general en f3_world3d.js: cada paso de cebra se guarda como rectángulo orientado y uno que solape a otro ya puesto (margen 0,5 m) no se dibuja. Comprobado en cenital: queda un solo paso.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "arreglado"
   }
 ]
