@@ -446,3 +446,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
   - 20261124-6 (198,2719), Autovía de Roquetas: la «raja» oscura es el hueco entre los dos tableros del paso sobre la Av. de Carlos III (202–217, 2747), con el terreno 5,7 m más bajo entre ellos; el perfil de la calzada es suave. No se toca el talud de autovía (ya dio escalones en (199,2728)).
 - El resto (prioridad 1 y 2) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, nudos de puentes, geometría de OSM).
 - Cola: 16 fallos.
+
+## 2026-12-13 — Inspector (semilla 347)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). No se intentó por otra vía; se siguió sin reportes.
+- 1 fallo nuevo (prioridad 3): 20261213-1, pasos de cebra superpuestos en el cruce en T del Camino de la Gamberra (982,1172). La cola pasa a 17 (notas «sigue» en 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores sin cambios: (2065,761) 132,0→134,4 m; (3502,1525) 78,6→82,1 m; (4451,1747) 26,0→23,7 m; Calle de Virginia (2369,1490) 72,4→74,4 m y Puerto de Piqueras (3421,1507) 80,6→83,5 m, cuestas entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 Calle Guadalete (1690,3033), sw1 Autovía de Roquetas (204,2829) tableros del paso sobre los ramales (cenital bien; junto a 20261124-6), sw2 Puerto de Pajares (3421,1502) cuesta ya conocida, sw3 (2312,2382), sw4 Plaza de Lima (3031,1976), sw6 Calle Almería (572,2763), sw7 Calle Milán (3327,1725), sw8 (3467,1921) cenital bien, sw9 Av. de Carlos III (500,3304) isleta de la glorieta (cenital bien). sw5 (982,1172): ver 20261213-1.
+- Motos 5–8 en Calle Milán (3327,1725), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 5/12/21/25 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 459 calls, 493 053 tris, 199 texturas, 2042 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 6-0).
