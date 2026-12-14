@@ -464,3 +464,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 437 calls, 551 759 tris (antes 437 / 551 523; 0 % / +0,04 %).
 - Cola: 16 fallos.
 - Publicado: workflow «Publicar juego» del commit f7c9c1f terminó en success (GitHub Pages).
+
+## 2026-12-14 — Inspector (semilla 348)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 1 fallo nuevo (prioridad 3): 20261214-1, asfalto de bordes quebrados en la glorieta de la Av. de Carlos III con Calle del Doctor Barraquer (418,2738), varias vías de OSM superpuestas. La cola pasa a 17 (notas «sigue» en 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores sin cambios: (2065,761) 132,0→134,4 m; (3502,1525) 78,6→82,1 m; (4451,1747) 26,0→23,7 m; Calle de Virginia (2369,1490) 72,4→74,4 m y Puerto de Piqueras (3421,1507) 80,6→83,5 m, cuestas entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 Calle Rocío Jurado (1581,3156), sw1 (3622,1698) y sw3 (2199,3263) la cámara al azar cae junto a un balcón/terraza (cenital y vista desde la calzada bien; perfil transversal suave 23,0→22,3 m), sw2 (762,2743), sw4 Calle Madeira (3481,1898), sw5 (417,2405), sw6 Calle Ángel Ganivet (1985,2861), sw7 Calle de Don Juan de Austria (1815,3119), sw8 Calle de Islas Cíes (3304,2145). sw9 (426,2745): ver 20261214-1.
+- Motos 5–8 en Calle de Don Juan de Austria (1815,3119), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 7/15/24/28 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 647 calls, 532 550 tris, 195 texturas, 1993 geometrías (otra semilla, otra vista; más calls que ayer, 459, pero la vista final es distinta: vigilar).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 41, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 2-2).
