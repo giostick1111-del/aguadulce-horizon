@@ -474,3 +474,9 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle de Don Juan de Austria (1815,3119), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 7/15/24/28 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 647 calls, 532 550 tris, 195 texturas, 1993 geometrías (otra semilla, otra vista; más calls que ayer, 459, pero la vista final es distinta: vigilar).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 41, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 2-2).
+
+## 2026-12-14 — Mecánico
+- Sin cambios en el juego este turno (no se publica `site/`; la versión publicada sigue siendo la del 2026-12-13). No se repiten las pruebas: el juego es el mismo que el Inspector probó hoy (todas OK).
+- Revisado sin arreglo: 20261214-1 (418,2738), glorieta de la Av. de Carlos III con Calle del Doctor Barraquer. Reproducido en cenital y a ras de suelo; mapa de cobertura por rayos cada 1 m (x 400–440, z 2728–2752): el asfalto es continuo, sin huecos. Lo que se ve son las esquinas pavimentadas en los ángulos cóncavos entre el anillo (4,3 m de ancho) y los brazos, sin curva de bordillo. Probé tapas redondas en los extremos de las calles cls 1–3 (hoy acaban en corte recto): no cambia nada aquí y en cruces en T podría sacar asfalto sobre la acera de enfrente; descartado y deshecho.
+- El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM); decisión: no repetir intentos ya descartados sin una idea nueva.
+- Cola: 17 fallos.
