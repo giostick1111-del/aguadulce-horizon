@@ -480,6 +480,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Revisado sin arreglo: 20261214-1 (418,2738), glorieta de la Av. de Carlos III con Calle del Doctor Barraquer. Reproducido en cenital y a ras de suelo; mapa de cobertura por rayos cada 1 m (x 400–440, z 2728–2752): el asfalto es continuo, sin huecos. Lo que se ve son las esquinas pavimentadas en los ángulos cóncavos entre el anillo (4,3 m de ancho) y los brazos, sin curva de bordillo. Probé tapas redondas en los extremos de las calles cls 1–3 (hoy acaban en corte recto): no cambia nada aquí y en cruces en T podría sacar asfalto sobre la acera de enfrente; descartado y deshecho.
 - El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM); decisión: no repetir intentos ya descartados sin una idea nueva.
 - Cola: 17 fallos.
+- Publicado: workflow «Publicar juego» del commit ea316a4 terminó en success (GitHub Pages).
 
 ## 2026-12-15 — Inspector (semilla 349)
 - Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
@@ -497,3 +498,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL de recursos externos; nota: `dbgload.py` se lanza solo, `python3 dbgload.py`, porque dentro de `run.py` falla por usar su propio Playwright); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 1-1, 5: 5-0).
 - Rendimiento (perf2, nr): 437 calls, 554 615 tris (antes 437 / 551 759; 0 % / +0,5 %).
 - Cola: 17 fallos.
+- Publicado: workflow «Publicar juego» del commit ea316a4 terminó en success (GitHub Pages).
