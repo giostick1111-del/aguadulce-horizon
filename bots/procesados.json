@@ -743,5 +743,16 @@
     "reporte": null,
     "prioridad": 3,
     "estado": "arreglado"
+  },
+  {
+    "id": "20261215-1",
+    "origen": "visual",
+    "tipo": "acera_ausente",
+    "x": 1150,
+    "z": 2577,
+    "cam": null,
+    "detalle": "Cruce en T de Calle El Escorial (cls 4) con la Avenida de Carlos III (cls 1): en las esquinas donde la calle lateral desemboca en la avenida no hay acera; entre las fachadas y el bordillo de la avenida queda arena con la textura de la ortofoto, que a ras de suelo se mete hasta el borde del asfalto (captura al azar sw7 de la semilla 349 y cuatro vistas a ras de suelo desde (1150,2577); en la cenital a 40 m las franjas de terreno borroso bordean el cruce). No afecta a la conducción (es de aspecto). | 2026-12-15 Mecánico: arreglado. Causa: junto a la Av. de Carlos III (idx 138) corre pegada y paralela una vía de servicio de OSM (cls 5, idx 553, a ~7 m de eje) en la que desemboca Calle el Escorial. Las vías cls 5 no tenían acera y además cortaban la de la avenida, y el cruce no contaba como cruce urbano (solo cls 1-4), así que entre calzada y fachadas quedaba tierra y las esquinas sin pavimentar. Regla general (f3_world3d.js, SVC/isSt): una vía cls 5 con más del 50 % de su longitud paralela (<20°) y a menos de 3,5 m de hueco de una calle cls 1-4 cuenta como calle para aceras y esquinas (13 vías en todo el mapa). Cenital y a ras de suelo: la franja de tierra pasa a acera hasta la fachada; revisadas las otras vías afectadas en cenital, sin nada raro.",
+    "reporte": null,
+    "prioridad": 3
   }
 ]

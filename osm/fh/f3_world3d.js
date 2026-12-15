@@ -173,12 +173,22 @@ function buildRoads(){
      dos pasos se montaban uno encima de otro formando una «X»; ahora el segundo que solapa a otro no se pone */
   const ZEBS=[],zebHit=(c)=>{const ov=(A,B)=>{for(const [ux,uz] of [A.u,A.v,B.u,B.v]){const pa=Math.abs(A.u[0]*ux+A.u[1]*uz)*A.a+Math.abs(A.v[0]*ux+A.v[1]*uz)*A.b,pb=Math.abs(B.u[0]*ux+B.u[1]*uz)*B.a+Math.abs(B.v[0]*ux+B.v[1]*uz)*B.b;if(Math.abs((B.x-A.x)*ux+(B.z-A.z)*uz)>pa+pb)return false}return true};for(const z of ZEBS)if(Math.hypot(z.x-c.x,z.z-c.z)<z.a+z.b+c.a+c.b&&ov(z,c))return true;return false};
   const nodes=new Map();for(const r of WD.roads){if(r[0]>7)continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];nodes.set(k,(nodes.get(k)||0)+1)}}
+  /* vías de servicio (cls 5) que corren paralelas y pegadas a una calle cls 1-4 (calzadas laterales de las avenidas): antes no tenían acera
+     y además cortaban la de la avenida, así que entre la calzada lateral y las fachadas quedaba una franja de tierra y las calles que
+     desembocan en ella se quedaban sin esquinas. Ahora cuentan como calle para aceras y esquinas (más del 50 % de su longitud paralela, <3,5 m de hueco) */
+  const SVC=new Set();{const G=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;for(let i=5;i+3<r.length;i+=2){const s=[r[i]*K,r[i+1]*K,r[i+2]*K,r[i+3]*K,r[1]*K/2],k=Math.floor((s[1]+s[3])/80)*1000+Math.floor((s[0]+s[2])/80);(G.get(k)||G.set(k,[]).get(k)).push(s)}}
+    for(const r of WD.roads){if(r[0]!==5||r[4])continue;let P=[];for(let i=5;i<r.length;i+=2)P.push(r[i]*K,r[i+1]*K);P=densify(P,4);const n=P.length/2,hw=r[1]*K/2;let par=0,L=0;
+      for(let i=0;i<n-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],l=Math.hypot(bx-ax,bz-az);if(l<.01)continue;L+=l;const mx=(ax+bx)/2,mz=(az+bz)/2,tx=(bx-ax)/l,tz=(bz-az)/l,gx=Math.floor(mx/40),gz=Math.floor(mz/40);let ok=false;
+        for(let a=-1;a<=1&&!ok;a++)for(let c=-1;c<=1&&!ok;c++){const l2=G.get((gz+a)*1000+gx+c);if(!l2)continue;for(const s of l2){const sl=Math.hypot(s[2]-s[0],s[3]-s[1]);if(sl<.01)continue;if(Math.abs((s[2]-s[0])/sl*tx+(s[3]-s[1])/sl*tz)<.94)continue;const d=distSeg(mx,mz,s[0],s[1],s[2],s[3]);if(d>s[4]&&d<s[4]+hw+3.5){ok=true;break}}}
+        if(ok)par+=l}
+      if(L>15&&par/L>.5)SVC.add(r)}}
+  const isSt=r=>(r[0]>=1&&r[0]<=4)||SVC.has(r);
   // cruces urbanos (calles cls 1-4): nº de calles y semianchura máxima; las aceras se cortan a JHW+5 m del cruce y la esquina se pavimenta aparte
-  const JC=new Map(),JHW=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];JC.set(k,(JC.get(k)||0)+1);JHW.set(k,Math.max(JHW.get(k)||0,hw))}}
+  const JC=new Map(),JHW=new Map();for(const r of WD.roads){if(!isSt(r)||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];JC.set(k,(JC.get(k)||0)+1);JHW.set(k,Math.max(JHW.get(k)||0,hw))}}
   for(const r of WD.roads){const cls=r[0],wpx=r[1],ow=r[2];if(cls===8||cls===10)continue;let P=[];for(let i=5;i<r.length;i+=2){const x=r[i]*K,z=r[i+1]*K;const q=P.length;if(q&&Math.hypot(P[q-2]-x,P[q-1]-z)<.05)continue;P.push(x,z)}if(P.length<4)continue;
     P=densify(P,5);const hw=wpx*K/2;ROADPATHS.push({P,hw,cls,ow,rb:r[4]===2,name:r[3],st:r[4]===1||r[4]===3||r[4]===4});if(r[4]===1||r[4]===3||r[4]===4)continue;
     if(cls>=1&&cls<=3){RIBYC=centerY(r,P).map(v=>v+1e4)}
-    if(cls>=1&&cls<=4){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1;
+    if(isSt(r)){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1;
       {// aceras: se parte la calle en cada cruce intermedio y se corta exactamente a (semianchura mayor del cruce + 5 m); antes quedaba hasta 5 m más de hueco (vértice siguiente)
         const tr=k=>Math.max(hw,JHW.get(k)||0)+5,k0=r[5]+','+r[6],k1=r[r.length-2]+','+r[r.length-1];const cut=[[0,j0?tr(k0):0]];const n=P.length/2;
         if(!r[4]||r[4]===2)for(let i=7;i<r.length-2;i+=2){const k=r[i]+','+r[i+1];if((JC.get(k)||0)<(r[4]===2?1:2))continue;const x=r[i]*K,z=r[i+1]*K;for(let q=cut[cut.length-1][0]+1;q<n-1;q++)if(Math.abs(P[q*2]-x)<.01&&Math.abs(P[q*2+1]-z)<.01){cut.push([q,tr(k)]);break}}
@@ -251,7 +261,7 @@ function buildRoads(){
   // esquinas: en cada cruce urbano se pavimenta el hueco entre cada par de brazos consecutivos, desde el centro hasta donde empieza
   // la acera de cada brazo (JHW+5 m) y hasta su borde exterior (fachada o 3 m), cerrando por el punto donde se cortan los dos bordes
   // exteriores (o en arco si el ángulo es abierto). Antes era un disco de radio hw+3,2 m y quedaban cuñas de tierra en las esquinas.
-  {const J=new Map();for(const r of WD.roads){if(r[0]<1||r[0]>4||(r[4]&&r[4]!==2))continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,n:1,A:[]});else o.n++}}
+  {const J=new Map();for(const r of WD.roads){if(!isSt(r)||(r[4]&&r[4]!==2))continue;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];if((nodes.get(k)||0)<2)continue;const o=J.get(k);if(!o)J.set(k,{x:r[i]*K,z:r[i+1]*K,n:1,A:[]});else o.n++}}
     for(const r of WD.roads){if(r[0]>7||r[4]===1||r[4]===3||r[4]===4)continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const j=J.get(r[i]+','+r[i+1]);if(!j)continue;
       for(const d of [-2,2]){if(i+d<5||i+d>=r.length)continue;const La=Math.max(hw,JHW.get(r[i]+','+r[i+1])||0)+5;let acc=0,q=i,px=j.x,pz=j.z,ex=px,ez=pz;
         while(q+d>=5&&q+d<r.length){const nx=r[q+d]*K,nz=r[q+d+1]*K,l=Math.hypot(nx-px,nz-pz);if(acc+l>=La){const t=(La-acc)/(l||1);ex=px+(nx-px)*t;ez=pz+(nz-pz)*t;acc=La;break}acc+=l;px=nx;pz=nz;ex=px;ez=pz;q+=d}
