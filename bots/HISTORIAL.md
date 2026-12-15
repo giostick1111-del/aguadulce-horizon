@@ -480,3 +480,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Revisado sin arreglo: 20261214-1 (418,2738), glorieta de la Av. de Carlos III con Calle del Doctor Barraquer. Reproducido en cenital y a ras de suelo; mapa de cobertura por rayos cada 1 m (x 400–440, z 2728–2752): el asfalto es continuo, sin huecos. Lo que se ve son las esquinas pavimentadas en los ángulos cóncavos entre el anillo (4,3 m de ancho) y los brazos, sin curva de bordillo. Probé tapas redondas en los extremos de las calles cls 1–3 (hoy acaban en corte recto): no cambia nada aquí y en cruces en T podría sacar asfalto sobre la acera de enfrente; descartado y deshecho.
 - El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM); decisión: no repetir intentos ya descartados sin una idea nueva.
 - Cola: 17 fallos.
+
+## 2026-12-15 — Inspector (semilla 349)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 1 fallo nuevo (prioridad 3): 20261215-1, falta la acera en las esquinas del cruce de Calle El Escorial con la Av. de Carlos III (1150,2577); queda arena de ortofoto hasta el asfalto. La cola pasa a 18 (notas «sigue» en 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo (perfil cada 5 m) los 5 mayores sin cambios: (2065,761) 132,0→134,4 m; (3502,1525) 78,6→82,1 m; (4451,1747) 26,0→23,7 m; Calle de Virginia (2369,1490) 72,4→74,4 m y Puerto de Piqueras (3421,1507) 80,6→83,5 m, cuestas entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 (1446,2528), sw1 (631,3309), sw2 Av. de la Fabriquilla (1528,2508), sw3 Calle Gardenia (2120,2478), sw4 (1611,3051) cámara pegada a una fachada (cenital bien), sw5 Calle del Moral (3015,2399), sw6 (1587,3096), sw8 Calle Panticosa (3904,1639) cenital bien, sw9 glorieta (2429,2251) cenital bien. sw7 (1148,2575): ver 20261215-1.
+- Motos 5–8 en Calle del Moral (3015,2399), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 5/12/18/22 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 366 calls, 270 647 tris, 199 texturas, 2029 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 4-2, 5: 1-0).
