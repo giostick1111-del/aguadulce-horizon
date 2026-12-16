@@ -499,3 +499,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 437 calls, 554 615 tris (antes 437 / 551 759; 0 % / +0,5 %).
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit ea316a4 terminó en success (GitHub Pages).
+
+## 2026-12-16 — Inspector (semilla 350)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 2 fallos nuevos (prioridad 2): 20261216-1, escalón de 3,2 m en 5 m y franjas negras en el talud de una calle sin nombre de la ladera este (4537,1724); 20261216-2, cuñas de acera cruzando el asfalto y escalón de 1,8 m en Calle Menorca (3614,1930), junto a 20261124-4. La cola pasa a 19 (notas «sigue» en 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo (perfil cada 5 m) los 5 mayores sin cambios: (2065,761) 132,0→134,4 m; (3502,1525) 78,6→82,1 m; (4451,1747) 26,0→23,7 m; Calle de Virginia (2369,1490) 72,4→74,4 m y Puerto de Piqueras (3421,1507) 80,6→83,5 m, cuestas entre edificios (ya vistas).
+- Revisado y NO es fallo: sw1 glorieta de la Autovía de Roquetas (245,2820), sw2 Calle Los Corales (2009,3107), sw3 Av. Cámara de Comercio (2094,1679) cámara pegada a una fachada, sw4 Calle de Austin (2463,1803) la acera acaba donde acaba el pueblo (perfil suave 58,8 m), sw5 (212,2874), sw6 Calle del Álamo (3006,2819), sw7 Calle Julio Visconti (2089,835), sw9 Calle País de Gales (2248,3330). sw0 (4537,1724): ver 20261216-1; sw8 (3614,1930): ver 20261216-2.
+- Motos 5–8 en Calle Los Corales (2009,3107), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 6/13/21/25 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 398 calls, 318 385 tris, 200 texturas, 2071 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-0, 5: 3-1).
