@@ -146,6 +146,7 @@ function ribbon(rb,P,hw,off,us,vs,caps){const n=P.length/2;if(n<2)return;let acc
     if(i===0){tx=d2x/l2;tz=d2z/l2}else if(i===n-1){tx=d1x/l1;tz=d1z/l1}else{tx=d1x/l1+d2x/l2;tz=d1z/l1+d2z/l2;const L=Math.hypot(tx,tz);if(L<1e-3){tx=d1x/l1;tz=d1z/l1}else{tx/=L;tz/=L;k=1/Math.max(.7,(tx*d1x+tz*d1z)/l1)}}
     if(i>0)acc+=l1;const nx=-tz,nz=tx;if(rb.yc){const v=RIBYC?RIBYC[i]:NaN;rb.yc.push(v,v)}rb.p.push(x+nx*(off+hw)*k,0,z+nz*(off+hw)*k,x+nx*(off-hw)*k,0,z+nz*(off-hw)*k);rb.u.push((off+hw)/us,acc/vs,(off-hw)/us,acc/vs);
     if(i>0){const a=b+(i-1)*2;rb.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  if(rb.ed)rb.ed.push(b,n);
   if(caps&&!RIBYC){disc(rb,P[0],P[1],hw,us);disc(rb,P[n*2-2],P[n*2-1],hw,us)}if(rb.yc)while(rb.yc.length<rb.p.length/3)rb.yc.push(NaN)}
 function disc(rb,x,z,r,us){const b=rb.p.length/3,N=12;rb.p.push(x,0,z);rb.u.push(x/us,z/us);for(let k=0;k<=N;k++){const a=k/N*TAU;rb.p.push(x+Math.cos(a)*r,0,z+Math.sin(a)*r);rb.u.push((x+Math.cos(a)*r)/us,(z+Math.sin(a)*r)/us)}for(let k=0;k<N;k++)rb.i.push(b,b+1+k,b+2+k)}
 function rbMesh(rb,mat,y,order,minY){if(!rb.i.length)return;for(let i=0;i<rb.p.length;i+=3){let v=H(rb.p[i],rb.p[i+2])+y;let yc=rb.yc?rb.yc[i/3]:NaN;if(yc===yc){if(yc>5e3)yc-=1e4;// perfil suavizado, pero nunca enterrado ni flotando: como mucho 35 cm sobre el terreno
@@ -161,14 +162,14 @@ function chunkMesh(P,U,I,mat,order,shadow){const C=320,buckets=new Map();for(let
 function curbStrip(G,P,off,y0,y1){for(let i=0;i<P.length-2;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L,nz=(bx-ax)/L;
   const x0=ax+nx*off,z0=az+nz*off,x1=bx+nx*off,z1=bz+nz*off,h0=H(x0,z0),h1=H(x1,z1),v=G.p.length/3;G.p.push(x0,h0+y0,z0,x1,h1+y0,z1,x1,h1+y1,z1,x0,h0+y1,z0);G.i.push(v,v+1,v+2,v,v+2,v+3)}}
 function roadMat(o){return new THREE.MeshLambertMaterial(Object.assign({side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3},o))}
-const ISLANDS=[];const ROADPATHS=[];const WALKQ=[];const TALUD={p:[],i:[]};
+let ASPHE=null;const ISLANDS=[];const ROADPATHS=[];const WALKQ=[];const TALUD={p:[],i:[]};
 /* altura del eje (perfil suavizado de conformTerrain) en cada punto de P, interpolada por distancia recorrida */
 function centerY(r,P){const n=P.length/2,o=new Float32Array(n);if(!r.cy||!r.dp){for(let i=0;i<n;i++)o[i]=H(P[i*2],P[i*2+1]);return o}const D=r.dp,m=D.length/2,cum=[0];for(let i=1;i<m;i++)cum.push(cum[i-1]+Math.hypot(D[i*2]-D[i*2-2],D[i*2+1]-D[i*2-1]));
   let s=0,j=0;for(let i=0;i<n;i++){if(i>0)s+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);while(j<m-2&&cum[j+1]<s)j++;const t=cum[j+1]>cum[j]?clamp((s-cum[j])/(cum[j+1]-cum[j]),0,1):0;o[i]=r.cy[j]+(r.cy[Math.min(m-1,j+1)]-r.cy[j])*t}return o}
 function buildRoads(){
   const inB=(x,z)=>{const l=GBL[Math.floor(z/GC)*GWc+Math.floor(x/GC)];if(!l)return false;for(const b of l){if(b.kind===6||x<b.x0||x>b.x1||z<b.z0||z>b.z1)continue;if(pipf(x,z,b.p))return true}return false};
   const urban=(x,z)=>{const gx=Math.floor(x/GC),gz=Math.floor(z/GC),R=Math.ceil(30/GC);for(let a=-R;a<=R;a++)for(let c=-R;c<=R;c++){const l=GBL[(gz+a)*GWc+gx+c];if(!l)continue;for(const b of l)if(b.kind!==6&&x>b.x0-30&&x<b.x1+30&&z>b.z0-30&&z<b.z1+30)return true}return false};
-  const walk=RB(),prom=RB(),pier=RB(),asph=RB(),dash=RB(),line=RB(),zeb=RB(),shoulder=RB(),stop=RB(),curbs={p:[],i:[]};
+  const walk=RB(),prom=RB(),pier=RB(),asph=Object.assign(RB(),{ed:[]}),dash=RB(),line=RB(),zeb=RB(),shoulder=RB(),stop=RB(),curbs={p:[],i:[]};
   /* pasos de cebra ya puestos (rectángulos orientados): en cruces donde varias vías de OSM llegan al mismo nudo casi en paralelo
      dos pasos se montaban uno encima de otro formando una «X»; ahora el segundo que solapa a otro no se pone */
   const ZEBS=[],zebHit=(c)=>{const ov=(A,B)=>{for(const [ux,uz] of [A.u,A.v,B.u,B.v]){const pa=Math.abs(A.u[0]*ux+A.u[1]*uz)*A.a+Math.abs(A.v[0]*ux+A.v[1]*uz)*A.b,pb=Math.abs(B.u[0]*ux+B.u[1]*uz)*B.a+Math.abs(B.v[0]*ux+B.v[1]*uz)*B.b;if(Math.abs((B.x-A.x)*ux+(B.z-A.z)*uz)>pa+pb)return false}return true};for(const z of ZEBS)if(Math.hypot(z.x-c.x,z.z-c.z)<z.a+z.b+c.a+c.b&&ov(z,c))return true;return false};
@@ -291,7 +292,7 @@ function buildRoads(){
     while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);
     console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop,'muros',mur)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
-  rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
+  rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);ASPHE=asph;rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);
   if(curbs.i.length)chunkMesh(curbs.p,null,curbs.i,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}),0);
   if(TALUD.i.length)chunkMesh(TALUD.p,null,TALUD.i,new THREE.MeshLambertMaterial({color:0xa89a7c,side:THREE.DoubleSide}),0);

@@ -124,7 +124,7 @@
     "x": 4537,
     "z": 1724,
     "cam": null,
-    "detalle": "Calle sin nombre (cls 3) en la ladera de la costa este, al norte de la glorieta de 20261205-1 (a ~65 m) y de 20261124-1 (a ~90 m): perfil a lo largo de la calle cada 5 m desde -30 m: 21.0, 22.7, 24.3, 21.1, 21.7, 21.3, 21.5, 21.8, 23.0, 22.3, 22.6, 23.0, 24.1 → bajada de 3,2 m en 5 m unos 15-20 m antes del punto. A ras de suelo (captura al azar y a 2 m) el borde de la ladera junto a la calzada muestra franjas negras (caras de talud/muro mal orientadas o sin textura) y la calzada se tuerce contra el cerro. Perfil transversal 27,3→21,5 m en 9 m.",
+    "detalle": "Calle sin nombre (cls 3) en la ladera de la costa este, al norte de la glorieta de 20261205-1 (a ~65 m) y de 20261124-1 (a ~90 m): perfil a lo largo de la calle cada 5 m desde -30 m: 21.0, 22.7, 24.3, 21.1, 21.7, 21.3, 21.5, 21.8, 23.0, 22.3, 22.6, 23.0, 24.1 → bajada de 3,2 m en 5 m unos 15-20 m antes del punto. A ras de suelo (captura al azar y a 2 m) el borde de la ladera junto a la calzada muestra franjas negras (caras de talud/muro mal orientadas o sin textura) y la calzada se tuerce contra el cerro. Perfil transversal 27,3→21,5 m en 9 m. | 2026-12-16 Mecánico: reproducido. La calle (cls 3, idx 30) va a 9,5 m de eje de la vía cls 1 idx 756, 3-4 m más alta: misma causa que 20261124-1 (rejilla de terreno de 6 m). Las franjas negras eran la cara de abajo del asfalto de la vía de arriba, que quedaba en el aire porque el ajuste fino baja el suelo dibujado bajo la calle de abajo: ARREGLADO con una regla general (murete de hormigón bajo el canto del asfalto donde el suelo queda >50 cm por debajo; 1093 tramos en todo el mapa). Sigue: el perfil del eje tiene ondas de ~1 m (22,4→23,4 m en 3 m) y el borde derecho de la calzada sube hacia el talud; sin arreglar (física sobre la rejilla, como 20261124-1).",
     "reporte": null,
     "prioridad": 2
   },
@@ -135,7 +135,7 @@
     "x": 3614,
     "z": 1930,
     "cam": null,
-    "detalle": "Calle Menorca, junto al cruce con Calle Islas Baleares / Calle de la Escucha (a ~37 m de 20261124-4, posiblemente misma causa de vías OSM pegadas): a ras de suelo varias cuñas grises de acera cruzan el asfalto en diagonal y la calzada queda partida en losas; perfil a lo largo cada 5 m: 19.5, 19.3, 19.5, 21.3, 21.3 … → escalón de 1,8 m en 5 m.",
+    "detalle": "Calle Menorca, junto al cruce con Calle Islas Baleares / Calle de la Escucha (a ~37 m de 20261124-4, posiblemente misma causa de vías OSM pegadas): a ras de suelo varias cuñas grises de acera cruzan el asfalto en diagonal y la calzada queda partida en losas; perfil a lo largo cada 5 m: 19.5, 19.3, 19.5, 21.3, 21.3 … → escalón de 1,8 m en 5 m. | 2026-12-16 Mecánico: revisado a ras de suelo y en cenital. A lo largo del eje de Calle Menorca (idx 267) el perfil es suave (20,3→21,7 m, sin saltos); el escalón de 1,8 m sale de medir en línea recta en la curva de herradura, que pasa a Calle Islas Baleares (idx 753), 2 m más baja. Las cuñas de acera son la misma geometría de OSM que 20261124-4 (vías pegadas en zigzag). Sin arreglar.",
     "reporte": null,
     "prioridad": 2
   },

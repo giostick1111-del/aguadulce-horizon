@@ -124,4 +124,21 @@ const CARVED=[];function carveGround(){const n=TG.nx,m=TG.nz,cap=new Float32Arra
   let moved=0,maxd=0;
   for(const T of GTILES){const P=T.g.attributes.position.array;let ch=false;for(let j=0;j<T.h;j++)for(let i=0;i<T.w;i++){const k=(T.tj+j)*n+T.ti+i,q=(j*T.w+i)*3+1;if(P[q]>M[k]+1e-4){maxd=Math.max(maxd,P[q]-M[k]);if(P[q]-M[k]>.2)CARVED.push([P[q-1],P[q+1],+(P[q]-M[k]).toFixed(2)]);P[q]=M[k];ch=true;moved++}}
     if(ch){T.g.attributes.position.needsUpdate=true;T.g.computeVertexNormals();T.g.computeBoundingSphere()}}
-  return{tris,moved,maxd:+maxd.toFixed(2),fixed,deep}}
+  const sk=asphSkirts(M);
+  return{tris,moved,maxd:+maxd.toFixed(2),fixed,deep,skirt:sk}}
+/* faldón bajo el canto del asfalto: donde el suelo dibujado queda más de 50 cm por debajo del borde de la calzada (calzadas paralelas a
+   distinta altura, p. ej. una calle de ladera junto a otra más alta: la rejilla del suelo de 6 m no llega a representar el desnivel y el
+   ajuste fino baja el suelo bajo la calle de abajo), el borde quedaba en el aire y se veía la cara de abajo del asfalto como una franja negra.
+   Ahora se cierra con un murete vertical de hormigón desde el borde hasta el suelo (no se pone si el pie cae sobre otra calzada) */
+function asphSkirts(M){const A=ASPHE;if(!A||!A.ed)return 0;const n=TG.nx,m=TG.nz,p=A.p,G={p:[],i:[]};let segs=0;
+  const gy=(x,z)=>{const fx=clamp(x/GS,0,n-1.001),fz=clamp(z/GS,0,m-1.001),i=Math.floor(fx),j=Math.floor(fz),u=fx-i,w=fz-j;const a=M[j*n+i],b=M[j*n+i+1],c=M[(j+1)*n+i],d=M[(j+1)*n+i+1];return u+w<=1?a+(b-a)*u+(c-a)*w:d+(c-d)*(1-u)+(b-d)*(1-w)};
+  const onRoad=(x,z)=>{const rn=roadNear(x,z,0,7,false);return rn&&rn.d<-.2};
+  for(let e=0;e<A.ed.length;e+=2){const b=A.ed[e],N=A.ed[e+1];for(const side of [0,1])for(let i=0;i<N-1;i++){const v0=(b+i*2+side)*3,v1=(b+i*2+2+side)*3,o0=(b+i*2+1-side)*3,o1=(b+i*2+3-side)*3;
+      const x0=p[v0],y0=p[v0+1],z0=p[v0+2],x1=p[v1],y1=p[v1+1],z1=p[v1+2];if(Math.hypot(x1-x0,z1-z0)<.05)continue;
+      // hacia fuera: desde el otro borde de la calzada hacia este
+      let ox=x0-p[o0]+x1-p[o1],oz=z0-p[o0+2]+z1-p[o1+2];const ol=Math.hypot(ox,oz)||1;ox/=ol;oz/=ol;
+      const g0=gy(x0+ox*.3,z0+oz*.3),g1=gy(x1+ox*.3,z1+oz*.3);if(y0-g0<.5&&y1-g1<.5)continue;
+      if(onRoad(x0+ox*.8,z0+oz*.8)||onRoad(x1+ox*.8,z1+oz*.8))continue;if(PMASK&&(pmAt(x0+ox*.8,z0+oz*.8)===1||pmAt(x1+ox*.8,z1+oz*.8)===1))continue;
+      const b0=Math.min(y0,g0)-.25,b1=Math.min(y1,g1)-.25,vb=G.p.length/3;G.p.push(x0,y0-.01,z0,x1,y1-.01,z1,x1,b1,z1,x0,b0,z0);G.i.push(vb,vb+1,vb+2,vb,vb+2,vb+3);segs++}}
+  if(G.i.length){const mesh=chunkMesh(G.p,null,G.i,new THREE.MeshLambertMaterial({color:0x9f998e,side:THREE.DoubleSide}),0)}
+  return segs}
