@@ -528,3 +528,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Puerto de la Luz (2070,1887), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 5/11/17/21 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 521 calls, 698 147 tris, 203 texturas, 2078 geometrías (otra semilla, otra vista: más centro urbano a la vista).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 0-0, 5: 2-3).
+
+## 2026-12-17 — Mecánico
+- Sin cambios en el juego este turno (no se publica `site/`; la versión publicada sigue siendo la de bd05c7c del 2026-12-16).
+- Cerrado 20261122-12 (133,2808), junto a la rotonda de la autovía (oeste): NO REPRODUCIBLE. Cenital a 150 m y a ras de suelo desde los dos lados: la calzada es continua desde el borde oeste del mapa (x≈1) hasta la glorieta y cruza la Rambla de la Culebra a ras de suelo; no acaba en tierra ni hay ramales flotando.
+- Cerrado 20261122-8 (coche en el aire en autovia-auto-nr): hoy done:true, take 1, airFr 42 en 112,7 s; estable entre 33 y 43 desde el 26-11. Se da por resuelto.
+- Revisado sin arreglo 20261203-2 (624,1526): la cuña es una cara cerrada entre dos ramales cls 0 (idx 18 y 233), el anillo y la Autovía de Roquetas; rellenarla de acera taparía la tierra real y solaparía aceras a la misma altura (riesgo de parpadeo). Se deja en la cola.
+- El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); decisión: no repetir intentos descartados sin una idea nueva.
+- Pruebas: solo se repitió autovia-auto-nr (done:true, airFr 42, take 1); el juego es el mismo que el Inspector probó hoy (todas OK).
+- Cola: 17 fallos.

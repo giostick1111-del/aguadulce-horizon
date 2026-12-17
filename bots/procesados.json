@@ -754,5 +754,29 @@
     "detalle": "Cruce en T de Calle El Escorial (cls 4) con la Avenida de Carlos III (cls 1): en las esquinas donde la calle lateral desemboca en la avenida no hay acera; entre las fachadas y el bordillo de la avenida queda arena con la textura de la ortofoto, que a ras de suelo se mete hasta el borde del asfalto (captura al azar sw7 de la semilla 349 y cuatro vistas a ras de suelo desde (1150,2577); en la cenital a 40 m las franjas de terreno borroso bordean el cruce). No afecta a la conducción (es de aspecto). | 2026-12-15 Mecánico: arreglado. Causa: junto a la Av. de Carlos III (idx 138) corre pegada y paralela una vía de servicio de OSM (cls 5, idx 553, a ~7 m de eje) en la que desemboca Calle el Escorial. Las vías cls 5 no tenían acera y además cortaban la de la avenida, y el cruce no contaba como cruce urbano (solo cls 1-4), así que entre calzada y fachadas quedaba tierra y las esquinas sin pavimentar. Regla general (f3_world3d.js, SVC/isSt): una vía cls 5 con más del 50 % de su longitud paralela (<20°) y a menos de 3,5 m de hueco de una calle cls 1-4 cuenta como calle para aceras y esquinas (13 vías en todo el mapa). Cenital y a ras de suelo: la franja de tierra pasa a acera hasta la fachada; revisadas las otras vías afectadas en cenital, sin nada raro.",
     "reporte": null,
     "prioridad": 3
+  },
+  {
+    "id": "20261122-12",
+    "origen": "visual",
+    "tipo": "calzada_cortada",
+    "x": 133,
+    "z": 2808,
+    "cam": null,
+    "detalle": "Junto a la rotonda de la autovía (oeste): la calzada termina de golpe en el terreno y los ramales del fondo se ven flotando como cintas con bordes blancos. | 2026-11-23 Mecánico (3º): reproducido: la calzada acaba en tierra hacia el oeste; el tramo (133,2808)-(145,2806) era un puente descartado (11,6 m). Sin arreglar. | 2026-12-17 Mecánico: NO REPRODUCIBLE. Cenital a 150 m y a ras de suelo desde el oeste y el este: la calzada (idx 1216 y 744-745) es continua desde el borde del mapa (x≈1) hasta la glorieta, cruza la Rambla de la Culebra a ras de suelo y no acaba en tierra; los ramales no flotan. Lo único que acaba «en tierra» es el borde oeste del mapa. Cerrado.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "no reproducible"
+  },
+  {
+    "id": "20261122-8",
+    "origen": "auto",
+    "tipo": "coche_en_el_aire",
+    "x": null,
+    "z": null,
+    "cam": null,
+    "detalle": "Prueba autovia-auto-nr: termina (done:true) pero con airFr=698 fotogramas en el aire y take=3; probablemente por los escalones de la autovía (ver 20261122-1). paseo-auto-nr: airFr=0. | 2026-11-23: sigue igual (done:true, airFr=626, take 3). | 2026-11-23 Mecánico: tras junctionFix airFr 585, take 1 (antes 626, take 3). | 2026-11-23 Mecánico (2º): sin cambios (airFr 585, take 1). | 2026-11-24 Inspector: sin cambios (done:true, airFr 585, take 1). | 2026-11-26 Inspector: autovia-auto-nr done:true, airFr 42, take 1 (tras el arreglo del 25-11 baja de 585 a 42); casi resuelto, se deja en vigilancia. | 2026-12-17 Mecánico: autovia-auto-nr done:true, take 1, airFr 42 en una vuelta de 112,7 s (<1 s en el aire, en las crestas de la autovía); estable entre 33 y 43 desde el 26-11 en todas las pruebas. Se da por resuelto y se cierra.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "resuelto"
   }
 ]

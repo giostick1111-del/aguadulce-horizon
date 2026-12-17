@@ -26,17 +26,6 @@
     "prioridad": 1
   },
   {
-    "id": "20261122-12",
-    "origen": "visual",
-    "tipo": "calzada_cortada",
-    "x": 133,
-    "z": 2808,
-    "cam": null,
-    "detalle": "Junto a la rotonda de la autovía (oeste): la calzada termina de golpe en el terreno y los ramales del fondo se ven flotando como cintas con bordes blancos. | 2026-11-23 Mecánico (3º): reproducido: la calzada acaba en tierra hacia el oeste; el tramo (133,2808)-(145,2806) era un puente descartado (11,6 m). Sin arreglar.",
-    "reporte": null,
-    "prioridad": 2
-  },
-  {
     "id": "20261123-5",
     "origen": "auto",
     "tipo": "bache",
@@ -140,17 +129,6 @@
     "prioridad": 2
   },
   {
-    "id": "20261122-8",
-    "origen": "auto",
-    "tipo": "coche_en_el_aire",
-    "x": null,
-    "z": null,
-    "cam": null,
-    "detalle": "Prueba autovia-auto-nr: termina (done:true) pero con airFr=698 fotogramas en el aire y take=3; probablemente por los escalones de la autovía (ver 20261122-1). paseo-auto-nr: airFr=0. | 2026-11-23: sigue igual (done:true, airFr=626, take 3). | 2026-11-23 Mecánico: tras junctionFix airFr 585, take 1 (antes 626, take 3). | 2026-11-23 Mecánico (2º): sin cambios (airFr 585, take 1). | 2026-11-24 Inspector: sin cambios (done:true, airFr 585, take 1). | 2026-11-26 Inspector: autovia-auto-nr done:true, airFr 42, take 1 (tras el arreglo del 25-11 baja de 585 a 42); casi resuelto, se deja en vigilancia.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261124-6",
     "origen": "auto",
     "tipo": "bache",
@@ -190,7 +168,7 @@
     "x": 624,
     "z": 1526,
     "cam": null,
-    "detalle": "Ramal de la Autovía de Roquetas que entra en la glorieta (oeste, junto a la Autovía del Mediterráneo): en la cuña entre el ramal y el anillo queda una mancha de terreno rojizo de la ortofoto sin acera ni bordillo, y la acera del ramal se corta en escalones sueltos (captura sw8 y cenital). A 60 m de 20261124-7, distinto sitio. | 2026-12-11 Mecánico: reproducido en cenital: la acera del ramal en la cuña acaba en dientes sueltos; el terreno no queda por encima de ninguna losa (0 puntos). Sin arreglar (WALKQ: tramos de acera cortados en la unión ramal-anillo). | 2026-12-17 Inspector: sigue (visto en sw9 desde (655,1511)): losa de acera blanca suelta en la cuña, por encima del terreno rojizo.",
+    "detalle": "Ramal de la Autovía de Roquetas que entra en la glorieta (oeste, junto a la Autovía del Mediterráneo): en la cuña entre el ramal y el anillo queda una mancha de terreno rojizo de la ortofoto sin acera ni bordillo, y la acera del ramal se corta en escalones sueltos (captura sw8 y cenital). A 60 m de 20261124-7, distinto sitio. | 2026-12-11 Mecánico: reproducido en cenital: la acera del ramal en la cuña acaba en dientes sueltos; el terreno no queda por encima de ninguna losa (0 puntos). Sin arreglar (WALKQ: tramos de acera cortados en la unión ramal-anillo). | 2026-12-17 Inspector: sigue (visto en sw9 desde (655,1511)): losa de acera blanca suelta en la cuña, por encima del terreno rojizo. | 2026-12-17 Mecánico: reproducido en cenital (40 m) y a ras de suelo desde (655,1511): la cuña es una cara cerrada entre los ramales cls 0 idx 18 y 233 (salen juntos de (602,1531)), el anillo (idx 1042) y la Autovía de Roquetas (idx 213); la acera de los dos ramales acaba en dientes al acercarse al anillo. Sin arreglar: rellenar la cuña con acera taparía la tierra real de la ortofoto y solaparía aceras a la misma altura (riesgo de parpadeo, prohibido).",
     "reporte": null,
     "prioridad": 3
   },
