@@ -518,3 +518,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 551 887 tris (antes 437 / 554 615; +0,9 % / −0,5 %).
 - Cola: 19 fallos (ninguno cerrado del todo este turno).
 - Publicado: workflow «Publicar juego» del commit bd05c7c terminó en success (GitHub Pages).
+
+## 2026-12-17 — Inspector (semilla 351)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes.
+- 0 fallos nuevos. La cola sigue en 19 (notas «sigue» en 20261123-3, 20261124-1, 20261123-5 y 20261203-2).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo: (4451,1747) sigue el canto negro y la calzada bajando (20261124-1); (2297,1394) cuesta normal junto al campo de fútbol (perfil transversal 80,2→78,7→80,1 m, cuneta de la calle); el resto, los ya vistos.
+- Revisado y NO es fallo: sw0 Calle Málaga (538,2891), sw1 Calle Hermanos Machado (513,2568), sw2 (3458,1868) terraza con sombrillas (no es toldo), sw3 Calle Etiopía (2395,3117), sw4 Calle Puerto de la Luz (2070,1887), sw5 (975,3074) explanada sin edificar, sw6 Calle Carmen Conde (2021,761) junto al bache conocido 20261123-5, sw7 Carretera de Alicún (777,2685) isleta de arena con bordillo, sw8 (586,2879) planta volada sobre la acera (cenital bien). sw9 glorieta (655,1511): ver 20261203-2; cenital de la glorieta bien.
+- Motos 5–8 en Calle Puerto de la Luz (2070,1887), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 5/11/17/21 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 521 calls, 698 147 tris, 203 texturas, 2078 geometrías (otra semilla, otra vista: más centro urbano a la vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 0-0, 5: 2-3).
