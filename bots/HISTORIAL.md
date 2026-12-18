@@ -537,3 +537,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); decisión: no repetir intentos descartados sin una idea nueva.
 - Pruebas: solo se repitió autovia-auto-nr (done:true, airFr 42, take 1); el juego es el mismo que el Inspector probó hoy (todas OK).
 - Cola: 17 fallos.
+
+## 2026-12-18 — Inspector (semilla 352)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. No se pudo usar `add_repo` (herramienta no disponible en esta sesión); el repositorio ya estaba clonado y al día.
+- 1 fallo nuevo (prioridad 2): 20261218-1, arena del terreno tapando la calzada en Calle Julio Visconti (2033,750), junto a la glorieta de 20261123-5. La cola pasa a 18 (notas «sigue» en 20261123-3, 20261124-1 y 20261123-5).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo (perfil cada 5 m) los 5 mayores sin cambios: (2065,761) 134,4→132,4 m; (3502,1525) 79,9→81,6 m; (4451,1747) 26,7→23,7 m; Calle de Virginia (2369,1490) 76,0→74,5 m y Puerto de Piqueras (3421,1507), cuestas entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 (1296,1294) bajada con muro de contención, sw1 (713,3349), sw2 Calle Miranda del Ebro (2623,3104) (el cilindro rosa es el aro de la carrera, no una figura), sw3 Calle Galán (2541,1938), sw4 Av. de Carlos III / Calle Menta (2349,2307) la cuña gris es la isleta entre la avenida y el ramal (cenital bien, perfil suave 43,0→41,6 m), sw5 Av. de Carlos III (1034,1180), sw6 (3469,1887) cámara pegada a una fachada, sw8 Calle Espronceda (785,2995) casa en esquina junto a la acera (cenital bien), sw9 Calle Francisco de Quevedo (614,2392). sw7 (2033,750): ver 20261218-1.
+- Motos 5–8 en Calle Francisco de Quevedo (614,2392), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 6/14/24/26 km/h tras 1,8 s de acelerador).
+- Rendimiento (inspector, sin reportes): 359 calls, 443 214 tris, 191 texturas, 1969 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 3-4).
