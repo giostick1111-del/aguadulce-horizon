@@ -547,3 +547,11 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Motos 5–8 en Calle Francisco de Quevedo (614,2392), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas; 6/14/24/26 km/h tras 1,8 s de acelerador).
 - Rendimiento (inspector, sin reportes): 359 calls, 443 214 tris, 191 texturas, 1969 geometrías (otra semilla, otra vista).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 3-4).
+
+## 2026-12-18 — Mecánico
+- Sin cambios en el juego este turno (no se publica `site/`; la versión publicada sigue siendo la de bd05c7c del 2026-12-16).
+- Cerrado 20261218-1 (2033,750), Calle Julio Visconti junto a la glorieta de Carmen Pinteño: NO REPRODUCIBLE como fallo de geometría. Desde la cámara del Inspector (2008,138.8,750) se ve lo mismo, pero en 1400 puntos del asfalto a menos de 45 m la malla del suelo queda siempre por debajo, y pintando el suelo de magenta el asfalto 3D sale continuo y con bordes limpios. Las «franjas de arena» son la ortofoto PNOA (~1 m/píxel) del suelo entre los ramales de la Y y la glorieta; al lado hay manchas de la ortofoto con asfalto real que no coinciden con las vías de OSM y a ras de suelo parecen calzada. No se toca la ortofoto (es la fuente fiel que quiere el dueño).
+- Comprobado de paso: los contadores `bins` del log (`env detail`) solo cuentan puntos; ninguna papelera se dibuja (las de parques tienen `if(false&&…)` y las de calles/paseo no tienen malla). Nada que quitar.
+- El resto de la cola (17) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); sin idea nueva, no se repiten intentos descartados.
+- Pruebas: el juego es el mismo que el Inspector probó hoy (compilación, paseo-auto-nr, autovia-auto-nr, mobfb y fb2, todas OK); este turno solo se compiló y se cargó (sin PE/Error, solo ERR_TUNNEL de recursos externos).
+- Cola: 17 fallos.

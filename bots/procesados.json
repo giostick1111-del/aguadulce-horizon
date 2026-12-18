@@ -778,5 +778,23 @@
     "reporte": null,
     "prioridad": 3,
     "estado": "resuelto"
+  },
+  {
+    "id": "20261218-1",
+    "origen": "visual",
+    "tipo": "terreno_sobre_calzada",
+    "x": 2033,
+    "z": 750,
+    "cam": [
+      2008.0,
+      138.8,
+      750.0
+    ],
+    "detalle": "Calle Julio Visconti, junto a la glorieta de la zona Carmen Pinteño (a ~33 m del bache 20261123-5): a ras de suelo, la arena del terreno asoma por encima del asfalto y lo tapa en franjas; en la captura al azar (sw7) la mitad derecha de la calzada queda cubierta de tierra y, mirando al este (c7g), una franja de arena cruza la calzada de lado a lado. En cenital los bordes de las calzadas de la glorieta salen difuminados en arena. Perfil del terreno al este: 135,4→134,8→134,7 m (suave), así que no es una cuesta: es el suelo dibujado por encima de la calzada. | 2026-12-18 Mecánico: reproducida la imagen desde la cámara del Inspector (2008,138.8,750), pero NO es terreno sobre la calzada: en 1400 puntos del asfalto a menos de 45 m la malla del suelo queda siempre por debajo, y pintando el suelo de magenta el asfalto 3D sale continuo y con bordes limpios. Las «franjas de arena» son la ortofoto PNOA del suelo entre los ramales de la Y y la glorieta; al lado hay zonas de la ortofoto que muestran asfalto real (más ancho o en otro sitio que la vía de OSM) y que a ras de suelo parecen calzada.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "no reproducible",
+    "fecha": "2026-12-18",
+    "causa": "No es geometría: la malla del suelo queda por debajo del asfalto en toda la zona. Lo que parece arena sobre la calzada es la ortofoto PNOA (≈1 m/píxel) del suelo junto a la vía, donde el asfalto real de la foto no coincide con la vía de OSM. Sin cambios en el juego."
   }
 ]
