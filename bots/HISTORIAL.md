@@ -555,3 +555,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - El resto de la cola (17) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); sin idea nueva, no se repiten intentos descartados.
 - Pruebas: el juego es el mismo que el Inspector probó hoy (compilación, paseo-auto-nr, autovia-auto-nr, mobfb y fb2, todas OK); este turno solo se compiló y se cargó (sin PE/Error, solo ERR_TUNNEL de recursos externos).
 - Cola: 17 fallos.
+
+## 2026-12-19 — Inspector (semilla 353)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo», igual que ayer). Se siguió sin reportes. `add_repo` no disponible en esta sesión; el repositorio ya estaba clonado y al día (se pasó de HEAD suelto a `main`).
+- 0 fallos nuevos. La cola sigue en 17 (notas «sigue» en 20261123-3, 20261124-1, 20261123-5 y 20261124-6).
+- Inspección automática: 11 baches >1,2 m (máx. 2,39 m), los mismos de días anteriores; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores sin cambios: (2065,761) talud 141,4→137,9 y calzada 134,4→133,3 m; (3502,1525) 83,7→82,1 m (cámara queda entre edificios); (4451,1747) 25,9→23,7 m junto a la ladera; Calle de Virginia (2369,1490) 74,7→72,6 m y Puerto de Piqueras (3421,1507) cuestas normales entre edificios.
+- Revisado y NO es fallo: sw0 Calle Tomás Bretón (2199,1858) el montículo marrón es un solar con la ortofoto (perfil suave 61,7→57,6 m); sw1 glorieta de Av. de Carlos III (2589,2225); sw2 (3342,1944); sw3 Paseo Marítimo (3086,2804); sw4 Autovía de Roquetas (257,2792); sw5 Calle Capuchina (2149,2476); sw6 Calle Alfaguara (1540,2538) (cenital y a ras de suelo bien; la franja de tierra junto a la fachada está a la altura de la acera, 57,6–57,7 m); sw7 Calle Felipe el Hermoso (1126,2488) muro de contención; sw8 Calle Rosa (2555,1872) piscina y jardín junto a la acera (perfil 55,6→52,5 m); sw9 Calle de Montana (983,2905).
+- Motos 5–8 en Calle Capuchina (2149,2476), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas, manillar y retrovisores correctos). Aceleración baja (2/4/6/8 km/h tras 1,8 s) porque el navegador de pruebas iba a 2–7 fps (el coche tipo 0 igual: 4,5 km/h); no es fallo del juego.
+- Rendimiento (inspector, sin reportes): 281 calls, 238 741 tris, 198 texturas, 2074 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 5-0).
