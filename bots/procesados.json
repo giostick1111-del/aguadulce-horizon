@@ -796,5 +796,20 @@
     "estado": "no reproducible",
     "fecha": "2026-12-18",
     "causa": "No es geometría: la malla del suelo queda por debajo del asfalto en toda la zona. Lo que parece arena sobre la calzada es la ortofoto PNOA (≈1 m/píxel) del suelo junto a la vía, donde el asfalto real de la foto no coincide con la vía de OSM. Sin cambios en el juego."
+  },
+  {
+    "id": "20261123-5",
+    "origen": "auto",
+    "tipo": "bache",
+    "x": 2065,
+    "z": 761,
+    "cam": null,
+    "detalle": "curvatura 2.39 m en calle cls 2 (zona Carmen Pinteño). Escalón de 2.4 m en 5 m (132.0→134.4) en la bajada hacia los pasos de cebra. | 2026-11-23 Mecánico (2º): sin cambios (2,39 m); no arreglado este turno. | 2026-11-23 Mecánico (3º): la glorieta (cls 2, cy 134,6) queda 2,4 m por encima de un ramal de autovía (cls 0) a 13 m, cuyo margen manda en el terreno; no arreglado. | 2026-11-24 Inspector: sigue (2,39 m). | 2026-11-25 Inspector: sigue: 2,39 m; a ras de suelo la calzada termina en losa levantada con paso de cebra encima del talud. | 2026-11-26 Inspector: sigue: 2,39 m en (2065,761). | 2026-11-28 Inspector: sigue: 2,39 m; a ras de suelo, losa de calzada levantada sobre el talud. | 2026-12-02 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-12 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-13 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-14 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-15 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-16 Inspector: sigue: 2,39 m (132,0→134,4 en 5 m). | 2026-12-17 Inspector: sigue: 2,39 m. | 2026-12-18 Inspector: sigue: 2,39 m (134,4→132,4 en 5 m). Ver también 20261218-1 a 33 m. | 2026-12-19 Inspector: sigue: 2,39 m (134,4→133,3 en 5 m; 141,4→137,9 en el talud).",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-19",
+    "causa": "La glorieta (vía cls 2 idx 818) es una vía cerrada de OSM: su perfil se suavizaba como una línea abierta y junctionFix no compara una vía consigo misma, así que el principio (134,6 m) y el final (132,2 m) quedaban en el mismo nodo con 2,4 m de diferencia.",
+    "arreglo": "f3_world3d.js: el suavizado del perfil da la vuelta en las vías cerradas (30 anillos en el mapa) y junctionFix compara el extremo de una vía con sus propios puntos lejanos (4 vías «piruleta» con escalones de 0,1-0,5 m). Curvatura en (2065,761): desaparece de la lista (antes 2,39 m)."
   }
 ]
