@@ -811,5 +811,24 @@
     "fecha": "2026-12-19",
     "causa": "La glorieta (vía cls 2 idx 818) es una vía cerrada de OSM: su perfil se suavizaba como una línea abierta y junctionFix no compara una vía consigo misma, así que el principio (134,6 m) y el final (132,2 m) quedaban en el mismo nodo con 2,4 m de diferencia.",
     "arreglo": "f3_world3d.js: el suavizado del perfil da la vuelta en las vías cerradas (30 anillos en el mapa) y junctionFix compara el extremo de una vía con sus propios puntos lejanos (4 vías «piruleta» con escalones de 0,1-0,5 m). Curvatura en (2065,761): desaparece de la lista (antes 2,39 m)."
+  },
+  {
+    "id": "20261220-1",
+    "origen": "auto",
+    "tipo": "escalon",
+    "x": 4569,
+    "z": 1713,
+    "cam": [
+      4546.4,
+      24.6,
+      1723.5
+    ],
+    "detalle": "Calle sin nombre (cls 3, vía 30) en la ladera de la costa este, a ~34 m de 20261216-1 (posiblemente la misma causa). Curvatura 1,62 m (nueva en la lista tras arreglarse 20261123-5). Perfil cada 5 m a lo largo de la calle: 22,98→23,67→23,52 m (salto de 0,69 m y luego baja). A ras de suelo el borde del asfalto contra la ladera forma dientes de sierra y deja un hueco negro debajo; el coche daría un golpe.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-20",
+    "causa": "La rejilla del suelo (6 m) mezcla en cada nodo el perfil de vías cercanas a distinta altura: la calle de ladera (cls 3, vía 30) va a ~9 m de la vía cls 1 (idx 756), 3-4 m más alta, y los nodos entre las dos quedaban a media altura, así que el terreno físico a lo largo del eje de la de abajo salía con ondas de ~1 m (23,1→24,1→23,6 m en 10 m) y el borde del asfalto en dientes de sierra.",
+    "arreglo": "f3_world3d.js: nueva fitRoadGrid() al final de conformTerrain: muestrea los ejes de las vías cls 0-3 cada 1,5 m (y a ±60 % de la semianchura) y corrige por mínimos cuadrados (Jacobi, 10 pasadas) los nodos del triángulo que lo contiene solo donde el suelo se sale de la franja [perfil-0,55; perfil-0,2]; cada nodo como mucho ±2 m y nunca por encima del tope de plataforma. 96 nodos tocados en todo el mapa. Aquí: perfil cada 5 m 22,9→23,7→23,4 m, curvatura <1,2 m (antes 1,62), y a ras de suelo desaparece casi toda la franja negra del borde izquierdo. En todo el mapa: baches >1,2 m de 12 a 9, puntos >0,6 m de 100 a 89."
   }
 ]

@@ -1481,7 +1481,29 @@ function conformTerrain(){strPrep();const CR=[];const n=TG.nx,m=TG.nz,h=TG.h,acc
           else if(cp===capc[k]&&Math.abs(cap[k]-(ty-.2))>2.5){if(d<bd[k]){cap[k]=ty-.2;flo[k]=ty-.25;bd[k]=d}continue}else if(d<bd[k])bd[k]=d;if(ty-.2<cap[k])cap[k]=ty-.2;if(ty-.25>flo[k])flo[k]=ty-.25}}}}
   for(let k=0;k<n*m;k++)if(wsum[k]>0){const a=mx[k];h[k]=h[k]*(1-a)+(acc[k]/wsum[k])*a}
   // el terreno nunca asoma por encima de la plataforma de las carreteras principales
-  if(!window.__nocap)for(let k=0;k<n*m;k++){if(h[k]>cap[k])h[k]=cap[k];if(flo[k]>-1e8&&h[k]<flo[k]&&h[k]>-1)h[k]=Math.min(flo[k],cap[k])}}
+  if(!window.__nocap)for(let k=0;k<n*m;k++){if(h[k]>cap[k])h[k]=cap[k];if(flo[k]>-1e8&&h[k]<flo[k]&&h[k]>-1)h[k]=Math.min(flo[k],cap[k])}
+  if(!window.__nofit)fitRoadGrid(CR,cap)}
+/* ajuste de la rejilla del suelo (6 m) al perfil de las calzadas principales (cls 0-3). Al mezclar en cada nodo el perfil de vías cercanas
+   a distinta altura (p. ej. una calle de ladera a 7-10 m de otra 3 m más alta, costa este), el terreno físico a lo largo del eje de la de
+   abajo quedaba con ondas y escalones de ~1 m entre nodos (el coche daba golpes y el borde del asfalto salía en dientes de sierra).
+   Ahora se muestrea cada eje cada 1,5 m (y a ±60 % de la semianchura) y se corrigen los nodos del triángulo que lo contiene por mínimos
+   cuadrados (Jacobi, 10 pasadas) solo donde el suelo se sale de la franja [perfil-0,55 ; perfil-0,2]: lo que ya está bien no se toca.
+   Cada nodo se mueve como mucho 2 m y nunca por encima del tope de plataforma (cap) */
+function fitRoadGrid(CR,cap){const n=TG.nx,m=TG.nz,h=TG.h,h0=h.slice(),S=[];
+  for(const r of CR){if(r[0]>3)continue;const P=r.dp,N=P.length/2,cy=r.cy,hw=r[1]*K/2;
+    for(let i=0;i<N-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L,nz=(bx-ax)/L,ns=Math.ceil(L/1.5);
+      for(let s=0;s<ns;s++){const t=s/ns,x=ax+(bx-ax)*t,z=az+(bz-az)*t,y=cy[i]+(cy[i+1]-cy[i])*t;for(const o of [0,-.6*hw,.6*hw]){const px=x+nx*o,pz=z+nz*o;if(PMASK&&pmAt(px,pz)===1)continue;S.push(px,pz,y)}}}}
+  const num=new Float32Array(n*m),den=new Float32Array(n*m),V=[0,0,0],W=[0,0,0];let moved=0,e0=0,e1=0;
+  const tri=(x,z)=>{const fx=x/GS,fz=z/GS,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=n-1||j>=m-1)return false;const u=fx-i,w=fz-j;
+    if(u+w<=1){V[0]=j*n+i;W[0]=1-u-w;V[1]=j*n+i+1;W[1]=u;V[2]=(j+1)*n+i;W[2]=w}else{V[0]=(j+1)*n+i+1;W[0]=u+w-1;V[1]=(j+1)*n+i;W[1]=1-u;V[2]=j*n+i+1;W[2]=1-w}return true};
+  const err=(x,z,y)=>{let g=0;for(let q=0;q<3;q++)g+=h[V[q]]*W[q];return g>y-.2?g-(y-.2):g<y-.55?g-(y-.55):0};
+  for(let it=0;it<10;it++){num.fill(0);den.fill(0);let tot=0;
+    for(let s=0;s<S.length;s+=3){if(!tri(S[s],S[s+1]))continue;let bad=false;for(let q=0;q<3;q++)if(h0[V[q]]<0)bad=true;if(bad)continue;const e=err(S[s],S[s+1],S[s+2]);tot+=Math.abs(e);if(!e)continue;
+      for(let q=0;q<3;q++){num[V[q]]+=W[q]*e;den[V[q]]+=W[q]*W[q]}}
+    if(it===0)e0=tot;e1=tot;
+    for(let k=0;k<n*m;k++)if(den[k]>1e-3){let v=h[k]-.7*num[k]/Math.max(den[k],.25);v=clamp(v,h0[k]-2,h0[k]+2);if(v>cap[k])v=Math.min(h[k],cap[k]);h[k]=v}}
+  for(let k=0;k<n*m;k++)if(Math.abs(h[k]-h0[k])>.05)moved++;
+  console.log('env ajuste rejilla',JSON.stringify({muestras:S.length/3,nodos:moved,err0:Math.round(e0),err1:Math.round(e1)}))}
 function Hn(x,z){const e=1.5;const hx=H(x+e,z)-H(x-e,z),hz=H(x,z+e)-H(x,z-e);const v=new THREE.Vector3(-hx,2*e,-hz);return v.normalize()}
 
 /* ============ ESCENA, CIELO CON SIERRA DE GÁDOR, MAR ============ */
@@ -4416,7 +4438,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261219-0520';
+const BUILD_ID='20261220-0546';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */
