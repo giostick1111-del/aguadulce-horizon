@@ -574,3 +574,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 556 335 tris (antes 441 / 551 887; 0 % / +0,8 %).
 - Cola: 16 fallos.
 - Publicado: workflow «Publicar juego» del commit 0f56bbc terminó en success (GitHub Pages).
+
+## 2026-12-20 — Inspector (semilla 354)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no disponible en esta sesión; el repositorio ya estaba clonado y al día (se pasó de HEAD suelto a `main`).
+- 2 fallos nuevos: 20261220-1 (prioridad 2) escalón de 0,69 m con borde de asfalto en dientes de sierra en la calle de la ladera de la costa este (4569,1713), cerca de 20261216-1; 20261220-2 (prioridad 3) medianas blancas en zigzag en la Autovía de Roquetas (172,3333) y, más suave, en (194,2687). La cola pasa a 18 (notas «sigue» en 20261123-3 y 20261124-1).
+- Inspección automática: 10 baches >1,2 m (máx. 2,32 m); ya no sale (2065,761), arreglado ayer. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo: (4569,1713) ver 20261220-1; (3502,1525) Calle Puerto de Navacerrada 79,4→81,7→82,1→80,5 m (ya en cola); (4451,1747) 26,0→23,7 m (ya en cola); Calle de Virginia (2369,1490) y Puerto de Piqueras (3421,1507) cuestas normales entre edificios (ya vistas).
+- Revisado y NO es fallo: sw0 Calle País de Gales (1349,1191) muro de contención y ladera; sw1 Calle Vistamar (3708,1670); sw2 Calle Francisco de Quevedo (619,2422); sw3 (223,2776) cámara pegada al tablero del paso superior sobre la glorieta (cenital bien); sw4 y sw5 Calle del Jazminero (2728,1959)/(3102,1916); sw7 (682,1349) ramal junto a la ladera; sw8 Calle Hermanos Álvarez Quintero (868,3074). sw6 (194,2687) y sw9 (172,3333): ver 20261220-2.
+- Motos 5–8 (vista lateral y vista interior, camMode 2): bien las 4 (ruedas en el suelo, manillar y retrovisores correctos); 6/14/21/25 km/h tras 1,8 s de acelerador.
+- Rendimiento (inspector, sin reportes): 310 calls, 532 092 tris, 190 texturas, 1979 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 0-2, 5: 3-2).
