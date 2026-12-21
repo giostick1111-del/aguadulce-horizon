@@ -118,21 +118,6 @@
     "prioridad": 2
   },
   {
-    "id": "20261221-1",
-    "origen": "visual",
-    "tipo": "remate_en_talud",
-    "x": 398,
-    "z": 2218,
-    "cam": [
-      397.0,
-      69.0,
-      2242.0
-    ],
-    "detalle": "Calle sin nombre (cls 4) que llega desde el sur a la Autovía de Roquetas (antiguo paso inferior recortado, junto al arreglo de 20261125-1 en (361,2174)): el remate redondeado de la calzada sube por el talud de la autovía (66,8 m en z=2222 → 72,4 m en z=2202) y, visto a ras de suelo desde la calle (397,2242) mirando al norte, la calzada negra se mete en la ladera con un borde en arco y parece la boca de un túnel (el dueño no quiere túneles). En cenital se ve el muñón de calle metido en el talud; al otro lado de la autovía (≈(455,2140)) hay otro remate parecido. Debería acabar en llano antes del pie del talud.",
-    "reporte": null,
-    "prioridad": 2
-  },
-  {
     "id": "20261124-6",
     "origen": "auto",
     "tipo": "bache",
@@ -210,21 +195,6 @@
       3333
     ],
     "detalle": "Autovía de Roquetas (oeste), junto a la salida hacia Avenida de las Losas: las medianas/arcenes blancos entre la autovía y los ramales tienen bordes en zigzag y cuñas puntiagudas que se meten en la tierra (cenital y a ras de suelo). Lo mismo, más suave, en (194,2687) junto a Av. de Carlos III. Detalle visual, no afecta a la conducción.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
-    "id": "20261221-2",
-    "origen": "visual",
-    "tipo": "borde_campo_futbol",
-    "x": 2310,
-    "z": 1402,
-    "cam": [
-      2290.0,
-      83.0,
-      1384.0
-    ],
-    "detalle": "Calle de Virginia / Calle Puerto de la Mora, junto al campo de fútbol (al este de la calle): el borde de la plataforma del campo está en dientes de sierra de tierra (cenital) y, a ras de suelo desde (2282,1374) mirando a lo largo de la calle, se ve una cuña negra (hueco) entre la calzada y la valla del campo a la altura de (2305,1402). La cuesta de la calle es normal (ya revisada otros días); el fallo es el hueco/borde.",
     "reporte": null,
     "prioridad": 3
   }

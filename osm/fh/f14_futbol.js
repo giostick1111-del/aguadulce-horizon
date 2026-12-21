@@ -16,7 +16,9 @@ function flattenPitches(){const n=TG.nx,h=TG.h;
   for(const p of FBP){let s=0,c=0;for(let u=-p.L/2;u<=p.L/2;u+=4)for(let v=-p.W/2;v<=p.W/2;v+=4){const w=fbW(p,u,v);s+=H(w[0],w[1]);c++}const y=Math.max(.6,s/c);p.y=y;
     const R=Math.hypot(p.L,p.W)/2+14;const i0=Math.max(0,Math.floor((p.cx-R)/GS)),i1=Math.min(n-1,Math.ceil((p.cx+R)/GS)),j0=Math.max(0,Math.floor((p.cz-R)/GS)),j1=Math.min(TG.nz-1,Math.ceil((p.cz+R)/GS));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=fbL(p,i*GS,j*GS);const d=Math.max(Math.abs(q[0])-p.L/2-3,Math.abs(q[1])-p.W/2-3);const k=j*n+i;
-      if(d<=0)h[k]=y;else if(d<11){const t=d/11,e=t*t*(3-2*t);h[k]=y*(1-e)+h[k]*e}}}}
+      if(d<=0)h[k]=y;else if(d<11){/* el suavizado no toca el suelo bajo las calles vecinas (ya ajustado a su calzada por conformTerrain):
+        antes bajaba el borde de la calle hacia el campo y el asfalto quedaba torcido, visto como una cuña negra (20261221-2) */
+        const rn=roadNear(i*GS,j*GS,0,7,false);if(rn&&rn.d<GS*1.2)continue;const t=d/11,e=t*t*(3-2*t);h[k]=y*(1-e)+h[k]*e}}}}
 /* quita farolas, árboles, contenedores, muros… que caigan dentro del césped */
 function clearPitchDeco(){const m=new THREE.Matrix4(),pos=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);let n=0;
   scene.traverse(o=>{if(!o.isInstancedMesh||o.userData.fb)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);pos.setFromMatrixPosition(m);if(inPitch(pos.x,pos.z,2.5)){o.setMatrixAt(i,z0);ch=true;n++}}if(ch)o.instanceMatrix.needsUpdate=true});
@@ -68,6 +70,12 @@ function buildFutbol(){const grp=new THREE.Group();scene.add(grp);let n=0;
     m.position.set(p.cx,y+.06,p.cz);m.receiveShadow=HQ;m.renderOrder=2;grp.add(m);
     // franja exterior de césped/arena y bordillo
     const brd=new THREE.Mesh(new THREE.PlaneGeometry(p.L+6,p.W+6),new THREE.MeshLambertMaterial({color:p.cage?0x8b8f93:0x2e6b30,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));brd.rotation.x=-Math.PI/2;brd.rotation.z=-p.a;brd.position.set(p.cx,y+.05,p.cz);brd.renderOrder=1;grp.add(brd);
+    /* la franja exterior es un plano a la altura del campo, pero la rejilla del suelo (6 m) sube entre el último nodo aplanado y el
+       siguiente: la tierra asomaba sobre el borde en dientes de sierra y quedaba una cuña entre la calle y la valla (20261221-2).
+       La franja se registra como superposición (OVL) para que carveGround baje el suelo que asome por encima de ella (deep: sin el tope de 1,5 m, porque el campo es
+       una explanada; el desnivel con la calle de al lado lo cierra el murete de asphSkirts) */
+    {const L2=p.L/2+3,W2=p.W/2+3,nu=Math.ceil(2*L2/3),nv=Math.ceil(2*W2/3),P=[],I=[];for(let b=0;b<=nv;b++)for(let a=0;a<=nu;a++){const w=fbW(p,-L2+2*L2*a/nu,-W2+2*W2*b/nv);P.push(w[0],y+.05,w[1])}
+      for(let b=0;b<nv;b++)for(let a=0;a<nu;a++){const k=b*(nu+1)+a;I.push(k,k+nu+1,k+1,k+1,k+nu+1,k+nu+2)}OVL.push({p:P,i:I,deep:1})}
     // porterías fijas de la modalidad principal
     const f=fbField(p,p.modes[0]);f.y=y;for(const s of [-1,1])buildGoal(f,s,grp);
     // valla / jaula

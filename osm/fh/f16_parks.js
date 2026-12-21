@@ -112,13 +112,13 @@ const CARVED=[];function carveGround(){const n=TG.nx,m=TG.nz,cap=new Float32Arra
      (como mucho 3 m por vértice, para no abrir zanjas) */
   const M=new Float32Array(n*m);for(const T of GTILES){const P=T.g.attributes.position.array;for(let j=0;j<T.h;j++)for(let i=0;i<T.w;i++){const k=(T.tj+j)*n+T.ti+i;M[k]=Math.min(P[(j*T.w+i)*3+1],cap[k])}}
   let fixed=0;const M0=M.slice();
-  for(let pass=0;pass<4;pass++){let nf=0;for(const L of OVL){const p=L.p,I=L.i;for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;
+  for(let pass=0;pass<4;pass++){let nf=0;for(const L of OVL){const p=L.p,I=L.i,eMax=L.deep?6:1.5,dMax=L.deep?6:3;for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;
       const e1=Math.hypot(p[a]-p[b],p[a+2]-p[b+2]),e2=Math.hypot(p[b]-p[c],p[b+2]-p[c+2]),e3=Math.hypot(p[c]-p[a],p[c+2]-p[a+2]),N=Math.min(12,Math.max(1,Math.ceil(Math.max(e1,e2,e3)/1.5)));
       for(let u=0;u<=N;u++)for(let v=0;v<=N-u;v++){const l1=u/N,l2=v/N,l3=1-l1-l2,x=p[a]*l1+p[b]*l2+p[c]*l3,z=p[a+2]*l1+p[b+2]*l2+p[c+2]*l3,ty=p[a+1]*l1+p[b+1]*l2+p[c+1]*l3-.06;
         const fx=x/GS,fz=z/GS,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=n-1||j>=m-1)continue;const uu=fx-i,ww=fz-j;
         const V=uu+ww<=1?[[j*n+i,1-uu-ww],[j*n+i+1,uu],[(j+1)*n+i,ww]]:[[(j+1)*n+i+1,uu+ww-1],[(j+1)*n+i,1-uu],[j*n+i+1,1-ww]];
-        let y=0;for(const [k,wt] of V)y+=M[k]*wt;const e=y-ty;if(e<=.02||e>1.5)continue;
-        let ws=0;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)ws+=wt;if(!ws)continue;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)M[k]=Math.max(ty,M0[k]-3,M[k]-e/ws);nf++}}}
+        let y=0;for(const [k,wt] of V)y+=M[k]*wt;const e=y-ty;if(e<=.02||e>eMax)continue;
+        let ws=0;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)ws+=wt;if(!ws)continue;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)M[k]=Math.max(ty,M0[k]-dMax,M[k]-e/ws);nf++}}}
     fixed+=nf;if(!nf)break}
   let deep=0;for(let k=0;k<n*m;k++)if(M0[k]-M[k]>1)deep++;
   let moved=0,maxd=0;

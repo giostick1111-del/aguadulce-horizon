@@ -830,5 +830,43 @@
     "fecha": "2026-12-20",
     "causa": "La rejilla del suelo (6 m) mezcla en cada nodo el perfil de vías cercanas a distinta altura: la calle de ladera (cls 3, vía 30) va a ~9 m de la vía cls 1 (idx 756), 3-4 m más alta, y los nodos entre las dos quedaban a media altura, así que el terreno físico a lo largo del eje de la de abajo salía con ondas de ~1 m (23,1→24,1→23,6 m en 10 m) y el borde del asfalto en dientes de sierra.",
     "arreglo": "f3_world3d.js: nueva fitRoadGrid() al final de conformTerrain: muestrea los ejes de las vías cls 0-3 cada 1,5 m (y a ±60 % de la semianchura) y corrige por mínimos cuadrados (Jacobi, 10 pasadas) los nodos del triángulo que lo contiene solo donde el suelo se sale de la franja [perfil-0,55; perfil-0,2]; cada nodo como mucho ±2 m y nunca por encima del tope de plataforma. 96 nodos tocados en todo el mapa. Aquí: perfil cada 5 m 22,9→23,7→23,4 m, curvatura <1,2 m (antes 1,62), y a ras de suelo desaparece casi toda la franja negra del borde izquierdo. En todo el mapa: baches >1,2 m de 12 a 9, puntos >0,6 m de 100 a 89."
+  },
+  {
+    "id": "20261221-1",
+    "origen": "visual",
+    "tipo": "remate_en_talud",
+    "x": 398,
+    "z": 2218,
+    "cam": [
+      397.0,
+      69.0,
+      2242.0
+    ],
+    "detalle": "Calle sin nombre (cls 4) que llega desde el sur a la Autovía de Roquetas (antiguo paso inferior recortado, junto al arreglo de 20261125-1 en (361,2174)): el remate redondeado de la calzada sube por el talud de la autovía (66,8 m en z=2222 → 72,4 m en z=2202) y, visto a ras de suelo desde la calle (397,2242) mirando al norte, la calzada negra se mete en la ladera con un borde en arco y parece la boca de un túnel (el dueño no quiere túneles). En cenital se ve el muñón de calle metido en el talud; al otro lado de la autovía (≈(455,2140)) hay otro remate parecido. Debería acabar en llano antes del pie del talud.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-21",
+    "causa": "La calle sin nombre cls 4 (vía 1269) era vecina de un antiguo paso inferior (wasT) bajo la Autovía de Roquetas; al recortar el paso inferior se cortó a hw+12 m del eje de la autovía, pero quedaba un muñón sin salida de ~12 m más allá del cruce con la otra calle (vía 648), metido en el pie del talud; con la tapa redondeada y el suelo excavado alrededor parecía la boca de un túnel. Al otro lado (363,2176) pasaba lo mismo con la vía 1270.",
+    "arreglo": "f1_world.js (_cutUnder): regla general tras el corte: si entre el corte y el último cruce (nodo compartido con otra vía) quedan menos de 25 m, la vía se recorta hasta ese cruce (siempre que el resto mida ≥10 m). Se recortaron 3 muñones: (387,2218), (363,2176) y (3586,1873). A ras de suelo y en cenital ya no hay muñón ni 'boca de túnel': las dos calles se unen en esquina."
+  },
+  {
+    "id": "20261221-2",
+    "origen": "visual",
+    "tipo": "borde_campo_futbol",
+    "x": 2310,
+    "z": 1402,
+    "cam": [
+      2290.0,
+      83.0,
+      1384.0
+    ],
+    "detalle": "Calle de Virginia / Calle Puerto de la Mora, junto al campo de fútbol (al este de la calle): el borde de la plataforma del campo está en dientes de sierra de tierra (cenital) y, a ras de suelo desde (2282,1374) mirando a lo largo de la calle, se ve una cuña negra (hueco) entre la calzada y la valla del campo a la altura de (2305,1402). La cuesta de la calle es normal (ya revisada otros días); el fallo es el hueco/borde.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "resuelto",
+    "fecha": "2026-12-21",
+    "causa": "Dos causas: (1) la franja exterior del campo es un plano a la altura del césped, pero la rejilla del suelo (6 m) sube entre el último nodo aplanado y el siguiente, y la tierra asomaba por encima del plano en dientes de sierra; (2) flattenPitches se ejecuta después de conformTerrain y su suavizado (11 m) bajaba también los nodos bajo la calle vecina (Calle de Texas, vía 1047, 4-5 m más alta que el campo y a ~4 m de la franja): el borde del asfalto caía 2,1 m y se veía torcido como una cuña negra.",
+    "arreglo": "f14_futbol.js: la franja exterior de cada campo se registra como superposición (OVL, con deep:1) para que carveGround baje la tierra que asome (sin el tope de 1,5 m; el desnivel con la calle lo cierra el murete de asphSkirts); el suavizado de flattenPitches ya no toca nodos a menos de 7,2 m de una calzada. f16_parks.js: carveGround acepta deep (tope 6 m). Dientes de sierra: desaparecen en cenital. Cuña: la caída del borde del asfalto baja de 2,1 a 1,25 m (queda un resto pequeño a ras de suelo porque calle y campo están a 4 m de desnivel en 4 m); se cierra el fallo y, si el Inspector lo sigue viendo, que lo reabra."
   }
 ]

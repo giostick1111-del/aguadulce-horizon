@@ -223,7 +223,18 @@ const _cutUnder=(()=>{const R=WD.roads,segs=r=>{const s=[];for(let i=5;i<r.lengt
   for(const [r,Q] of over){const ends=[[r[5],r[6]],[r[r.length-2],r[r.length-1]]];for(const q of R){if(over.has(q)||Q.some(o=>o.q===q)||q[0]>7)continue;const nq=nodes(q);
     if(Q.some(o=>{for(const k of nodes(o.q))if(nq.has(k))return true;return false}))continue;for(const [ex,ez] of ends)if(nq.has(ex+','+ez))nb.set(q,{Q,x:ex*K,z:ez*K})}}
   if(!over.size)return 0;const dseg=(x,z,s)=>{const dx=s[2]-s[0],dz=s[3]-s[1],L2=dx*dx+dz*dz||1;let t=((x-s[0])*dx+(z-s[1])*dz)/L2;t=t<0?0:t>1?1:t;return Math.hypot(x-s[0]-dx*t,z-s[1]-dz*t)};
-  return cutRoads((x,z,r)=>{let Q=over.get(r);if(!Q){const b=nb.get(r);if(!b||Math.hypot(x-b.x,z-b.z)>25)return false;Q=b.Q}for(const q of Q)for(const s of q.S)if(dseg(x,z,s)<q.m)return true;return false},10,q=>{delete q.wasT})})();
+  const pcs=[];const nc=cutRoads((x,z,r)=>{let Q=over.get(r);if(!Q){const b=nb.get(r);if(!b||Math.hypot(x-b.x,z-b.z)>25)return false;Q=b.Q}for(const q of Q)for(const s of q.S)if(dseg(x,z,s)<q.m)return true;return false},10,(q,r)=>{delete q.wasT;pcs.push([q,r])});
+  /* tras el corte, el trozo que queda entre el último cruce y el corte es un muñón sin salida metido en el pie del talud: con la tapa
+     redondeada y el terreno excavado alrededor parecía la boca de un túnel (20261221-1). Si ese muñón mide menos de 25 m, la vía
+     se recorta hasta el cruce (nodo compartido con otra vía). */
+  const cnt=new Map();for(const q of R)for(let i=5;i<q.length;i+=2){const k=q[i]+','+q[i+1];cnt.set(k,(cnt.get(k)||0)+1)}
+  let nStub=0;const stubs=[];for(const [q,r] of pcs){if(R.indexOf(q)<0)continue;for(const tail of [0,1]){const n=(q.length-5)/2;if(n<3)break;
+    const ex=tail?q[q.length-2]:q[5],ez=tail?q[q.length-1]:q[6];if((ex===r[5]&&ez===r[6])||(ex===r[r.length-2]&&ez===r[r.length-1]))continue;
+    let L=0,cut=-1;for(let j=1;j<n-1;j++){const a=tail?n-j:j-1,b=tail?n-1-j:j;L+=Math.hypot(q[5+a*2]-q[5+b*2],q[6+a*2]-q[6+b*2])*K;if(L>25)break;
+      if((cnt.get(q[5+b*2]+','+q[6+b*2])||0)>1){cut=b;break}}
+    if(cut<0)continue;let rest=0;for(let i=0;i<n-1;i++)if(tail?i<cut:i>=cut)rest+=Math.hypot(q[7+i*2]-q[5+i*2],q[8+i*2]-q[6+i*2])*K;if(rest<10)continue;
+    if(tail)q.splice(5+(cut+1)*2);else q.splice(5,cut*2);nStub++;stubs.push([Math.round(ex*K),Math.round(ez*K)])}}
+  console.log("env munones recortados",nStub,JSON.stringify(stubs));return nc})();
 console.log("env cortes borde",_cutEdge,"pasos inferiores",_cutUnder);
 // puente de la Avda. Carlos III entre la glorieta del Supercor y la del antiguo campo de fútbol: suprimido (va a nivel)
 for(const r of WD.roads)if(r[4]===1){let cx=0,cz=0,n=0;for(let i=5;i<r.length;i+=2){cx+=r[i];cz+=r[i+1];n++}cx=cx/n/8;cz=cz/n/8;if(Math.hypot(cx-2510,cz-2245)<40)r[4]=0}// las pasarelas peatonales (como la de madera del puerto) no son puentes de carretera
@@ -3735,7 +3746,9 @@ function flattenPitches(){const n=TG.nx,h=TG.h;
   for(const p of FBP){let s=0,c=0;for(let u=-p.L/2;u<=p.L/2;u+=4)for(let v=-p.W/2;v<=p.W/2;v+=4){const w=fbW(p,u,v);s+=H(w[0],w[1]);c++}const y=Math.max(.6,s/c);p.y=y;
     const R=Math.hypot(p.L,p.W)/2+14;const i0=Math.max(0,Math.floor((p.cx-R)/GS)),i1=Math.min(n-1,Math.ceil((p.cx+R)/GS)),j0=Math.max(0,Math.floor((p.cz-R)/GS)),j1=Math.min(TG.nz-1,Math.ceil((p.cz+R)/GS));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=fbL(p,i*GS,j*GS);const d=Math.max(Math.abs(q[0])-p.L/2-3,Math.abs(q[1])-p.W/2-3);const k=j*n+i;
-      if(d<=0)h[k]=y;else if(d<11){const t=d/11,e=t*t*(3-2*t);h[k]=y*(1-e)+h[k]*e}}}}
+      if(d<=0)h[k]=y;else if(d<11){/* el suavizado no toca el suelo bajo las calles vecinas (ya ajustado a su calzada por conformTerrain):
+        antes bajaba el borde de la calle hacia el campo y el asfalto quedaba torcido, visto como una cuña negra (20261221-2) */
+        const rn=roadNear(i*GS,j*GS,0,7,false);if(rn&&rn.d<GS*1.2)continue;const t=d/11,e=t*t*(3-2*t);h[k]=y*(1-e)+h[k]*e}}}}
 /* quita farolas, árboles, contenedores, muros… que caigan dentro del césped */
 function clearPitchDeco(){const m=new THREE.Matrix4(),pos=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);let n=0;
   scene.traverse(o=>{if(!o.isInstancedMesh||o.userData.fb)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);pos.setFromMatrixPosition(m);if(inPitch(pos.x,pos.z,2.5)){o.setMatrixAt(i,z0);ch=true;n++}}if(ch)o.instanceMatrix.needsUpdate=true});
@@ -3787,6 +3800,12 @@ function buildFutbol(){const grp=new THREE.Group();scene.add(grp);let n=0;
     m.position.set(p.cx,y+.06,p.cz);m.receiveShadow=HQ;m.renderOrder=2;grp.add(m);
     // franja exterior de césped/arena y bordillo
     const brd=new THREE.Mesh(new THREE.PlaneGeometry(p.L+6,p.W+6),new THREE.MeshLambertMaterial({color:p.cage?0x8b8f93:0x2e6b30,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));brd.rotation.x=-Math.PI/2;brd.rotation.z=-p.a;brd.position.set(p.cx,y+.05,p.cz);brd.renderOrder=1;grp.add(brd);
+    /* la franja exterior es un plano a la altura del campo, pero la rejilla del suelo (6 m) sube entre el último nodo aplanado y el
+       siguiente: la tierra asomaba sobre el borde en dientes de sierra y quedaba una cuña entre la calle y la valla (20261221-2).
+       La franja se registra como superposición (OVL) para que carveGround baje el suelo que asome por encima de ella (deep: sin el tope de 1,5 m, porque el campo es
+       una explanada; el desnivel con la calle de al lado lo cierra el murete de asphSkirts) */
+    {const L2=p.L/2+3,W2=p.W/2+3,nu=Math.ceil(2*L2/3),nv=Math.ceil(2*W2/3),P=[],I=[];for(let b=0;b<=nv;b++)for(let a=0;a<=nu;a++){const w=fbW(p,-L2+2*L2*a/nu,-W2+2*W2*b/nv);P.push(w[0],y+.05,w[1])}
+      for(let b=0;b<nv;b++)for(let a=0;a<nu;a++){const k=b*(nu+1)+a;I.push(k,k+nu+1,k+1,k+1,k+nu+1,k+nu+2)}OVL.push({p:P,i:I,deep:1})}
     // porterías fijas de la modalidad principal
     const f=fbField(p,p.modes[0]);f.y=y;for(const s of [-1,1])buildGoal(f,s,grp);
     // valla / jaula
@@ -4360,13 +4379,13 @@ const CARVED=[];function carveGround(){const n=TG.nx,m=TG.nz,cap=new Float32Arra
      (como mucho 3 m por vértice, para no abrir zanjas) */
   const M=new Float32Array(n*m);for(const T of GTILES){const P=T.g.attributes.position.array;for(let j=0;j<T.h;j++)for(let i=0;i<T.w;i++){const k=(T.tj+j)*n+T.ti+i;M[k]=Math.min(P[(j*T.w+i)*3+1],cap[k])}}
   let fixed=0;const M0=M.slice();
-  for(let pass=0;pass<4;pass++){let nf=0;for(const L of OVL){const p=L.p,I=L.i;for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;
+  for(let pass=0;pass<4;pass++){let nf=0;for(const L of OVL){const p=L.p,I=L.i,eMax=L.deep?6:1.5,dMax=L.deep?6:3;for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;
       const e1=Math.hypot(p[a]-p[b],p[a+2]-p[b+2]),e2=Math.hypot(p[b]-p[c],p[b+2]-p[c+2]),e3=Math.hypot(p[c]-p[a],p[c+2]-p[a+2]),N=Math.min(12,Math.max(1,Math.ceil(Math.max(e1,e2,e3)/1.5)));
       for(let u=0;u<=N;u++)for(let v=0;v<=N-u;v++){const l1=u/N,l2=v/N,l3=1-l1-l2,x=p[a]*l1+p[b]*l2+p[c]*l3,z=p[a+2]*l1+p[b+2]*l2+p[c+2]*l3,ty=p[a+1]*l1+p[b+1]*l2+p[c+1]*l3-.06;
         const fx=x/GS,fz=z/GS,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=n-1||j>=m-1)continue;const uu=fx-i,ww=fz-j;
         const V=uu+ww<=1?[[j*n+i,1-uu-ww],[j*n+i+1,uu],[(j+1)*n+i,ww]]:[[(j+1)*n+i+1,uu+ww-1],[(j+1)*n+i,1-uu],[j*n+i+1,1-ww]];
-        let y=0;for(const [k,wt] of V)y+=M[k]*wt;const e=y-ty;if(e<=.02||e>1.5)continue;
-        let ws=0;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)ws+=wt;if(!ws)continue;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)M[k]=Math.max(ty,M0[k]-3,M[k]-e/ws);nf++}}}
+        let y=0;for(const [k,wt] of V)y+=M[k]*wt;const e=y-ty;if(e<=.02||e>eMax)continue;
+        let ws=0;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)ws+=wt;if(!ws)continue;for(const [k,wt] of V)if(M[k]>ty&&wt>.02)M[k]=Math.max(ty,M0[k]-dMax,M[k]-e/ws);nf++}}}
     fixed+=nf;if(!nf)break}
   let deep=0;for(let k=0;k<n*m;k++)if(M0[k]-M[k]>1)deep++;
   let moved=0,maxd=0;
@@ -4438,7 +4457,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261220-0546';
+const BUILD_ID='20261221-0527';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */

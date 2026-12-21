@@ -31,7 +31,18 @@ const _cutUnder=(()=>{const R=WD.roads,segs=r=>{const s=[];for(let i=5;i<r.lengt
   for(const [r,Q] of over){const ends=[[r[5],r[6]],[r[r.length-2],r[r.length-1]]];for(const q of R){if(over.has(q)||Q.some(o=>o.q===q)||q[0]>7)continue;const nq=nodes(q);
     if(Q.some(o=>{for(const k of nodes(o.q))if(nq.has(k))return true;return false}))continue;for(const [ex,ez] of ends)if(nq.has(ex+','+ez))nb.set(q,{Q,x:ex*K,z:ez*K})}}
   if(!over.size)return 0;const dseg=(x,z,s)=>{const dx=s[2]-s[0],dz=s[3]-s[1],L2=dx*dx+dz*dz||1;let t=((x-s[0])*dx+(z-s[1])*dz)/L2;t=t<0?0:t>1?1:t;return Math.hypot(x-s[0]-dx*t,z-s[1]-dz*t)};
-  return cutRoads((x,z,r)=>{let Q=over.get(r);if(!Q){const b=nb.get(r);if(!b||Math.hypot(x-b.x,z-b.z)>25)return false;Q=b.Q}for(const q of Q)for(const s of q.S)if(dseg(x,z,s)<q.m)return true;return false},10,q=>{delete q.wasT})})();
+  const pcs=[];const nc=cutRoads((x,z,r)=>{let Q=over.get(r);if(!Q){const b=nb.get(r);if(!b||Math.hypot(x-b.x,z-b.z)>25)return false;Q=b.Q}for(const q of Q)for(const s of q.S)if(dseg(x,z,s)<q.m)return true;return false},10,(q,r)=>{delete q.wasT;pcs.push([q,r])});
+  /* tras el corte, el trozo que queda entre el último cruce y el corte es un muñón sin salida metido en el pie del talud: con la tapa
+     redondeada y el terreno excavado alrededor parecía la boca de un túnel (20261221-1). Si ese muñón mide menos de 25 m, la vía
+     se recorta hasta el cruce (nodo compartido con otra vía). */
+  const cnt=new Map();for(const q of R)for(let i=5;i<q.length;i+=2){const k=q[i]+','+q[i+1];cnt.set(k,(cnt.get(k)||0)+1)}
+  let nStub=0;const stubs=[];for(const [q,r] of pcs){if(R.indexOf(q)<0)continue;for(const tail of [0,1]){const n=(q.length-5)/2;if(n<3)break;
+    const ex=tail?q[q.length-2]:q[5],ez=tail?q[q.length-1]:q[6];if((ex===r[5]&&ez===r[6])||(ex===r[r.length-2]&&ez===r[r.length-1]))continue;
+    let L=0,cut=-1;for(let j=1;j<n-1;j++){const a=tail?n-j:j-1,b=tail?n-1-j:j;L+=Math.hypot(q[5+a*2]-q[5+b*2],q[6+a*2]-q[6+b*2])*K;if(L>25)break;
+      if((cnt.get(q[5+b*2]+','+q[6+b*2])||0)>1){cut=b;break}}
+    if(cut<0)continue;let rest=0;for(let i=0;i<n-1;i++)if(tail?i<cut:i>=cut)rest+=Math.hypot(q[7+i*2]-q[5+i*2],q[8+i*2]-q[6+i*2])*K;if(rest<10)continue;
+    if(tail)q.splice(5+(cut+1)*2);else q.splice(5,cut*2);nStub++;stubs.push([Math.round(ex*K),Math.round(ez*K)])}}
+  console.log("env munones recortados",nStub,JSON.stringify(stubs));return nc})();
 console.log("env cortes borde",_cutEdge,"pasos inferiores",_cutUnder);
 // puente de la Avda. Carlos III entre la glorieta del Supercor y la del antiguo campo de fútbol: suprimido (va a nivel)
 for(const r of WD.roads)if(r[4]===1){let cx=0,cz=0,n=0;for(let i=5;i<r.length;i+=2){cx+=r[i];cz+=r[i+1];n++}cx=cx/n/8;cz=cz/n/8;if(Math.hypot(cx-2510,cz-2245)<40)r[4]=0}// las pasarelas peatonales (como la de madera del puerto) no son puentes de carretera
