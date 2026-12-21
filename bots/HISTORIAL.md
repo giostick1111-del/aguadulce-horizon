@@ -595,3 +595,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 552 543 tris (antes 441 / 556 335; 0 % / −0,7 %).
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit b013486 terminó en success (GitHub Pages).
+
+## 2026-12-21 — Inspector (semilla 355)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo», igual que los días anteriores). Se siguió sin reportes. `add_repo` no se usó; el repositorio ya estaba clonado y al día.
+- 2 fallos nuevos: 20261221-1 (prioridad 2) el remate de la calle recortada que llega a la Autovía de Roquetas en (398,2218) sube por el talud (66,8→72,4 m) y a ras de suelo parece la boca de un túnel; 20261221-2 (prioridad 3) borde del campo de fútbol junto a Calle de Virginia (2310,1402) en dientes de sierra con una cuña negra entre calzada y valla. La cola pasa a 19.
+- Inspección automática: 8 baches >1,2 m (máx. 2,32 m), todos conocidos; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores: Puerto de Bonalgua (3502,1525) 78,6→82,1 m, Puerto de Piqueras (3421,1507) y Puerto del Manzanal (3395,1507) cuestas fuertes entre bloques (ya en cola / pendiente real); Calle de Virginia (2369,1490) y (2297,1394) cuestas normales (en la segunda se vio el hueco de 20261221-2).
+- Revisado y NO es fallo: sw0 Calle Juan de Padilla (1946,2201); sw1 (1878,2799); sw2 Calle Taburiente (2019,1957); sw4 (1654,2976); sw5 Calle La Meca (792,2663) glorieta; sw6 Autovía del Mediterráneo (4374,1277) antigua trinchera `wasT` (ya vista); sw7 (697,3260); sw8 Calle Paco Cepero (2955,2003); sw9 Avenida de Carlos III (3837,1769). sw3 (397,2242): ver 20261221-1. (El rótulo de calle del HUD va con retraso en las capturas rápidas; no es fallo.)
+- Motos 5–8 en Calle de Vista Alegre / Paco Cepero (2955,2003), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas, manillar y retrovisores correctos); 5/12/19/23 km/h tras 1,8 s de acelerador.
+- Rendimiento (inspector, sin reportes): 244 calls, 72 839 tris, 199 texturas, 2052 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 4-1, 5: 4-1).
