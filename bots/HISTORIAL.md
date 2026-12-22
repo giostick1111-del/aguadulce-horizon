@@ -615,3 +615,15 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 550 417 tris (antes 441 / 552 543; 0 % / −0,4 %).
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit ca2c3c9 terminó en success (GitHub Pages).
+
+## 2026-12-22 — Inspector (semilla 356)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no se usó; el repositorio ya estaba clonado y al día.
+- 4 fallos nuevos: 20261222-1 (prioridad 2) final alto de Calle Lago de Enol tapado por una lengua de tierra bajo Calle Moncalvo (3428,1458); desde Calle Puerto de Piqueras el final de Calle Moncalvo se ve arriba como una boca de túnel. 20261222-2 (prioridad 2) final sin salida de Calle Moncabril (3454,1471) que cae 5,5 m como una lengua de asfalto. 20261222-3 (prioridad 3) acera en rampa y tierra sobre las baldosas en Calle Puerto del Escudo (3436,1528). 20261222-4 (prioridad 3) montículo de tierra tapando escaparates en Paseo de los Castaños (≈2800,2745).
+- Actualizados: 20261124-6 (198,2719) pasa a prioridad 2: hueco negro entre los dos tableros del paso superior, visible desde la calzada. 20261220-2: el borde de la mediana en dientes de sierra llega hasta (122,3406).
+- Inspección automática: 6 baches >1,2 m (máx. 2,32 m en Puerto de Bonalgua), todos ya en cola o cuestas conocidas; ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL de recursos externos.
+- A ras de suelo los 5 mayores: Puerto de Bonalgua, Puerto de Piqueras y Puerto del Manzanal son cuestas fuertes ya conocidas (en la de Piqueras se vio 20261222-1); Autovía de Roquetas (122,3406) es 20261220-2 y (198,2719) es 20261124-6.
+- Revisado y NO es fallo: sw0 (345,2364); sw1 (2019,2692); sw2 Calle Mayor (853,3042); sw5 y sw6 Calle Francisco Javier Cervantes (3436,2199)/(676,3225); sw7 Calle Sierra Almagrera (3567,1991); sw8 Calle Fernán Caballero (981,2993); sw9 Autovía del Mediterráneo (460,1613): la pared blanca lisa es el talud de la balsa de riego al oeste (de cerca es ladera, no un edificio). sw3: ver 20261222-3; sw4: ver 20261222-4.
+- Motos 5–8 en Calle Francisco Javier Cervantes (3436,2199), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas, manillar y retrovisores correctos); 3/9/18/22 km/h tras 1,8 s de acelerador.
+- Rendimiento (inspector, sin reportes): 380 calls, 512 161 tris, 193 texturas, 1966 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-1, 5: 3-1).
+- Cola: 21 fallos.

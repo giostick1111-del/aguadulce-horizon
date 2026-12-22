@@ -124,9 +124,39 @@
     "x": 198,
     "z": 2719,
     "cam": null,
-    "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m). | 2026-12-12 Mecánico: revisado a ras de suelo: la «raja» oscura está al final del tramo, en (202–217, 2747), donde la autovía pasa a dos tableros de puente separados (idx 105 y 106) sobre la Av. de Carlos III (idx 922, z≈2755): entre los dos tableros el terreno cae de 54,5 a 48,8 m y se ve el hueco hacia la calle de abajo. A lo largo de la calzada (193,2674)→(202,2747) el perfil baja suave (56,2→54,5 m, sin saltos). Sin arreglar: tocar el talud de autovía ya dio escalones en (199,2728). | 2026-12-19 Inspector: sigue: 1,31 m en (198,2719).",
+    "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m). | 2026-12-12 Mecánico: revisado a ras de suelo: la «raja» oscura está al final del tramo, en (202–217, 2747), donde la autovía pasa a dos tableros de puente separados (idx 105 y 106) sobre la Av. de Carlos III (idx 922, z≈2755): entre los dos tableros el terreno cae de 54,5 a 48,8 m y se ve el hueco hacia la calle de abajo. A lo largo de la calzada (193,2674)→(202,2747) el perfil baja suave (56,2→54,5 m, sin saltos). Sin arreglar: tocar el talud de autovía ya dio escalones en (199,2728). | 2026-12-19 Inspector: sigue: 1,31 m en (198,2719). | 2026-12-22 (Inspector): a ras de suelo, en la bifurcación con el ramal hay un hueco negro triangular entre los dos tableros del paso superior (se ve el vacío del paso inferior desde la calzada, sin pretil); perfil cada 5 m 54,8→54,1→54,7.",
     "reporte": null,
-    "prioridad": 3
+    "prioridad": 2
+  },
+  {
+    "id": "20261222-1",
+    "origen": "visual",
+    "tipo": "talud_en_calle",
+    "x": 3428,
+    "z": 1458,
+    "cam": [
+      3424.0,
+      101.0,
+      1475.0
+    ],
+    "detalle": "Remate alto de Calle Lago de Enol bajo Calle Moncalvo (zona Puerto de Piqueras/Bonalgua): la calle de abajo (~99 m) muere contra una lengua de tierra que sube entre los bloques hasta el final de Calle Moncalvo (~114 m, 15 m más alta); desde Calle Puerto de Piqueras (3421,1507) el remate oscuro de Calle Moncalvo asoma arriba como un arco o boca de túnel (y el dueño no quiere túneles). Final sin salida de Calle Moncalvo en (3429,1452).",
+    "reporte": null,
+    "prioridad": 2
+  },
+  {
+    "id": "20261222-2",
+    "origen": "visual",
+    "tipo": "calzada_colgante",
+    "x": 3454,
+    "z": 1471,
+    "cam": [
+      3440.0,
+      112.0,
+      1490.0
+    ],
+    "detalle": "Final sin salida de Calle Moncabril: los últimos metros caen 5,5 m (113,4→107,9) y la calzada queda como una lengua de asfalto gruesa colgando sobre la acera/plaza blanca, con una raja de tierra marrón al lado.",
+    "reporte": null,
+    "prioridad": 2
   },
   {
     "id": "20261124-7",
@@ -194,7 +224,29 @@
       125,
       3333
     ],
-    "detalle": "Autovía de Roquetas (oeste), junto a la salida hacia Avenida de las Losas: las medianas/arcenes blancos entre la autovía y los ramales tienen bordes en zigzag y cuñas puntiagudas que se meten en la tierra (cenital y a ras de suelo). Lo mismo, más suave, en (194,2687) junto a Av. de Carlos III. Detalle visual, no afecta a la conducción.",
+    "detalle": "Autovía de Roquetas (oeste), junto a la salida hacia Avenida de las Losas: las medianas/arcenes blancos entre la autovía y los ramales tienen bordes en zigzag y cuñas puntiagudas que se meten en la tierra (cenital y a ras de suelo). Lo mismo, más suave, en (194,2687) junto a Av. de Carlos III. Detalle visual, no afecta a la conducción. | 2026-12-22 (Inspector): el mismo borde en dientes de sierra negros entre calzada y mediana verde sigue hasta (122,3406) (curvatura 1,31 m).",
+    "reporte": null,
+    "prioridad": 3
+  },
+  {
+    "id": "20261222-3",
+    "origen": "visual",
+    "tipo": "acera_irregular",
+    "x": 3436,
+    "z": 1528,
+    "cam": null,
+    "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada).",
+    "reporte": null,
+    "prioridad": 3
+  },
+  {
+    "id": "20261222-4",
+    "origen": "visual",
+    "tipo": "terreno_sobre_acera",
+    "x": 2800,
+    "z": 2745,
+    "cam": null,
+    "detalle": "Paseo de los Castaños: a la derecha de la acera, junto a los bajos comerciales, el terreno (verde/marrón) sube en montículo y tapa la parte baja de los escaparates (captura sw4 de la semilla 356, vista desde (2782,2738) a lo largo de la calle).",
     "reporte": null,
     "prioridad": 3
   }
