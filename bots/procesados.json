@@ -868,5 +868,43 @@
     "fecha": "2026-12-21",
     "causa": "Dos causas: (1) la franja exterior del campo es un plano a la altura del césped, pero la rejilla del suelo (6 m) sube entre el último nodo aplanado y el siguiente, y la tierra asomaba por encima del plano en dientes de sierra; (2) flattenPitches se ejecuta después de conformTerrain y su suavizado (11 m) bajaba también los nodos bajo la calle vecina (Calle de Texas, vía 1047, 4-5 m más alta que el campo y a ~4 m de la franja): el borde del asfalto caía 2,1 m y se veía torcido como una cuña negra.",
     "arreglo": "f14_futbol.js: la franja exterior de cada campo se registra como superposición (OVL, con deep:1) para que carveGround baje la tierra que asome (sin el tope de 1,5 m; el desnivel con la calle lo cierra el murete de asphSkirts); el suavizado de flattenPitches ya no toca nodos a menos de 7,2 m de una calzada. f16_parks.js: carveGround acepta deep (tope 6 m). Dientes de sierra: desaparecen en cenital. Cuña: la caída del borde del asfalto baja de 2,1 a 1,25 m (queda un resto pequeño a ras de suelo porque calle y campo están a 4 m de desnivel en 4 m); se cierra el fallo y, si el Inspector lo sigue viendo, que lo reabra."
+  },
+  {
+    "id": "20261222-1",
+    "origen": "visual",
+    "tipo": "talud_en_calle",
+    "x": 3428,
+    "z": 1458,
+    "cam": [
+      3424.0,
+      101.0,
+      1475.0
+    ],
+    "detalle": "Remate alto de Calle Lago de Enol bajo Calle Moncalvo (zona Puerto de Piqueras/Bonalgua): la calle de abajo (~99 m) muere contra una lengua de tierra que sube entre los bloques hasta el final de Calle Moncalvo (~114 m, 15 m más alta); desde Calle Puerto de Piqueras (3421,1507) el remate oscuro de Calle Moncalvo asoma arriba como un arco o boca de túnel (y el dueño no quiere túneles). Final sin salida de Calle Moncalvo en (3429,1452).",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-22",
+    "causa": "El final alto de Calle Moncalvo queda encima del desnivel real de ~15 m hasta Calle Lago de Enol; visto desde abajo, el remate oscuro de la calzada recortado contra el cielo sobre la ladera parecía la boca de un túnel.",
+    "arreglo": "Regla general en f3b_env.js (muros de fondo de calle sin salida): además de los finales contra una ladera que sube, ahora los finales cls 3-4 entre fachadas con caída de ≥3 m en los 12 m siguientes llevan un pretil blanco (mismo muro y albardilla) en la arista donde empieza a caer el eje, hasta 1,05 m sobre la calzada. 11 pretiles en el mapa. Desde Calle Puerto de Piqueras/Lago de Enol se ve un muro blanco en lugar del arco oscuro; la ladera entre bloques sigue (desnivel real)."
+  },
+  {
+    "id": "20261222-2",
+    "origen": "visual",
+    "tipo": "calzada_colgante",
+    "x": 3454,
+    "z": 1471,
+    "cam": [
+      3440.0,
+      112.0,
+      1490.0
+    ],
+    "detalle": "Final sin salida de Calle Moncabril: los últimos metros caen 5,5 m (113,4→107,9) y la calzada queda como una lengua de asfalto gruesa colgando sobre la acera/plaza blanca, con una raja de tierra marrón al lado.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-22",
+    "causa": "Al final sin salida de Calle Moncabril el último tramo de OSM (4 m) bajaba por el escalón de rejilla hacia Calle Lago de Enol (8 m más abajo); como las calles cls 4 van pegadas al terreno, la calzada y su remate redondo quedaban como una lengua de asfalto colgando sobre la acera de abajo.",
+    "arreglo": "Regla general en f3_world3d.js (buildRoads): en calles cls 4-5, el final libre se recorta donde la pendiente se dispara (>35 % y >2,5 veces la del tramo anterior, como mucho los últimos 12 m) y no se pone el remate redondo si el terreno cae >0,8 m bajo él (1 final recortado y 9 remates quitados en todo el mapa). Además pretil blanco al borde (ver 20261222-1)."
   }
 ]

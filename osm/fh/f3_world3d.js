@@ -158,6 +158,7 @@ function buildGround(){
 
 /* ============ CALLES SOBRE EL TERRENO ============ */
 function densify(P,step){const o=[P[0],P[1]];for(let i=2;i<P.length;i+=2){const ax=o[o.length-2],az=o[o.length-1],bx=P[i],bz=P[i+1],L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/step));for(let k=1;k<=n;k++)o.push(ax+(bx-ax)*k/n,az+(bz-az)*k/n)}return o}
+let RBCAP=null,CAPOFF=0;const TAILCUT=[];
 function RB(){return{p:[],u:[],i:[]}}
 function trimP(P,a,b){const n=P.length/2;let L=0;const cum=[0];for(let i=1;i<n;i++){L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);cum.push(L)}if(L-a-b<3)return null;const o=[];for(let i=0;i<n;i++)if(cum[i]>=a&&cum[i]<=L-b)o.push(P[i*2],P[i*2+1]);return o.length>=4?o:null}
 // recorte exacto (interpolado) a distancia a del inicio y b del final; Y: alturas por vértice (o null). Devuelve [P,Y]
@@ -172,7 +173,7 @@ function ribbon(rb,P,hw,off,us,vs,caps){const n=P.length/2;if(n<2)return;let acc
     if(i>0)acc+=l1;const nx=-tz,nz=tx;if(rb.yc){const v=RIBYC?RIBYC[i]:NaN;rb.yc.push(v,v)}rb.p.push(x+nx*(off+hw)*k,0,z+nz*(off+hw)*k,x+nx*(off-hw)*k,0,z+nz*(off-hw)*k);rb.u.push((off+hw)/us,acc/vs,(off-hw)/us,acc/vs);
     if(i>0){const a=b+(i-1)*2;rb.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
   if(rb.ed)rb.ed.push(b,n);
-  if(caps&&!RIBYC){disc(rb,P[0],P[1],hw,us);disc(rb,P[n*2-2],P[n*2-1],hw,us)}if(rb.yc)while(rb.yc.length<rb.p.length/3)rb.yc.push(NaN)}
+  if(caps&&!RIBYC){if(!RBCAP||RBCAP[0])disc(rb,P[0],P[1],hw,us);if(!RBCAP||RBCAP[1])disc(rb,P[n*2-2],P[n*2-1],hw,us)}if(rb.yc)while(rb.yc.length<rb.p.length/3)rb.yc.push(NaN)}
 function disc(rb,x,z,r,us){const b=rb.p.length/3,N=12;rb.p.push(x,0,z);rb.u.push(x/us,z/us);for(let k=0;k<=N;k++){const a=k/N*TAU;rb.p.push(x+Math.cos(a)*r,0,z+Math.sin(a)*r);rb.u.push((x+Math.cos(a)*r)/us,(z+Math.sin(a)*r)/us)}for(let k=0;k<N;k++)rb.i.push(b,b+1+k,b+2+k)}
 function rbMesh(rb,mat,y,order,minY){if(!rb.i.length)return;for(let i=0;i<rb.p.length;i+=3){let v=H(rb.p[i],rb.p[i+2])+y;let yc=rb.yc?rb.yc[i/3]:NaN;if(yc===yc){if(yc>5e3)yc-=1e4;// perfil suavizado, pero nunca enterrado ni flotando: como mucho 35 cm sobre el terreno
       v=clamp(yc+y+.05,v,v+.35)}if(minY!==undefined&&v<minY)v=minY;rb.p[i+1]=v}
@@ -212,7 +213,18 @@ function buildRoads(){
   // cruces urbanos (calles cls 1-4): nº de calles y semianchura máxima; las aceras se cortan a JHW+5 m del cruce y la esquina se pavimenta aparte
   const JC=new Map(),JHW=new Map();for(const r of WD.roads){if(!isSt(r)||r[4])continue;const hw=r[1]*K/2;for(let i=5;i<r.length;i+=2){const k=r[i]+','+r[i+1];JC.set(k,(JC.get(k)||0)+1);JHW.set(k,Math.max(JHW.get(k)||0,hw))}}
   for(const r of WD.roads){const cls=r[0],wpx=r[1],ow=r[2];if(cls===8||cls===10)continue;let P=[];for(let i=5;i<r.length;i+=2){const x=r[i]*K,z=r[i+1]*K;const q=P.length;if(q&&Math.hypot(P[q-2]-x,P[q-1]-z)<.05)continue;P.push(x,z)}if(P.length<4)continue;
-    P=densify(P,5);const hw=wpx*K/2;ROADPATHS.push({P,hw,cls,ow,rb:r[4]===2,name:r[3],st:r[4]===1||r[4]===3||r[4]===4});if(r[4]===1||r[4]===3||r[4]===4)continue;
+    P=densify(P,5);const hw=wpx*K/2;RBCAP=null;
+    /* final sin salida al borde de un desnivel (calles de ladera que acaban encima de otra más baja, p. ej. Calle Moncabril sobre Lago de Enol):
+       el último tramo bajaba por el talud y la calzada (pegada al terreno) y su remate redondo quedaban como una lengua de asfalto colgando
+       sobre la acera de abajo. Ahora, en las calles cls 4-5, se recorta el final libre donde la pendiente se dispara (>35 % y >2,5 veces la
+       del tramo anterior, como mucho los últimos 12 m) y no se pone el remate redondo si el terreno cae bajo él */
+    if(cls>=4&&cls<=5&&!r[4]){const fr=[(nodes.get(r[5]+','+r[6])||0)<2,(nodes.get(r[r.length-2]+','+r[r.length-1])||0)<2];
+      for(const e of [1,0]){if(!fr[e])continue;let n=P.length/2;if(n<4)continue;const ix=k=>e?n-1-k:k,X=k=>P[ix(k)*2],Z=k=>P[ix(k)*2+1],Y=k=>H(X(k),Z(k));
+        let d=0,k2=1;for(;k2<n-1&&d<24;k2++)d+=Math.hypot(X(k2)-X(k2-1),Z(k2)-Z(k2-1));const g0=Math.abs(Y(0)-Y(k2))/(d||1);let cut=0,acc=0;
+        for(let k=1;k<n-2;k++){const l=Math.hypot(X(k)-X(k-1),Z(k)-Z(k-1));acc+=l;if(acc>12)break;const g=Math.abs(Y(k-1)-Y(k))/(l||1);if(g>.35){const gi=Math.abs(Y(k)-Y(k+1))/(Math.hypot(X(k)-X(k+1),Z(k)-Z(k+1))||1);if(g>2.5*Math.max(gi,g0*.5,.05))cut=k}}
+        if(cut){const keep=n-cut;P=e?P.slice(0,keep*2):P.slice(cut*2);n=keep;TAILCUT.push([Math.round(X(0)),Math.round(Z(0))]);const m=P.length/2;(r._te=r._te||[])[e]=e?[P[m*2-2],P[m*2-1],P[m*2-4],P[m*2-3]]:[P[0],P[1],P[2],P[3]]}}
+      const n=P.length/2;RBCAP=[true,true];for(const e of [0,1]){if(!fr[e])continue;const x=e?P[n*2-2]:P[0],z=e?P[n*2-1]:P[1],y=H(x,z);let lo=1e9;for(let a=0;a<12;a++){const t=a/12*TAU;lo=Math.min(lo,H(x+Math.cos(t)*hw,z+Math.sin(t)*hw))}if(lo<y-.8){RBCAP[e]=false;CAPOFF++}}}
+    ROADPATHS.push({P,hw,cls,ow,rb:r[4]===2,name:r[3],st:r[4]===1||r[4]===3||r[4]===4});if(r[4]===1||r[4]===3||r[4]===4)continue;
     if(cls>=1&&cls<=3){RIBYC=centerY(r,P).map(v=>v+1e4)}
     if(isSt(r)){const j0=(nodes.get(r[5]+','+r[6])||0)>1,j1=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1;
       {// aceras: se parte la calle en cada cruce intermedio y se corta exactamente a (semianchura mayor del cruce + 5 m); antes quedaba hasta 5 m más de hueco (vértice siguiente)
@@ -236,7 +248,7 @@ function buildRoads(){
       const L=Math.hypot(bx-ax,bz-az);if(L<10)continue;const dx=(bx-ax)/L,dz=(bz-az)/L;{// el paso de cebra solo en tramos finales rectos y fuera de otras calzadas
         const qx=end?P[n*2-4]:P[2],qz=end?P[n*2-3]:P[3],ql=Math.hypot(qx-ax,qz-az)||1;if(((qx-ax)*dx+(qz-az)*dz)/ql<.95)continue;const zx=ax+dx*8,zz=az+dz*8;let hit=false;for(const rp of roadsNear(zx,zz)){if(rp.P===P||rp.cls>5)continue;if(distToRoad(rp,zx,zz)<rp.hw+.5){hit=true;break}}if(hit)continue;/* fuera del casco urbano no hay acera: el paso de cebra acabaría en tierra */const px=-dz*(hw+1.5),pz=dx*(hw+1.5);if(!urban(zx+px,zz+pz)||!urban(zx-px,zz-pz))continue;const zr={x:zx,z:zz,u:[dx,dz],v:[-dz,dx],a:1.5+.5,b:hw-.2+.5};if(zebHit(zr))continue;ZEBS.push(zr)}ribbon(zeb,[ax+dx*6.5,az+dz*6.5,ax+dx*9.5,az+dz*9.5],hw-.2,0,1,3,false);
       if(!ow)ribbon(stop,[ax+dx*10,az+dz*10,ax+dx*10.4,az+dz*10.4],hw/2-.1,hw/2,1,1,false)}}
-  RIBYC=null;
+  RIBYC=null;RBCAP=null;console.log('env finales recortados',TAILCUT.length,'sin remate',CAPOFF,JSON.stringify(TAILCUT.slice(0,12)));
   /* aceras: se recortan donde pisarían la calzada de otra calle (cruces a mitad de manzana, curvas cerradas) */
   /* altura de la superficie igual que en rbMesh: así bordillo, acera y calzada casan al centímetro */
   const surfY=(x,z,yc,y)=>{const h=H(x,z)+y;return yc===null||yc===undefined||yc!==yc?h:clamp(yc+y+.05,h,h+.35)};

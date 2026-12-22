@@ -129,36 +129,6 @@
     "prioridad": 2
   },
   {
-    "id": "20261222-1",
-    "origen": "visual",
-    "tipo": "talud_en_calle",
-    "x": 3428,
-    "z": 1458,
-    "cam": [
-      3424.0,
-      101.0,
-      1475.0
-    ],
-    "detalle": "Remate alto de Calle Lago de Enol bajo Calle Moncalvo (zona Puerto de Piqueras/Bonalgua): la calle de abajo (~99 m) muere contra una lengua de tierra que sube entre los bloques hasta el final de Calle Moncalvo (~114 m, 15 m más alta); desde Calle Puerto de Piqueras (3421,1507) el remate oscuro de Calle Moncalvo asoma arriba como un arco o boca de túnel (y el dueño no quiere túneles). Final sin salida de Calle Moncalvo en (3429,1452).",
-    "reporte": null,
-    "prioridad": 2
-  },
-  {
-    "id": "20261222-2",
-    "origen": "visual",
-    "tipo": "calzada_colgante",
-    "x": 3454,
-    "z": 1471,
-    "cam": [
-      3440.0,
-      112.0,
-      1490.0
-    ],
-    "detalle": "Final sin salida de Calle Moncabril: los últimos metros caen 5,5 m (113,4→107,9) y la calzada queda como una lengua de asfalto gruesa colgando sobre la acera/plaza blanca, con una raja de tierra marrón al lado.",
-    "reporte": null,
-    "prioridad": 2
-  },
-  {
     "id": "20261124-7",
     "origen": "visual",
     "tipo": "calzada_irregular",
@@ -235,7 +205,7 @@
     "x": 3436,
     "z": 1528,
     "cam": null,
-    "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada).",
+    "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada). | 2026-12-22 Mecánico: reproducido (acera en rampa junto a la fachada y mancha de tierra en la esquina norte); sin arreglo este turno.",
     "reporte": null,
     "prioridad": 3
   },
@@ -246,7 +216,7 @@
     "x": 2800,
     "z": 2745,
     "cam": null,
-    "detalle": "Paseo de los Castaños: a la derecha de la acera, junto a los bajos comerciales, el terreno (verde/marrón) sube en montículo y tapa la parte baja de los escaparates (captura sw4 de la semilla 356, vista desde (2782,2738) a lo largo de la calle).",
+    "detalle": "Paseo de los Castaños: a la derecha de la acera, junto a los bajos comerciales, el terreno (verde/marrón) sube en montículo y tapa la parte baja de los escaparates (captura sw4 de la semilla 356, vista desde (2782,2738) a lo largo de la calle). | 2026-12-22 Mecánico: desde (2782,2738) mirando al este solo se ve una franja oscura fina al pie de los bajos comerciales, no un montículo; falta la vista exacta de la captura sw4 para confirmarlo.",
     "reporte": null,
     "prioridad": 3
   }
