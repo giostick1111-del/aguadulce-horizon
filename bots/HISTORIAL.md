@@ -637,3 +637,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 550 345 tris (antes 441 / 550 417; 0 % / −0,0 %).
 - Cola: 19 fallos.
 - Publicado: workflow «Publicar juego» del commit fd7e484 terminó en success (GitHub Pages).
+
+## 2026-12-23 — Inspector (semilla 357)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado y al día.
+- 1 fallo nuevo: 20261223-1 (prioridad 3) acera en rampa muy ancha con bloques sueltos y tierra encima en el cruce de Calle Puerto de Navacerrada con Calle Lago de San Mauricio (3596,1526).
+- Actualizado: 20261222-3, la zanja de tierra junto a la acera se ve también desde Calle Puerto de Guadarrama (3450,1512).
+- Inspección automática: 6 baches >1,2 m (máx. 2,32 m en Puerto de Bonalgua); todos ya en cola o cuestas conocidas (Bonalgua, Piqueras, Manzanal, Guadarrama, Autovía de Roquetas 122,3406 = 20261220-2 y 198,2719 = 20261124-6). Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0/sw1 Calle Maestro Joaquín Rodrigo (427,2325)/(543,2507); sw2 Calle Doctor Fleming (3072,1699); sw3 Calle Piamonte (3043,1404): era la cámara en la cuesta; en cenital y a ras de suelo, curva cerrada correcta; sw4 glorieta de la Autovía del Mediterráneo (2139,650): farola en el arcén de tierra, normal; sw5/sw6 Calle Ribadelago (590,3395)/(1703,3070); sw7 Avenida de Carlos III (1436,2502); sw8 Calle del Jazminero (2723,1917): la losa sobre la cámara es un balcón sobre la acera; a ras de suelo, bien.
+- Motos 5–8 en Calle Doctor Fleming (543,2507) y en Calle Francisco Javier Cervantes (3436,2199), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, no bloqueadas, manillar y retrovisores correctos). En la prueba sin pantalla el juego va a 3 fps, así que con 1,8 s de acelerador las motos 5 y 6 se quedaban a 0 km/h; con 6 s llegan a 7 y 16 km/h. Es cosa de la prueba, no un fallo; para medir aceleración hace falta más tiempo de acelerador.
+- Rendimiento (inspector, sin reportes): 366 calls, 370 562 tris, 200 texturas, 2065 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 1-1, 5: 3-3).
+- Cola: 20 fallos.
