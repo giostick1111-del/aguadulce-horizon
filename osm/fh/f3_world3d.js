@@ -377,7 +377,7 @@ function hipRoof(G,pts,h,col){let best=0,ux=1,uz=0;for(let i=0;i<4;i++){const a=
 const FACX=[];const ROOFDET={tank:[],ac:[],cas:[],casC:[],solar:[],posts:[]};
 function interiorPoint(b,R,m){for(let k=0;k<8;k++){const x=b.x0+m+R()*(b.x1-b.x0-2*m),z=b.z0+m+R()*(b.z1-b.z0-2*m);if(!pipf(x,z,b.p))continue;let ok=true;const p=b.p;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if(distSeg(x,z,p[j],p[j+1],p[i],p[i+1])<m){ok=false;break}if(ok)return[x,z]}return null}
 function seaNear(x,z,r){for(let a=0;a<8;a++)if(isSea(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r))return true;return false}
-function buildBuildings(webgl2){
+let SHOPUP=0;function buildBuildings(webgl2){
   const CH=256,CW=Math.ceil(WM/CH),map=new Map();const getG=b=>{const k=clamp(Math.floor((b.z0+b.z1)/2/CH),0,99)*CW+clamp(Math.floor((b.x0+b.x1)/2/CH),0,CW-1);let g=map.get(k);if(!g){g=GB();map.set(k,g)}return g};
   const col=new THREE.Color(),stone=new THREE.Color('#d8cdb8');
   // alturas de todos los edificios antes de levantar paredes: hace falta saber cuánto tapa el vecino
@@ -386,6 +386,10 @@ function buildBuildings(webgl2){
        con la cubierta a la altura de la calle alta (antes el edificio se subía hasta 2,2 m y los escaparates quedaban sobre un zócalo) */
     if(hx-hn>1&&hx-hn<=8&&b.kind===3&&b.lv<=3&&((b.area<1800&&b.lv<=2)||b.use===42)){let lx=0,lz=0;for(let i=0;i<b.p.length;i+=2)if(H(b.p[i],b.p[i+1])===hn){lx=b.p[i];lz=b.p[i+1]}
       const rn=roadNear(lx,lz,0,7,false);if(rn&&rn.d<10){b._B=hn+.05;if(b._B+b.h<hx+.3)b.h=hx+.3-b._B;b.slopeShop=1}}
+    /* al revés: local en poca pendiente cuyo frente (la parte alta) da a la calle y la trasera queda más baja: la planta baja va a la cota de
+       la acera y detrás sale zócalo (antes se apoyaba en la esquina baja de atrás y la tierra de delante tapaba hasta 1,5 m de escaparate) */
+    if(!b.slopeShop&&hx-hn>.4&&hx-hn<=1.6&&b.kind===3&&b.lv<=3&&((b.area<1800&&b.lv<=2)||b.use===42)){let ux=0,uz=0,lx=0,lz=0;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y===hx){ux=b.p[i];uz=b.p[i+1]}if(y===hn){lx=b.p[i];lz=b.p[i+1]}}
+      const ru=roadNear(ux,uz,0,7,false),rl=roadNear(lx,lz,0,7,false);if(ru&&ru.d<6&&(!rl||rl.d>ru.d+3)){b._B=hx-.05;b.frontUp=1;SHOPUP++}}
     // edificios del muelle: la planta baja a la cota del muelle aunque por detrás se metan en la ladera (como los reales, adosados al cerro)
     if(PMASK&&hn<=PDECK+.05&&portBld((b.x0+b.x1)/2,(b.z0+b.z1)/2))b._B=PDECK;b._top=b._B+b.h}
   /* tramos de pared compartidos con el edificio de al lado (medianeras): no se dibujan hasta la altura del vecino.

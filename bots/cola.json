@@ -124,7 +124,7 @@
   "x": 198,
   "z": 2719,
   "cam": null,
-  "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m). | 2026-12-12 Mecánico: revisado a ras de suelo: la «raja» oscura está al final del tramo, en (202–217, 2747), donde la autovía pasa a dos tableros de puente separados (idx 105 y 106) sobre la Av. de Carlos III (idx 922, z≈2755): entre los dos tableros el terreno cae de 54,5 a 48,8 m y se ve el hueco hacia la calle de abajo. A lo largo de la calzada (193,2674)→(202,2747) el perfil baja suave (56,2→54,5 m, sin saltos). Sin arreglar: tocar el talud de autovía ya dio escalones en (199,2728). | 2026-12-19 Inspector: sigue: 1,31 m en (198,2719). | 2026-12-22 (Inspector): a ras de suelo, en la bifurcación con el ramal hay un hueco negro triangular entre los dos tableros del paso superior (se ve el vacío del paso inferior desde la calzada, sin pretil); perfil cada 5 m 54,8→54,1→54,7.",
+  "detalle": "Autovía de Roquetas: curvatura 1,31 m. Ojo: el Mecánico ya vio que cambiar la prioridad del talud de autovía crea escalones en (199,2728); revisar a ras de suelo antes de tocar. | 2026-11-25 Inspector: confirmado a ras de suelo: raja negra que cruza la calzada de lado a lado. | 2026-11-26 Inspector: sigue: 1,31 m en (198,2719). | 2026-11-28 Inspector: sigue (1,31 m). | 2026-12-12 Mecánico: revisado a ras de suelo: la «raja» oscura está al final del tramo, en (202–217, 2747), donde la autovía pasa a dos tableros de puente separados (idx 105 y 106) sobre la Av. de Carlos III (idx 922, z≈2755): entre los dos tableros el terreno cae de 54,5 a 48,8 m y se ve el hueco hacia la calle de abajo. A lo largo de la calzada (193,2674)→(202,2747) el perfil baja suave (56,2→54,5 m, sin saltos). Sin arreglar: tocar el talud de autovía ya dio escalones en (199,2728). | 2026-12-19 Inspector: sigue: 1,31 m en (198,2719). | 2026-12-22 (Inspector): a ras de suelo, en la bifurcación con el ramal hay un hueco negro triangular entre los dos tableros del paso superior (se ve el vacío del paso inferior desde la calzada, sin pretil); perfil cada 5 m 54,8→54,1→54,7. | 2026-12-23 Mecánico: MEJORADO: el hueco negro entre los dos tableros (vías 105 y 106, gemelos separados 15 m, no se unían como puente gemelo) ya no se ve: regla general nueva en f13_struct.js, muro de estribo de hormigón con albardilla entre dos tableros paralelos que arrancan juntos, donde el terreno de la mediana cae >1,8 m bajo el tablero (2 muros en el mapa, los dos extremos de este paso). Sigue el bache de 1,31 m: el borde izquierdo de la calzada de la Autovía (vía 1019) cae hasta 2,3 m en (193,2714)→(194,2725) porque el nodo de rejilla (192,2718) queda más cerca del eje del ramal 237 (que va 5–6 m más bajo, a 3 m del borde) y toma su altura; rbMesh deja la calzada como mucho 35 cm sobre el terreno. Probar distancia al borde en vez de al eje en conformTerrain movería el problema al ramal; sin arreglar.",
   "reporte": null,
   "prioridad": 2
  },
@@ -206,17 +206,6 @@
   "z": 1528,
   "cam": null,
   "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada). | 2026-12-22 Mecánico: reproducido (acera en rampa junto a la fachada y mancha de tierra en la esquina norte); sin arreglo este turno. (2026-12-23) A ras de suelo desde Calle Puerto de Guadarrama (3450,1512, bache 1,24 m) se ve junto a la acera izquierda una zanja de tierra oscura bajo el nivel de las baldosas; probablemente el mismo defecto.",
-  "reporte": null,
-  "prioridad": 3
- },
- {
-  "id": "20261222-4",
-  "origen": "visual",
-  "tipo": "terreno_sobre_acera",
-  "x": 2800,
-  "z": 2745,
-  "cam": null,
-  "detalle": "Paseo de los Castaños: a la derecha de la acera, junto a los bajos comerciales, el terreno (verde/marrón) sube en montículo y tapa la parte baja de los escaparates (captura sw4 de la semilla 356, vista desde (2782,2738) a lo largo de la calle). | 2026-12-22 Mecánico: desde (2782,2738) mirando al este solo se ve una franja oscura fina al pie de los bajos comerciales, no un montículo; falta la vista exacta de la captura sw4 para confirmarlo.",
   "reporte": null,
   "prioridad": 3
  },

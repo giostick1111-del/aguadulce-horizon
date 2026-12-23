@@ -106,13 +106,31 @@ function buildStructures(){const C=SGB(),A=SGB(),M=SGB(),Lt=SGB(),D=SGB();const 
         for(const sd of [-1,1])sgBox(C,p.x,p.z,p.nx,p.nz,p.tx,p.tz,sd*e-.4,sd*e+.4,-.4,.4,p.y-.3,p.y+Hc,con,true);
         if(st.kind==='p'){q(Lt,at(p,-e,0),at(p,e,0),at(p,e,Hc),at(p,-e,Hc),bl,[-p.tx,0,-p.tz]);const s=bigSprite('P  PARKING','#fff','rgba(31,78,156,.95)');s.scale.set(4.2,.8,1);s.position.set(p.x,p.y+Hc+1.9,p.z);scene.add(s)}}
       if(st.kind==='p'){const p=pts[0];const s=bigSprite('P','#fff','rgba(31,78,156,.95)');s.scale.set(1.2,1.2,1);s.position.set(p.x+p.nx*(hw+1.6),p.y+2.6,p.z+p.nz*(hw+1.6));scene.add(s)}}}
+  /* muro de estribo entre dos tableros paralelos que arrancan juntos (una calzada por sentido con hueco entre ambas):
+     donde el terreno de la mediana cae bajo el puente se cierra con un muro de hormigón de canto a canto, en vez de verse el hueco */
+  let abut=0;{const B=STR.list.filter(s=>s.kind==='b'),ends=[];
+    for(const st of B){const P=st.P,n=P.length/2;for(const k of [0,n-1]){const k2=k===0?Math.min(n-1,3):Math.max(0,n-4);let ix=P[k2*2]-P[k*2],iz=P[k2*2+1]-P[k*2+1];const L=Math.hypot(ix,iz)||1;ix/=L;iz/=L;ends.push({st,x:P[k*2],z:P[k*2+1],ix,iz,s0:k===0?0:st.L,sg:k===0?1:-1})}}
+    for(let a=0;a<ends.length;a++)for(let b=a+1;b<ends.length;b++){const E=ends[a],F=ends[b];if(E.st===F.st)continue;if(E.ix*F.ix+E.iz*F.iz<.8)continue;
+      const d=Math.hypot(F.x-E.x,F.z-E.z),hwS=E.st.hw+F.st.hw;if(d<hwS+1.5||d>hwS+16)continue;if(E.st.inO>0&&E.st.inO<d)continue;
+      // el otro extremo debe quedar al lado (no delante ni detrás)
+      const ox=F.x-E.x,oz=F.z-E.z,along=ox*E.ix+oz*E.iz;if(Math.abs(along)>d*.5)continue;const sd=Math.sign(ox*-E.iz+oz*E.ix)||1;
+      let sw=-1;for(let s=2;s<=Math.min(24,E.st.L/2,F.st.L/2);s+=1){const mx=(E.x+F.x)/2+(E.ix+F.ix)/2*s,mz=(E.z+F.z)/2+(E.iz+F.iz)/2*s;const yd=Math.min(strY(E.st,E.s0+E.sg*s),strY(F.st,F.s0+F.sg*s));if(yd-H(mx,mz)>1.8){sw=Math.max(1.5,s-1);break}}
+      if(sw<0)continue;
+      const eA=E.st.hw+.7,eB=F.st.hw+.7,pA=[E.x+E.ix*sw-E.iz*sd*eA,E.z+E.iz*sw+E.ix*sd*eA],pB=[F.x+F.ix*sw+F.iz*sd*eB,F.z+F.iz*sw-F.ix*sd*eB];
+      const yA=strY(E.st,E.s0+E.sg*sw),yB=strY(F.st,F.s0+F.sg*sw);let g=1e9;for(let t=0;t<=1.001;t+=.1)g=Math.min(g,H(pA[0]+(pB[0]-pA[0])*t,pA[1]+(pB[1]-pA[1])*t));
+      const ux=pB[0]-pA[0],uz=pB[1]-pA[1],ul=Math.hypot(ux,uz)||1,wx=-(E.ix+F.ix)/2,wz=-(E.iz+F.iz)/2,wl=Math.hypot(wx,wz)||1,nx=wx/wl,nz=wz/wl,th=.3;
+      const V=(p,o,y)=>[p[0]+nx*o,y,p[1]+nz*o];
+      // cara hacia la calzada de llegada, cara hacia el puente y albardilla (la parte de arriba a la altura de las barreras)
+      q(C,V(pA,th,g-.5),V(pB,th,g-.5),V(pB,th,yB+1.0),V(pA,th,yA+1.0),wall,[nx,0,nz]);
+      q(C,V(pA,-th,g-.5),V(pB,-th,g-.5),V(pB,-th,yB+1.0),V(pA,-th,yA+1.0),wall,[-nx,0,-nz]);
+      q(C,V(pA,-th,yA+1.0),V(pB,-th,yB+1.0),V(pB,th,yB+1.0),V(pA,th,yA+1.0),con,[0,1,0]);abut++}}
   const asp=(typeof roadPBR==='function'&&QL>=1)?new THREE.MeshStandardMaterial({map:TX.asph,roughness:.9,metalness:0,vertexColors:true,side:THREE.DoubleSide}):new THREE.MeshLambertMaterial({map:TX.asph,vertexColors:true,side:THREE.DoubleSide});
   sgMesh(A,asp,false);sgMesh(C,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),false);sgMesh(D,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),false);
   sgMesh(M,new THREE.MeshStandardMaterial({vertexColors:true,metalness:.8,roughness:.3,envMap,side:THREE.DoubleSide}),false);const lm=sgMesh(Lt,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),false);if(lm)lm.castShadow=false;
   // líneas en el tablero
   const ln=RB();for(const st of STR.list){if(st.kind==='p')continue;const P=st.P;const hR=st.inSd===1?Math.min(st.hw,st.inO-.35):st.hw,hL=st.inSd===-1?Math.min(st.hw,st.inO-.35):st.hw;ribbon(ln,P,.07,hR-.35,.14,4,false);ribbon(ln,P,.07,-(hL-.35),.14,4,false)}
   if(ln.i.length){for(let i=0;i<ln.p.length;i+=3)ln.p[i+1]=GH(ln.p[i],ln.p[i+2])+.08;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ln.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(ln.u,2));g.setIndex(ln.i);g.computeVertexNormals();const m=new THREE.Mesh(g,roadMat({map:TX.solid}));m.renderOrder=4;m.frustumCulled=false;scene.add(m)}
-  return{n:STR.list.length,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
+  return{n:STR.list.length,abut,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
 /* ¿el punto está libre de calzadas (de coches)? para farolas, señales y mobiliario */
 let _RCG=null;
 function roadFree(x,z,m){if(!_RCG){_RCG=new Map();for(const rp of ROADPATHS){if(rp.cls>5||rp.cls===4.5)continue;const P=rp.P;for(let i=0;i<P.length-2;i+=2){const x0=Math.min(P[i],P[i+2])-rp.hw-2,x1=Math.max(P[i],P[i+2])+rp.hw+2,z0=Math.min(P[i+1],P[i+3])-rp.hw-2,z1=Math.max(P[i+1],P[i+3])+rp.hw+2;
