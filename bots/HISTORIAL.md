@@ -657,3 +657,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-1, 7: 3-2, 5: 3-1).
 - Rendimiento (perf2, nr): 441 calls, 555 169 tris (antes 441 / 550 345; 0 % / +0,9 %).
 - Cola: 19 fallos.
+- Publicado: el workflow «Publicar juego» del push de aaea9a5 falló por un fallo de GitHub («Fetching artifact metadata failed»); al relanzar solo el job que falló salió «Multiple artifacts named github-pages». Se lanzó una ejecución nueva a mano (workflow_dispatch, run 51250131358) sobre aaea9a5, que terminó en success (GitHub Pages).
