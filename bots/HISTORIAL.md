@@ -658,3 +658,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 555 169 tris (antes 441 / 550 345; 0 % / +0,9 %).
 - Cola: 19 fallos.
 - Publicado: el workflow «Publicar juego» del push de aaea9a5 falló por un fallo de GitHub («Fetching artifact metadata failed»); al relanzar solo el job que falló salió «Multiple artifacts named github-pages». Se lanzó una ejecución nueva a mano (workflow_dispatch, run 51250131358) sobre aaea9a5, que terminó en success (GitHub Pages).
+
+## 2026-12-24 — Inspector (semilla 358)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (se pasó de HEAD suelto a `main`, al día con origin).
+- 1 fallo nuevo: 20261224-1 (prioridad 1) Calle del Plátano (898,3272): la calle pasa por debajo del techo de un invernadero (malla transparente a 5,6 m sobre la calzada); desde la calzada parece un túnel con boca oscura al fondo.
+- Inspección automática: 6 baches >1,2 m (máx. 2,32 m en Puerto de Bonalgua), los mismos de turnos anteriores (Bonalgua, Piqueras, Manzanal, Guadarrama, Autovía de Roquetas 122,3406 = 20261220-2 y 198,2719 = 20261124-6), ya en cola o cuestas conocidas. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw1 Calle Islas Vírgenes (3300,2032); sw2 (2040,2466); sw3 (3109,2613): el césped verde junto a la acera es un jardín en ladera; a ras de suelo en 4 direcciones y en cenital, bien; sw4 Avenida del Parador (749,2661); sw5 (1752,1608); sw6 glorieta (2456,2280); sw7 Avenida de Carlos III (3391,1921); sw8 Avenida de las Losas (500,3304); sw9 Calle Carmen Conde (979,3119). sw0: ver 20261224-1.
+- Motos 5–8 en Avenida del Parador (749,2661), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05–0,06 m del suelo, manillar y retrovisores correctos); 6/13/19/23 km/h tras 6 s de acelerador.
+- Rendimiento (inspector, sin reportes): 440 calls, 643 392 tris, 197 texturas, 2086 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 33, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-2, 5: 1-3).
+- Cola: 20 fallos.

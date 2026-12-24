@@ -26,6 +26,21 @@
   "prioridad": 1
  },
  {
+  "id": "20261224-1",
+  "origen": "visual",
+  "tipo": "invernadero_sobre_calle",
+  "x": 898,
+  "z": 3272,
+  "cam": [
+   808,
+   null,
+   3212
+  ],
+  "detalle": "Calle del Plátano (zona de invernaderos, oeste de Aguadulce): la calle pasa POR DEBAJO del techo de un invernadero. Desde la calzada (sw0, semilla 358) se ve el cielo rayado por el plástico, paredes del invernadero a ambos lados y una boca oscura al fondo, como un túnel (el dueño no quiere túneles). En vista cenital y desde (808,3212) a 25 m sobre el suelo mirando a (898,3272), la franja gris de la calzada se ve a través del techo del invernadero. Rayo vertical desde (898,3272) a 1,5 m: malla transparente (opacidad 0,85) a 5,6 m sobre la calzada. Probable: el polígono del invernadero cruza la calle y no se recorta contra las calles como los edificios ('calles-edificio'). Revisar otros invernaderos atravesados por calles.",
+  "reporte": null,
+  "prioridad": 1
+ },
+ {
   "id": "20261124-4",
   "origen": "auto",
   "tipo": "calzada_cortada",
