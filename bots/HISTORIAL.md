@@ -668,3 +668,11 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 440 calls, 643 392 tris, 197 texturas, 2086 geometrías (otra semilla, otra vista).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 33, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-2, 5: 1-3).
 - Cola: 20 fallos.
+
+## 2026-12-24 — Mecánico
+- `add_repo` no disponible en esta sesión; el repositorio ya estaba clonado (se pasó de HEAD suelto a `main`, al día con origin).
+- ARREGLADO 20261224-1 (898,3272), Calle del Plátano (zona de invernaderos, oeste): reproducido desde (808,3212) a 25 m (la calzada se veía a través del techo) y a ras de suelo (techo de plástico encima). Causa: los invernaderos de OSM (áreas tipo 5, malla con opacidad 0,85) no se recortaban contra las calles como los edificios del Catastro; el invernadero de 200×163 m (832–1032, 3176–3339) tapaba la calle cls 4. Regla general: en `f3_world3d.js` los invernaderos de OSM pasan por `roadBldFix` (se apartan +1 m de la calzada o se parten por ella) y en `f1_world.js` `roadBldFix` admite volver a partir cada mitad (parámetro `dep`, hasta 6 niveles) solo para estos invernaderos, para los cruzados por varias calles; los edificios del Catastro no cambian. En el mapa: 3 de 5 invernaderos recortados, 13 piezas (`env invernaderos OSM recortados`). A ras de suelo en los dos sentidos y en cenital: calle al aire libre entre las paredes de los invernaderos, sin techo ni «boca de túnel».
+- Resto de la cola (19) sin idea nueva este turno; no se repiten intentos descartados.
+- Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 32, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 4-2, 5: 6-2).
+- Rendimiento (perf2, nr): 441 calls, 552 715 tris (antes 441 / 555 169; 0 % / −0,4 %).
+- Cola: 19 fallos.

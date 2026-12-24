@@ -80,7 +80,7 @@ const BDROP=new Set();let _rbx=null,BCUT=0;
 function roadBldGrid(){const G=new Map(),S=32;for(const r of WD.roads){const cls=r[0];if(cls>4)continue;const n=(r.length-5)/2,hw=r[1]*K/2;
   for(let i=0;i<n-1;i++){const s={ax:r[5+i*2]*K,az:r[6+i*2]*K,bx:r[7+i*2]*K,bz:r[8+i*2]*K,hw};const a=Math.floor((Math.min(s.ax,s.bx)-hw-2)/S),b=Math.floor((Math.max(s.ax,s.bx)+hw+2)/S),c=Math.floor((Math.min(s.az,s.bz)-hw-2)/S),d=Math.floor((Math.max(s.az,s.bz)+hw+2)/S);
     for(let gz=c;gz<=d;gz++)for(let gx=a;gx<=b;gx++){const k=gz*4096+gx;(G.get(k)||G.set(k,[]).get(k)).push(s)}}}return {G,S}}
-function roadBldFix(p,kind,x0,z0,x1,z1){if(!_rbx)_rbx=roadBldGrid();const {G,S}=_rbx,segs=new Set();
+function roadBldFix(p,kind,x0,z0,x1,z1,dep){if(!_rbx)_rbx=roadBldGrid();const {G,S}=_rbx,segs=new Set();
   for(let gz=Math.floor((z0-2)/S);gz<=Math.floor((z1+2)/S);gz++)for(let gx=Math.floor((x0-2)/S);gx<=Math.floor((x1+2)/S);gx++){const l=G.get(gz*4096+gx);if(l)for(const s of l)segs.add(s)}
   if(!segs.size)return [p];const L=[...segs].filter(s=>Math.max(s.ax,s.bx)+s.hw+1>x0&&Math.min(s.ax,s.bx)-s.hw-1<x1&&Math.max(s.az,s.bz)+s.hw+1>z0&&Math.min(s.az,s.bz)-s.hw-1<z1);if(!L.length)return [p];
   const inside=(q,full)=>{let li=0,lc=0;for(const s of L){const dx=s.bx-s.ax,dz=s.bz-s.az,SL=Math.hypot(dx,dz);if(!SL)continue;const m=Math.ceil(SL),nx=-dz/SL,nz=dx/SL;
@@ -99,8 +99,10 @@ function roadBldFix(p,kind,x0,z0,x1,z1){if(!_rbx)_rbx=roadBldGrid();const {G,S}=
   if(best){const dx=best.bx-best.ax,dz=best.bz-best.az,SL=Math.hypot(dx,dz),nx=-dz/SL,nz=dx/SL,c=best.hw+1;
     for(const sg of [1,-1]){const side=(x,z)=>sg*((x-best.ax)*nx+(z-best.az)*nz)-c,g=[];
       for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const sa=side(r[j],r[j+1]),sb=side(r[i],r[i+1]);if((sa>=0)!==(sb>=0)){const t=sa/(sa-sb);g.push(r[j]+(r[i]-r[j])*t,r[j+1]+(r[i+1]-r[j+1])*t)}if(sb>=0)g.push(r[i],r[i+1])}
-      const h=g.length>=6?fixPoly(g):[];if(h.length>=6&&area(h)>=25&&!bad(h))out.push(h)}}
-  let ak=0;for(const h of out)ak+=area(h);return ak>=A0*.3?out:[]}
+      const h=g.length>=6?fixPoly(g):[];if(h.length>=6&&area(h)>=25){if(!bad(h))out.push(h);
+        // invernaderos de OSM (dep): un mismo invernadero grande puede estar cruzado por varias calles; cada mitad se vuelve a partir
+        else if(dep&&dep<6){let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;for(let i=0;i<h.length;i+=2){a0=Math.min(a0,h[i]);a1=Math.max(a1,h[i]);b0=Math.min(b0,h[i+1]);b1=Math.max(b1,h[i+1])}out.push(...roadBldFix(h,kind,a0,b0,a1,b1,dep+1))}}}}
+  let ak=0;for(const h of out)ak+=area(h);return dep||ak>=A0*.3?out:[]}
 function loadBlds(){_rbx=null;BCUT=0;
   const GR=WD.blds?WD.bgrp||[]:[];WD.blds.forEach((f,fi)=>{const p0=fixPoly(dec(f,3));let P=[p0];if(f[0]!==6){let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<p0.length;i+=2){x0=Math.min(x0,p0[i]);x1=Math.max(x1,p0[i]);z0=Math.min(z0,p0[i+1]);z1=Math.max(z1,p0[i+1])}
       P=roadBldFix(p0,f[0],x0,z0,x1,z1);if(!P.length){BDROP.add(fi);return}if(P.length>1||P[0]!==p0)BCUT++}

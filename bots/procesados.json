@@ -921,5 +921,24 @@
     "fecha": "2026-12-23",
     "causa": "El local (bajo comercial de una planta) tiene poca pendiente (0,95 m) y su parte alta es el frente que da a la calle; la base del edificio se ponía en la esquina más baja (la de atrás), así que el terreno de delante, a la cota de la acera, tapaba casi 1 m de escaparate.",
     "arreglo": "Regla general en f3_world3d.js (buildBuildings): local comercial con 0,4–1,6 m de pendiente cuya esquina alta está a <6 m de una calle y la baja bastante más lejos: la planta baja va a la cota del frente (acera) y por detrás sale el zócalo que ya existía. 30 locales en el mapa. Reproducido con la captura sw4 de la semilla 356: los escaparates se ven enteros."
+  },
+  {
+    "id": "20261224-1",
+    "origen": "visual",
+    "tipo": "invernadero_sobre_calle",
+    "x": 898,
+    "z": 3272,
+    "cam": [
+      808,
+      null,
+      3212
+    ],
+    "detalle": "Calle del Plátano (zona de invernaderos, oeste de Aguadulce): la calle pasa POR DEBAJO del techo de un invernadero. Desde la calzada (sw0, semilla 358) se ve el cielo rayado por el plástico, paredes del invernadero a ambos lados y una boca oscura al fondo, como un túnel (el dueño no quiere túneles). En vista cenital y desde (808,3212) a 25 m sobre el suelo mirando a (898,3272), la franja gris de la calzada se ve a través del techo del invernadero. Rayo vertical desde (898,3272) a 1,5 m: malla transparente (opacidad 0,85) a 5,6 m sobre la calzada. Probable: el polígono del invernadero cruza la calle y no se recorta contra las calles como los edificios ('calles-edificio'). Revisar otros invernaderos atravesados por calles.",
+    "reporte": null,
+    "prioridad": 1,
+    "estado": "resuelto",
+    "fecha": "2026-12-24",
+    "causa": "Los invernaderos de OSM (áreas tipo 5, malla de plástico con opacidad 0,85) no se recortaban contra las calles como los edificios del Catastro (roadBldFix). El polígono del invernadero de 200×163 m en (832–1032, 3176–3339) cubría la calle cls 4 (Calle del Plátano), que pasaba por debajo del techo, a 5,6 m: desde la calzada parecía un túnel.",
+    "arreglo": "Regla general: en f3_world3d.js los invernaderos de OSM pasan por roadBldFix (se apartan de la calzada +1 m o se parten por ella) y en f1_world.js roadBldFix admite partir de nuevo cada mitad (hasta 6 niveles) solo para estos invernaderos, para los cruzados por varias calles; los edificios del Catastro siguen igual. 3 de 5 invernaderos recortados (13 piezas). A ras de suelo en los dos sentidos y en cenital: la calle queda al aire libre entre las paredes de los invernaderos."
   }
 ]

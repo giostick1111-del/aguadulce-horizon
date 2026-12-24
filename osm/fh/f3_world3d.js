@@ -472,7 +472,12 @@ let SHOPUP=0;function buildBuildings(webgl2){
   instanced(cylG(.08,.08,2.6,6),M(0xe0dbd0),ROOFDET.posts);
   // invernaderos
   const GH=GB();col.set('#f2f3f1');
-  for(const a of WD.areas){if(a[0]!==5)continue;const p=dec(a,2);const pts=[];for(let i=0;i<p.length;i+=2)pts.push([p[i],p[i+1]]);if(pts.length<3)continue;
+  /* los invernaderos de OSM no se recortaban contra las calles (como los edificios del Catastro, roadBldFix): una calle que cruza
+     el polígono pasaba por DEBAJO del techo de plástico y parecía un túnel. Ahora se apartan de la calzada (+1 m) o se parten por ella */
+  const INVP=[];let invCut=0;for(const a of WD.areas){if(a[0]!==5)continue;const p0=fixPoly(dec(a,2));if(p0.length<6)continue;let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<p0.length;i+=2){x0=Math.min(x0,p0[i]);x1=Math.max(x1,p0[i]);z0=Math.min(z0,p0[i+1]);z1=Math.max(z1,p0[i+1])}
+    const P=roadBldFix(p0,2,x0,z0,x1,z1,1);if(P.length!==1||P[0]!==p0)invCut++;INVP.push(...P)}
+  console.log('env invernaderos OSM recortados',invCut,'piezas',INVP.length);
+  for(const p of INVP){const pts=[];for(let i=0;i<p.length;i+=2)pts.push([p[i],p[i+1]]);if(pts.length<3)continue;
     let ar=0;for(let i=0,j=pts.length-1;i<pts.length;j=i++)ar+=pts[j][0]*pts[i][1]-pts[i][0]*pts[j][1];const sg=ar>0?1:-1;let acc=0,hm=-1e9;for(const q of pts)hm=Math.max(hm,H(q[0],q[1]));
     for(let i=0;i<pts.length;i++){const A=pts[i],C=pts[(i+1)%pts.length],L=Math.hypot(C[0]-A[0],C[1]-A[1]);if(L<.05)continue;const ha=H(A[0],A[1]),hc=H(C[0],C[1]);
       quad(GH,[A[0],ha-.3,A[1],C[0],hc-.3,C[1],C[0],hm+3.4,C[1],A[0],hm+3.4,A[1]],sg*(C[1]-A[1]),0,-sg*(C[0]-A[0]),col,[acc/6,0,(acc+L)/6,0,(acc+L)/6,1.1,acc/6,1.1],CELL.PLAIN,false);acc+=L}
