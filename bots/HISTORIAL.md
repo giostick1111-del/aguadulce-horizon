@@ -703,3 +703,10 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Carrocerías nuevas en `f4b_carmodel.js` (pasos de rueda, faros, parrillas y matrículas pegadas a la chapa con `G.D`), más detalle en suelo y árboles, arena en la orilla.
 - Pruebas: paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol 11/7/5 en juego; perf2 (nr) 431 calls / 588 979 tris (antes 441 / 563 255).
 - Corregido `bakeEnv`: el shader no compilaba (función duplicada) y los reflejos salían de un color plano; ahora la pintura refleja el cielo de cada ambiente.
+
+## 2026-12-26 — Edificios y entorno, pedido por el dueño (no es un turno de bot)
+- «Mejora gráficamente todos los edificios, entorno, etc.». Atlas de fachadas 4x8 (32 tipos) con lámina de datos (relieve, cristal, altura del hueco): ventanas hundidas con sombra, persianas distintas, interiores tras el cristal (`FQ`, solo PC en calidad alta; `autoQ` lo apaga).
+- `f2c_nature.js`: suelo con materiales (la ortofoto decide qué hay), sombra de contacto (`TX.wmask`), hierba 3D, plantas con hojas recortadas (`plants`), árboles donde se ven en la ortofoto (`orthoTrees`). Sierra con relieve, asfalto menos azul.
+- Corregido: setos de las tapias cruzados respecto al muro; en calidad media la cúpula del cielo quedaba fuera del alcance de la cámara (disco plano en el horizonte).
+- Herramientas nuevas en fhtest: `modes.py` (móvil, baja, clásico), `err.py` (errores de shader), `perf3.py`.
+- Pruebas: paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol 11/7/5 en juego; perf2 (nr) 453 calls / 801 341 tris (antes 431 / 592 533).

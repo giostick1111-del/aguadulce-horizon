@@ -29,6 +29,7 @@ function sgMesh(S,mat,list){if(!S.i.length)return null;const g=new THREE.BufferG
 
 /* ---- terrazas, balcones y toldos de las fachadas ---- */
 const AWNCOL=['#2e6b4a','#a8322a','#1f4e79','#d9c9a3','#6b4a2e','#e8e8e8','#c8641e','#7b2d3b','#2d5f6e'];
+const RAILC=['#f4f2ec','#2b2c2e','#f4f2ec','#5d6266','#3a2f28','#dcd6c8'].map(c=>new THREE.Color(c).convertSRGBToLinear());
 function buildFacadeExtras(){
   const CH=256,chunks=new Map();const get=(x,z)=>{const k=Math.floor(z/CH)*100+Math.floor(x/CH);let c=chunks.get(k);if(!c){c={slab:SGB(),r0:SGB(),r1:SGB(),r2:SGB(),awn:SGB()};chunks.set(k,c)}return c};
   const white=new THREE.Color('#f4f2ec'),soff=new THREE.Color(),ac=new THREE.Color();let nb=0;
@@ -43,18 +44,18 @@ ac.set(awnC);const t0=.25,t1=e.L-.25,yA=f.B+2.95,yB=f.B+2.4,D=1.45;const S=C.awn
         sgQuad(S,[...P(t0,D,yB-.28),...P(t1,D,yB-.28),...P(t1,D,yB),...P(t0,D,yB)],e.nx,0,e.nz,ac,[t0,.2,t1,.2,t1,0,t0,0]);
         for(const t of [t0,t1])sgQuad(S,[...P(t,0,yA),...P(t,D,yB),...P(t,D,yB-.28),...P(t,0,yA-.28)],ux,0,uz,ac,[0,1,1,0,1,0,0,1])}
       if(nf<1||f.house)continue;
-      const front=e.street||(f.terr&&f.up===CELL.GLASS);if(!front&&!(e.L>8&&R()<.35))continue;
-      const terrace=f.terr,glassR=f.railT===1,D=terrace?(f.up===CELL.GLASS?1.7:1.25):.85;
-      if(f.up!==CELL.APT&&f.up!==CELL.GLASS)continue;
+      const isG=f.up===CELL.GLASS||f.up===CELL.GLASS2,isA=f.up===CELL.APT||f.up===CELL.APT3||f.up===CELL.APT4;const front=e.street||(f.terr&&isG);if(!front&&!(e.L>8&&R()<.35))continue;
+      const terrace=f.terr,glassR=f.railT===1,D=terrace?(isG?1.7:1.25):.85;
+      if(!isA&&!isG)continue;
       // tramos de balcón: corridos (terraza) o uno por puerta según el atlas (puerta a 1,36 m dentro de cada módulo de 6 m)
       const spans=[];if(terrace){if(e.L>3)spans.push([.3,e.L-.3])}else{const m0=((e.u0%6)+6)%6;for(let tc=1.36-m0;tc<e.L;tc+=6){const t0=Math.max(.3,tc-1.05),t1=Math.min(e.L-.3,tc+1.05);if(t1-t0>1.2)spans.push([t0,t1])}}
       if(!spans.length)continue;nb++;soff.copy(f.tint).multiplyScalar(.93);
-      const RS=glassR?C.r1:f.railT===2?C.r2:C.r0;
+      const RS=glassR?C.r1:f.railT===2?C.r2:C.r0,rc=glassR||f.railT===2?white:RAILC[b.idx%RAILC.length];
       for(let k=0;k<nf;k++){const yf=y1+3*k;if(yf+1.2>f.top)break;
         for(const [t0,t1] of spans){sgBox(C.slab,ax,az,ux,uz,e.nx,e.nz,t0,t1,0,D,yf-.06,yf+.13,k%2?white:soff,false);
           const P=(t,d)=>[ax+ux*t+e.nx*d,az+uz*t+e.nz*d];const A=P(t0,D-.03),B2=P(t1,D-.03),A0=P(t0,.02),B0=P(t1,.02);const yr=yf+.13,hr=glassR?1.0:1.0;
-          sgPlane(RS,A[0],A[1],B2[0],B2[1],yr,yr,hr,white,glassR?1.2:.6,1,0);
-          sgPlane(RS,A0[0],A0[1],A[0],A[1],yr,yr,hr,white,glassR?1.2:.6,1,0);sgPlane(RS,B2[0],B2[1],B0[0],B0[1],yr,yr,hr,white,glassR?1.2:.6,1,0)}}}}
+          sgPlane(RS,A[0],A[1],B2[0],B2[1],yr,yr,hr,rc,glassR?1.2:.6,1,0);
+          sgPlane(RS,A0[0],A0[1],A[0],A[1],yr,yr,hr,rc,glassR?1.2:.6,1,0);sgPlane(RS,B2[0],B2[1],B0[0],B0[1],yr,yr,hr,rc,glassR?1.2:.6,1,0)}}}}
   const ms=new THREE.MeshLambertMaterial({vertexColors:true});
   const mr0=new THREE.MeshLambertMaterial({map:TX.rail,vertexColors:true,alphaTest:.5,side:THREE.DoubleSide});
   const mr1=new THREE.MeshLambertMaterial({map:TX.railGlass,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide});
@@ -136,7 +137,7 @@ function buildStreetLife(){
       sgPlane(W,b[0]-nx*.04,b[1]-nz*.04,a[0]-nx*.04,a[1]-nz*.04,yb+hBase,ya+hBase,.06,cap,1,1,0);
       obstAdd(a[0]+nx*.12,a[1]+nz*.12,b[0]+nx*.12,b[1]+nz*.12,.18);
       if(run.style===0||run.style===2)sgPlane(run.style===0?T:Bal,b[0]+nx*.12,b[1]+nz*.12,a[0]+nx*.12,a[1]+nz*.12,yb+hBase+.06,ya+hBase+.06,run.style===0?.8:.62,run.style===0?new THREE.Color('#2a2a2a'):iron,.6,run.style===0?.8:.62,k*1.6);
-      if(run.style===1&&R()<.85)hedges.push([(a[0]+b[0])/2+nx*.5,(ya+yb)/2+hBase-.1,(a[1]+b[1])/2+nz*.5,Math.atan2(ux,uz),1,1,1]);
+      if(run.style===1&&R()<.85)hedges.push([(a[0]+b[0])/2+nx*.5,(ya+yb)/2+hBase-.1,(a[1]+b[1])/2+nz*.5,Math.atan2(-uz,ux),1,1,1]);
       if(false){flowers.push([(a[0]+b[0])/2+nx*.25,(ya+yb)/2+hBase+.2,(a[1]+b[1])/2+nz*.25,R()*TAU,.8+R()*.7]);flC.push(new THREE.Color(BUG[Math.floor(R()*BUG.length)]))}}
     // pilares de la cancela al final del tramo
     const e=pts[pts.length-1];const ye=H(e[0],e[1]);hedges.length;sgBox(W,e[0],e[1],1,0,0,1,-.2,.2,-.05,.4,ye-.3,ye+hBase+.45,cap,true)}
@@ -151,7 +152,7 @@ function buildStreetLife(){
   const ironMat=new THREE.MeshLambertMaterial({map:TX.rail,color:0x2a2a2a,alphaTest:.5,side:THREE.DoubleSide});
   sgMesh(W,new THREE.MeshLambertMaterial({vertexColors:true}),true);sgMesh(T,new THREE.MeshLambertMaterial({map:TX.rail,vertexColors:true,alphaTest:.5,side:THREE.DoubleSide}),true);sgMesh(Bal,new THREE.MeshLambertMaterial({map:TX.balus,vertexColors:true,alphaTest:.5,side:THREE.DoubleSide}),true);
   const hc=hedges.map(()=>new THREE.Color(hedgeC[Math.floor(R()*3)]));
-  instanced(mergeParts([[boxG(1.75,.9,.7),0,.45,0,0,0,0,1,1,1,'#ffffff'],[new THREE.IcosahedronGeometry(.5,0),.5,.85,0,0,0,0,1,.6,1,'#ffffff'],[new THREE.IcosahedronGeometry(.45,0),-.45,.85,.05,0,0,0,1,.6,1,'#ffffff']]),new THREE.MeshLambertMaterial({vertexColors:true}),hedges,hc);
+  plants(5,hedges);
   instanced(mergeParts([[new THREE.IcosahedronGeometry(.7,0),0,0,0,0,0,0,1.4,.7,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.5,0),.7,-.35,.2,0,0,0,1,1.2,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.35,0),-.6,-.5,.1,0,0,0,1,1.4,.8,'#3f6b2e']]),new THREE.MeshLambertMaterial({vertexColors:true}),flowers,flC);
   return{cars:cars.length,walls:walls.length,ends:ends.length,pretiles:nDrop,pos:DROPS}}
 
@@ -165,10 +166,7 @@ function buildNature(){const R=lcg(99);const vc=new THREE.MeshLambertMaterial({v
   for(const b of BL){if(b.kind!==0||!b.edges||R()>.55)continue;const e=b.edges[Math.floor(R()*b.edges.length)];if(!e||e.L<3)continue;const t=.3+R()*.4,d=1.4+R()*2;
     const x=e.a[0]+(e.c[0]-e.a[0])*t+e.nx*d,z=e.a[1]+(e.c[1]-e.a[1])*t+e.nz*d;if(blockedAt(x,z,.8))continue;const rn=roadNear(x,z,0,9,false);if(rn&&rn.d<2.8)continue;
     if(false)olea.push([x,H(x,z),z,R()*TAU,.8+R()*.5]);olC.push(new THREE.Color(['#e86a9a','#f4f0ee','#d9426f','#f7a1c0','#c2185b'][Math.floor(R()*5)]))}
-  // pino carrasco: tronco inclinado y copa aparasolada
-  instanced(mergeParts([[cylG(.16,.28,5.5,6),.35,2.7,0,0,0,-.13,1,1,1,'#6e5236'],[new THREE.IcosahedronGeometry(2.3,1),.7,5.9,0,0,0,0,1.2,.5,1.2,'#4a6b33'],[new THREE.IcosahedronGeometry(1.6,1),-.6,5.4,.6,0,0,0,1.1,.5,1.1,'#55783a'],[new THREE.IcosahedronGeometry(1.3,0),1.6,5.2,-.8,0,0,0,1,.55,1,'#3f5e2c']]),vc,pines);
-  instanced(mergeParts([[new THREE.IcosahedronGeometry(.8,0),0,.35,0,0,0,0,1.3,.55,1.1,'#ffffff'],[new THREE.IcosahedronGeometry(.55,0),.7,.25,.3,0,0,0,1,.6,1,'#ffffff']]),vc,scrub,scC);
-  instanced(mergeParts([[new THREE.IcosahedronGeometry(.95,1),0,1.05,0,0,0,0,1,1.15,1,'#3b6a2c'],[new THREE.IcosahedronGeometry(.75,0),0,1.45,0,0,0,0,1.15,.75,1.15,'#ffffff']]),vc,olea,olC);
+  plants(2,pines);plants(4,scrub.filter((q,i)=>i%5>1),['#ffffff','#f2e6c6','#e2dcb4','#d8d0a0']);plants(3,scrub.filter((q,i)=>i%5<2));
   return{pines:pines.length,scrub:scrub.length,olea:olea.length}}
 
 /* ---- piscinas del Catastro: lámina de agua con borde de piedra blanca ---- */

@@ -107,7 +107,7 @@ function buildDeck(){const P=PMASK;if(!P)return 0;const G={p:[],u:[],i:[]};let n
     g.strokeStyle='rgba(60,55,50,.35)';g.lineWidth=2;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.moveTo(0,k);g.lineTo(w,k);g.stroke()}for(let i=0;i<6;i++){g.fillStyle='rgba(70,60,50,.07)';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,10+Math.random()*30,8+Math.random()*20,0,0,TAU);g.fill()}});
   OVL.push({p:G.p,i:G.i});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(G.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(G.u,2));g.setIndex(G.i);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t}));m.receiveShadow=HQ;scene.add(m);return n}
+  const m=new THREE.Mesh(g,aoRoad(new THREE.MeshLambertMaterial({map:t,color:0xd2c9ba})));m.receiveShadow=HQ;scene.add(m);return n}
 /* ============ LOCALES DEL PUERTO tal como son (referencia: fotos de calle de Mapillary, abril 2024) ============
    edificio blanco de estilo andaluz con soportales de arcos de medio punto; delante, en el muelle, los cerramientos
    de cada local: pérgola de lona crema con postes de madera (Mala Fama…), estructura roja (Rock and Ola), lona verde

@@ -1,0 +1,1 @@
+print('env x',pg.evaluate("""(()=>{const r=[];const gl=renderer.getContext();r.push('glerr '+gl.getError());for(const p of renderer.info.programs)if(p.diagnostics){const d=p.diagnostics;r.push(p.name+' '+p.cacheKey.slice(0,30)+' | '+d.programLog+' | '+d.fragmentShader.log+' | '+d.vertexShader.log)}return r.join('\\n').slice(0,1800)})()"""))

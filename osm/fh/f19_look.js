@@ -56,6 +56,7 @@ ${VNOISE}
 float fbm(vec2 p){float a=.5,s=0.0;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<7;i++){s+=a*vn(p);p=m*p;a*=.5;}return s;}
 float dens(vec2 p){float w=fbm(p*.5+7.3);float d=fbm(p+w*1.4);return smoothstep(1.0-cov,1.0-cov+.30,d*.62+w*.52);}
 float ridge(float u,float s,float f){float a=0.0,k=.5,q=f;for(int i=0;i<6;i++){float n=1.0-abs(vn(vec2(u*q,s))*2.0-1.0);a+=k*n;q*=2.07;k*=.48;}return a;}
+float rel(vec2 p){float a=.55,s=0.0;for(int i=0;i<5;i++){s+=a*(1.0-abs(vn(p)*2.0-1.0));p=mat2(1.6,1.0,-1.0,1.6)*p+3.7;a*=.5;}return s;}
 float win(float u,float a,float b){float t=(u-a)/(b-a);return (t<=0.0||t>=1.0)?0.0:smoothstep(0.0,.28,t)*smoothstep(1.0,.72,t)*(.7+.3*sin(t*3.14159));}
 vec3 haze(vec3 d){float s=max(dot(d,sun),0.0);return mix(fogC,sunC,min(1.0,pow(s,5.0)*.62+pow(s,40.0)*.18));}
 void main(){float ph=vUv.x*6.2831853,th=(1.0-vUv.y)*3.14159265;vec3 d=vec3(-cos(ph)*sin(th),cos(th),sin(ph)*sin(th));
@@ -75,8 +76,8 @@ void main(){float ph=vUv.x*6.2831853,th=(1.0-vUv.y)*3.14159265;vec3 d=vec3(-cos(
   vec3 k=mix(cd,cl,clamp(li*.95+edge*.5,0.0,1.0));k+=sunC*pow(s,6.0)*edge*.28*(1.0-night);k=mix(k,hz,smoothstep(.30,.02,e)*.55);c=mix(c,k,D*smoothstep(.015,.12,e)*.96);}}
  // sierras: tres planos con cresta fractal y laderas con luz (Gádor al norte)
  float u=vUv.x,el=(vUv.y-.5)*1024.0;for(int i=0;i<3;i++){float f=float(i);float h=(win(u,.48,1.02)*(118.0-34.0*f)+win(u+1.0,.94,1.12)*30.0+win(u,.94,1.12)*30.0+win(u,.38,.56)*24.0);
-  float r=h*(.42+.75*ridge(u,3.7+f*9.1,16.0+f*9.0));if(h>.5&&el<r){float t=el/max(r,1.0);float g=fbm(vec2(u*210.0+f*11.0+el*.06,el*.17+f*5.0)+fbm(vec2(u*90.0,el*.07))*1.6);float li=.76+.36*(g-.5);vec3 m=ms*li*(1.0-.10*f);m=mix(m,m*sunC*1.7,smoothstep(.45,.75,g)*t*.35*(1.0-night));
-   float hf=(1.0-smoothstep(0.0,.95,t))*.62+.34-.10*f;c=mix(m,haze(d),clamp(hf,0.0,1.0));}}
+  float r=h*(.42+.75*ridge(u,3.7+f*9.1,16.0+f*9.0));if(h>.5&&el<r){float t=el/max(r,1.0);vec2 mp=vec2(u*74.0+f*11.0,el*.046+f*5.0);mp+=(vec2(fbm(mp*.7),fbm(mp*.7+9.0))-.5)*1.7;float g=rel(mp),g2=rel(mp+vec2(.11,.09));float li=clamp(.86+(g-g2)*.80+(g-.55)*.24+(vn(mp*13.0)-.5)*.16,.5,1.2);vec3 m=mix(ms,ms*vec3(1.16,.98,.76),.9*(1.0-night))*li*(1.0-.10*f);m=mix(m,m*sunC*1.7,smoothstep(.45,.75,g)*t*.35*(1.0-night));
+   float hf=(1.0-smoothstep(0.0,.95,t))*.60+.42-.10*f;c=mix(m,haze(d),clamp(hf,0.0,1.0));}}
  c=mix(haze(d),c,smoothstep(-.004,.03,d.y));
  if(d.y<0.0)c=haze(normalize(vec3(d.x,0.0,d.z)));
  c+=(h21(gl_FragCoord.xy)-.5)/220.0;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}`;
@@ -143,7 +144,7 @@ function setLook(k){if(!LOOKS[k])k='atardecer';const L=LOOKS[k];LK.k=k;LK.L=L;
     scene.traverse(o=>{if(o.isMesh&&o.material===seaMat)LK.oldSea=o});buildViceSea();buildLampGlow();
     LK.skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:{t:LK.uSky},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:`uniform sampler2D t;varying vec3 d;${VSKYF}void main(){gl_FragColor=vec4(vSkyAt(t,normalize(d)),1.0);}`})}
   const cl=!!L.classic,F=scene.fog;
-  if(cl){sunBasis(-160,240,140);sun.color.setHex(0xffe8c8);sun.intensity=1.32;LK.hemi.color.setHex(0xe3f0ff);LK.hemi.groundColor.setHex(0x9a8466);LK.hemi.intensity=.6;renderer.toneMappingExposure=1.15;
+  if(cl){sunBasis(-160,240,140);Object.assign(UV.sun.value,{x:_sd.x,y:_sd.y,z:_sd.z});Object.assign(UV.sunC.value,{x:.9,y:.86,z:.76});bakeSky(LOOKS.dia);sun.color.setHex(0xffe8c8);sun.intensity=1.32;LK.hemi.color.setHex(0xe3f0ff);LK.hemi.groundColor.setHex(0x9a8466);LK.hemi.intensity=.6;renderer.toneMappingExposure=1.15;
     F.color.setHex(0xcfe0ea);F.near=HQ?170:120;F.far=HQ?700:500;UV.p.value.x=0;UV.p.value.z=0;UV.hl.value.w=0;skyMesh.material=LK.oldMap;skyMesh.children.forEach(o=>o.visible=true);LK.sea.visible=false;if(LK.oldSea)LK.oldSea.visible=true;LK.lampG.visible=false;swapEnv(LK.env0);LK.uWet.value=0;POST.on=false}
   else{const s=_c3(L.sd).normalize();sunBasis(s.x,s.y,s.z);Object.assign(UV.sun.value,{x:s.x,y:s.y,z:s.z});Object.assign(UV.sunC.value,{x:L.fsun[0],y:L.fsun[1],z:L.fsun[2]});
     sun.color.setHex(L.sun);sun.intensity=L.si;LK.hemi.color.setHex(L.hs);LK.hemi.groundColor.setHex(L.hg);LK.hemi.intensity=L.hi;renderer.toneMappingExposure=L.exp;
@@ -152,27 +153,15 @@ function setLook(k){if(!LOOKS[k])k='atardecer';const L=LOOKS[k];LK.k=k;LK.L=L;
     try{if(!L._env)L._env=bakeEnv(L);swapEnv(L._env)}catch(e){console.warn('env map',e)}
     const u=LK.sea.material.uniforms;u.deep.value.set(...L.sea);u.shal.value.set(...L.shal);u.foam.value.set(...L.foam);u.fogNear.value=F.near;u.fogFar.value=F.far;u.nk.value=L.night;LK.sea.visible=true;if(LK.oldSea)LK.oldSea.visible=false;
     LK.lampG.visible=!!L.night;LK.uWet.value=L.wet;postInit();if(aq.stage<1)POST.on=!!POST.sc}
+  FQ.value=UHQ&&!IS_TOUCH&&aq.stage<1?1:0;
   renderer.setClearColor(F.color);for(const [m,b] of LK.signs)m.emissiveIntensity=L.night?b*2.4:cl?b:b*.8;
   if(ME)sunFollow(ME.x,ME.y,ME.z);if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true}
 /* cada fotograma: olas y faros del coche del jugador */
-function lookTick(dt){if(!LK.L||LK.L.classic)return;UV.p.value.w=time;LK.sea.material.uniforms.t.value=time;const h=UV.hl.value;
+function lookTick(dt){grassTick();if(!LK.L||LK.L.classic)return;UV.p.value.w=time;LK.sea.material.uniforms.t.value=time;const h=UV.hl.value;
   if(LK.L.night&&ME&&!(typeof FB!=='undefined'&&FB.on)){const s=Math.sin(ME.yaw),c=Math.cos(ME.yaw);h.x=ME.x+s*(CARS[ME.t].L*.5-.4);h.y=ME.y+.75;h.z=ME.z+c*(CARS[ME.t].L*.5-.4);h.w=1;const d=UV.hd.value,p=-.085;d.x=s*.996;d.y=p;d.z=c*.996}else h.w=0}
-/* ---- reflejos del cielo en fachadas y asfalto (mismo material de siempre + unas líneas al final) ---- */
-function viceAtlas(sh){sh.uniforms.tSky=LK.uSky;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWN=normal;vWP=(modelMatrix*vec4(position,1.0)).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;uniform sampler2D tSky;float vGl=0.0;float vLm=0.0;float vCo=1.0;\n'+VNOISE+VSKYF)
-    .replace('diffuseColor*=texelColor;',`diffuseColor*=texelColor;
- if(uVP.x>0.5){vec3 q=sqrt(max(texelColor.rgb,0.0));vLm=dot(q,vec3(.33));vCo=smoothstep(-.07,-.02,q.b-q.r);vGl=smoothstep(.02,.07,q.b-q.r)*smoothstep(.86,.62,vLm);
-  // paredes: manchas suaves de sol y tiempo, para que no parezcan de plástico
-  float st=vn(vWP.xz*.21+vWP.y*.13)*.6+vn(vec2(vWP.x+vWP.z,vWP.y*.35)*.9)*.4;diffuseColor.rgb*=mix(1.0,.86+.22*st,1.0-vGl);}`)
-    .replace('#include <fog_fragment>',`if(uVP.x>0.5&&abs(vWN.y)<.5){vec3 I=normalize(vFW),n=normalize(vWN);if(dot(I,n)>0.0)n=-n;vec3 R=reflect(I,n);R.y=abs(R.y)+.01;R=normalize(R);
-  float f=.20+.70*pow(1.0-max(dot(-I,n),0.0),3.0);float dk=smoothstep(.62,.2,vLm)*vCo;float gl=max(vGl,dk*.55);
-  vec3 s=vSkyAt(tSky,R);float g=pow(max(dot(R,uVSun),0.0),90.0);gl_FragColor.rgb=mix(gl_FragColor.rgb,s,gl*f*(1.0-uVP.z*.55))+uVSunC*g*gl*.9*(1.0-uVP.z);
-  if(uVP.z>0.5){vec2 c=floor(vUv*vec2(2.0,1.0));float r=h21(c+floor(vWP.xz*.021)*7.13+floor(vWN.xz*4.0)*3.7);float on=step(.52,r);vec3 w=r>.93?vec3(.45,.65,1.0):r>.86?vec3(1.0,.42,.62):mix(vec3(1.0,.62,.28),vec3(1.0,.84,.56),fract(r*17.0));float k=max(vGl,smoothstep(.44,.16,vLm)*vCo);gl_FragColor.rgb+=w*k*on*(.42+.5*fract(r*31.0));}}
- #include <fog_fragment>`)}
-{const o=atlasMat;atlasMat=function(map,w2){const m=o(map,w2),b=m.onBeforeCompile;m.onBeforeCompile=sh=>{b(sh);viceAtlas(sh)};m.customProgramCacheKey=()=>'atlasV'+(w2?2:1);return m}}
 /* asfalto: brillo rasante que recoge el cielo, con zonas más pulidas por las ruedas */
 function viceRoad(m,k){m.onBeforeCompile=sh=>{sh.uniforms.tSky=LK.uSky;sh.uniforms.uWet=LK.uWet;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tSky;uniform float uWet;\n'+VNOISE+VSKYF)
-    .replace('#include <fog_fragment>',`if(uVP.x>0.5){vec3 I=normalize(vFW);vec2 w=(cameraPosition+vFW).xz;float a=vn(w*.35)*.55+vn(w*1.7)*.3+vn(w*9.0)*.15;gl_FragColor.rgb=gl_FragColor.rgb*(1.12+.26*a)+vec3(.012,.011,.016);
+    .replace('#include <fog_fragment>',`if(uVP.x>0.5){vec3 I=normalize(vFW);vec2 w=(cameraPosition+vFW).xz;float a=vn(w*.35)*.55+vn(w*1.7)*.3+vn(w*9.0)*.15;gl_FragColor.rgb=gl_FragColor.rgb*vec3(1.16,1.10,1.02)*(.96+.34*a)+vec3(.016,.012,.010);{float cr=abs(vn(w*.55+vec2(vn(w*3.7),vn(w*3.7+8.0))*.22+vec2(vn(w*11.0),vn(w*11.0+3.0))*.07)-.5);gl_FragColor.rgb*=1.0-.20*smoothstep(.006,.0,cr)*smoothstep(.60,.72,vn(w*.06+4.0))*step(.35,vn(w*.9+2.0))*smoothstep(35.0,8.0,length(vFW));gl_FragColor.rgb*=.93+.14*vn(w*.045+2.0);}
   float gr=pow(1.0-abs(I.y),4.0);vec3 n=normalize(vec3((vn(w*2.3)-.5)*.10,1.0,(vn(w*2.3+9.0)-.5)*.10));vec3 R=reflect(I,n);R.y=abs(R.y)+.02;R=normalize(R);float p=smoothstep(.30,.72,a);
   vec3 s=vSkyAt(tSky,R);gl_FragColor.rgb=mix(gl_FragColor.rgb,s,gr*uWet*${k.toFixed(2)}*(.35+.9*p));gl_FragColor.rgb+=uVSunC*pow(max(dot(R,uVSun),0.0),26.0)*uWet*.8*gr*(1.0-uVP.z);}
  #include <fog_fragment>`)};m.customProgramCacheKey=()=>'vroad'+k;return m}

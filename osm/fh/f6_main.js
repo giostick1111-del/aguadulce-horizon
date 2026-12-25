@@ -178,7 +178,7 @@ function frame2(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
 const dbg={n:0,t:0,r:0,f:0};
 let aq={t:0,n:0,stage:0};
 function autoQ(dt){if(aq.stage>=3)return;aq.t+=dt;aq.n++;if(aq.t<5)return;const fps=aq.n/aq.t;aq.t=0;aq.n=0;const cp=fpsCap();if(fps>=(cp?cp*.85:45)){aq.stage=3;return}
-  if(aq.stage===0){if(POST.on)POST.on=false;else{renderer.setPixelRatio(1);resize()}aq.stage=1}else if(aq.stage===1&&HQ){sun.castShadow=false;aq.stage=2}else{scene.fog.density*=1.25;camera.far*=.8;camera.updateProjectionMatrix();aq.stage=3}}
+  if(aq.stage===0){FQ.value=0;if(POST.on)POST.on=false;else{renderer.setPixelRatio(1);resize()}aq.stage=1}else if(aq.stage===1&&HQ){sun.castShadow=false;aq.stage=2}else{scene.fog.density*=1.25;camera.far*=.8;camera.updateProjectionMatrix();aq.stage=3}}
 function spawnPoint(){const m=WD.markers.start,x=m[0]*K,z=m[1]*K;const rn=roadNear(x,z,1,4,false);if(rn){const s=rn.s;return{x:(s.ax+s.bx)/2,z:(s.az+s.bz)/2,yaw:Math.atan2(s.bx-s.ax,s.bz-s.az)}}return{x,z,yaw:0}}
 let apRev=0,apStuck=0;function autoPilot(){if(apRev>0){apRev-=1/60;return{thr:0,brk:1,str:apRev>.6?-1:0,hb:false,nos:false}}if(Math.abs(ME.vf)<1.5&&RACE.t>2){apStuck+=1/60;if(apStuck>1){apStuck=0;apRev=1.4}}else apStuck=0;const R=RACE,pr=projectOnPath(R.ev.path,ME.x,ME.z,R.hint,80),p=pathAt(R.ev.path,pr.d+7+Math.abs(ME.vf)*.3);let d=Math.atan2(p.x-ME.x,p.z-ME.z)-ME.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));let vt=99;for(let k=8;k<=70;k+=8){const q=pathAt(R.ev.path,pr.d+k);vt=Math.min(vt,Math.sqrt(9*Math.max(5,q.R))+k*.35)}return{thr:ME.vf<vt?1:0,brk:ME.vf>vt+4?1:0,str:clamp(d*2.2,-1,1),hb:false,nos:ME.vf<vt-10}}
 function step(t){$('loadT').textContent=t}

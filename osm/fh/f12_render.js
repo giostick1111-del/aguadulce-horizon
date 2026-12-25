@@ -38,17 +38,6 @@ function roadPBR(){if(true)return null;
   const prom=new THREE.MeshStandardMaterial({map:TX.prom,bumpMap:TX.prom,bumpScale:.012,roughness:.6,metalness:0,envMapIntensity:.7,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
   return{asph,walk,prom}}
 
-/* ---- palmera: tronco anillado y hojas arqueadas que caen ---- */
-function palmGeo(){const parts=[];const N=9;for(let i=0;i<N;i++){const y0=i*.8,r0=.24-i*.009,g=new THREE.CylinderGeometry(r0*.92,r0*1.05,.8,7,1);
-    parts.push([g,.012*(y0+.4)*(y0+.4),y0+.4,0,0,0,0,1,1,1,i%2?'#8d6d4b':'#7a5c3d']);parts.push([new THREE.CylinderGeometry(r0*1.12,r0*1.12,.1,7),.012*y0*y0,y0+.05,0,0,0,0,1,1,1,'#6b4f34'])}
-  const top=N*.8,tx=.012*top*top;parts.push([new THREE.SphereGeometry(.34,8,6),tx,top+.05,0,0,0,0,1,.8,1,'#6b5a2e']);
-  // hoja: tira curvada con el nervio central y dos medias láminas plegadas en V
-  const frond=()=>{const S=10,L=3.2,P=[],I=[];for(let k=0;k<=S;k++){const t=k/S,z=t*L,y=.55*t-1.15*t*t,w=.5*Math.sin(Math.PI*Math.min(1,t*1.1))*(1-t*.35)+.04;P.push(-w,y-w*.18,z,0,y+.04,z,w,y-w*.18,z)}
-    for(let k=0;k<S;k++){const a=k*3;I.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g};
-  const fg=frond();for(let i=0;i<12;i++){const ry=i*TAU/12+Math.sin(i*7)*.2,tilt=i%2?.05:-.18;parts.push([fg,tx,top+.15,0,tilt,ry,0,1,1,1,i%3===0?'#3b6f27':i%3===1?'#4c8432':'#58923a'])}
-  for(let i=0;i<5;i++)parts.push([new THREE.SphereGeometry(.07,5,4),tx+Math.cos(i*1.3)*.22,top-.1,Math.sin(i*1.3)*.22,0,0,0,1,1,1,'#c08a2b'])
-  return mergeParts(parts)}
-
 /* ---- personaje humanoide estilizado (cápsulas suavizadas) ---- */
 function capG(r0,r1,len,seg){const pts=[],n=6;for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI/2;pts.push(new THREE.Vector2(Math.cos(a)*r1,-len+Math.sin(a)*r1))}
   for(let i=0;i<=n;i++){const a=i/n*Math.PI/2;pts.push(new THREE.Vector2(Math.cos(a)*r0,Math.sin(a)*r0))}const g=new THREE.LatheGeometry(pts,seg||10);g.computeVertexNormals();return g}

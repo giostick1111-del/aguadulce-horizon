@@ -13,6 +13,8 @@ Estas decisiones las tomó el dueño a lo largo del desarrollo. Ningún arreglo 
 - El puente de Carlos III junto a (2510,2245) que quedaba "raro".
 - (CAMBIADO el 25-12-2026 a petición expresa del dueño: «mejórame el juego gráficamente, hazlo estilo GTA VI».) El aspecto por defecto es ahora el ambiente
   ATARDECER de `f19_look.js` (cielo, bruma, mar, reflejos, posproceso), con DÍA, NOCHE y CLÁSICO en Ajustes. No lo quitéis ni lo suavicéis.
+  (26-12-2026: «mejora gráficamente todos los edificios, entorno, etc. al máximo».) También son decisión del dueño las fachadas con relieve e interiores (`f2_tex.js`, `f2b_atlas.js`),
+  el suelo con materiales, la hierba 3D y los árboles y palmeras con hojas (`f2c_nature.js`). Se pueden arreglar fallos, pero no volver a las versiones simples.
   El ambiente CLÁSICO debe seguir viéndose como siempre (`initScene`: niebla lineal, exposición 1.15, sin posproceso).
 - Papeleras y toldos (eliminados en calles, parques y fachadas).
 - Figuras rosas.

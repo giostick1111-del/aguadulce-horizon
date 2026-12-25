@@ -51,12 +51,11 @@ function buildParks(){const vc=new THREE.MeshLambertMaterial({vertexColors:true}
       const cx=(inf.x0+inf.x1)/2,cz=(inf.z0+inf.z1)/2;if(inside(cx,cz)){swings.push([cx,H(cx,cz)+.1,cz,R()*TAU]);const x=cx+3,z=cz+2;if(inPoly(P,x,z))slides.push([x,H(x,z)+.1,z,R()*TAU])}}}
   // malla del suelo: los vértices se pegan al terreno
   const mesh=(B,mat,dy,ord)=>{if(!B.i.length)return;for(let i=0;i<B.p.length;i+=3)B.p[i+1]=H(B.p[i],B.p[i+2])+dy;OVL.push({p:B.p,i:B.i});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));if(B.u)g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));g.setIndex(B.i);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=HQ;m.renderOrder=ord;scene.add(m)};
-  if(!TX.grassP)TX.grassP=tileTex(128,128,(g,w,h)=>{g.fillStyle='#5b8f3c';g.fillRect(0,0,w,h);for(let i=0;i<4000;i++){const v=Math.random();g.fillStyle=v<.5?`rgba(25,55,10,${Math.random()*.3})`:`rgba(170,215,110,${Math.random()*.25})`;g.fillRect(Math.random()*w,Math.random()*h,1,2+Math.random()*2)}});
+  TX.grassP=TX.gGrass;
   if(!TX.albero)TX.albero=tileTex(128,128,(g,w,h)=>{g.fillStyle='#d8c08e';g.fillRect(0,0,w,h);noise(g,0,0,w,h,5000,.18)});
   console.log('env parques recortados',nClip);mesh(G,roadMat({map:TX.grassP,depthWrite:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),.16,6);mesh(PA,roadMat({map:TX.albero,depthWrite:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.18,7);
   if(CU.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(CU.p,3));g.setIndex(CU.i);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xd6d2c8,side:THREE.DoubleSide}));m.receiveShadow=HQ;scene.add(m)}
-  if(trees.length)instanced(mergeParts([[cylG(.14,.22,2.6,6),0,1.3,0,0,0,0,1,1,1,'#6b4a2f'],[new THREE.IcosahedronGeometry(1.7,1),0,3.5,0,0,0,0,1,.85,1,'#4c7d35'],[new THREE.IcosahedronGeometry(1.1,1),.9,3.1,.4,0,0,0,1,1,1,'#5a8f3d']]),vc,trees);
-  if(palms.length)instanced(palmGeo(),new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),palms);
+  plants(0,trees.filter((t,i)=>i%3));plants(2,trees.filter((t,i)=>i%3===0),['#ffffff','#eef2e0']);plants('palm',palms);
   if(benches.length)instanced(mergeParts([[boxG(1.6,.06,.45),0,.45,0,0,0,0,1,1,1,'#8a5a32'],[boxG(1.6,.4,.05),0,.68,-.2,0,0,0,1,1,1,'#8a5a32'],[boxG(.06,.45,.45),-.7,.22,0,0,0,0,1,1,1,'#333333'],[boxG(.06,.45,.45),.7,.22,0,0,0,0,1,1,1,'#333333']]),vc,benches);
   GLAMPS.push(...lamps.map(l=>[l[0],l[1],l[2],0,3.75,0]));
   if(lamps.length)instanced(mergeParts([[cylG(.05,.07,3.6,6),0,1.8,0,0,0,0,1,1,1,'#2d3033'],[new THREE.SphereGeometry(.22,10,8),0,3.75,0,0,0,0,1,1,1,'#fff6dc']]),vc,lamps);
