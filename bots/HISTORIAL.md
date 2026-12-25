@@ -696,3 +696,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 41, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-4, 5: 4-1).
 - Rendimiento (perf2, nr): 441 calls, 563 255 tris (antes 441 / 552 715; 0 % / +1,9 %).
 - Cola: 18 fallos.
+- Publicado: workflow «Publicar juego» del commit 4efb417 (run 51727330260) terminó en success (GitHub Pages).
