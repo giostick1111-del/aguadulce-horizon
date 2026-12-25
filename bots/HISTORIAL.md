@@ -677,3 +677,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 552 715 tris (antes 441 / 555 169; 0 % / −0,4 %).
 - Cola: 19 fallos.
 - Publicado: workflow «Publicar juego» del commit 4b339d9 (run 51508536505) terminó en success (GitHub Pages).
+
+## 2026-12-25 — Inspector (semilla 359)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado y al día.
+- 0 fallos nuevos.
+- Actualizado: 20261124-7, la glorieta oeste sin acera exterior en el lado norte se ve también desde Calle Genciana (705,1504) (sw2); revisada en cenital a 45 y 90 m y a ras de suelo en 3 direcciones.
+- Inspección automática: 6 baches >1,2 m (máx. 2,32 m en Puerto de Bonalgua), los mismos de siempre (Bonalgua, Piqueras, Manzanal, Guadarrama, Autovía de Roquetas 122,3406 = 20261220-2 y 198,2719 = 20261124-6), ya en cola o cuestas conocidas. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (635,2969); sw1 (2237,2466) cruce con pasos de peatones; sw3 Autovía del Mediterráneo (1093,1023); sw4 (615,2886); sw5 (685,2988); sw6 Camino de los Parrales (1917,3430), paseo junto a la playa; sw7 (1557,1211) cuesta con terrazas; sw8 (569,3112); sw9 (1816,2654).
+- Motos 5–8 en (1816,2654) y en Calle Jovellanos (685,2988), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, manillar y retrovisores correctos); 7/15/23/28 y 7/18/25/33 km/h tras 6 s de acelerador.
+- Rendimiento (inspector, sin reportes): 416 calls, 561 442 tris, 183 texturas, 2025 geometrías (otra semilla, otra vista).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-4, 5: 2-2).
+- Cola: 19 fallos.
