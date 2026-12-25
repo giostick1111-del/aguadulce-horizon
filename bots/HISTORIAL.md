@@ -697,3 +697,8 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 441 calls, 563 255 tris (antes 441 / 552 715; 0 % / +1,9 %).
 - Cola: 18 fallos.
 - Publicado: workflow «Publicar juego» del commit 4efb417 (run 51727330260) terminó en success (GitHub Pages).
+
+## 2026-12-25 (tarde) — Cambio gráfico pedido por el dueño (no es un turno de bot)
+- «Mejórame el juego gráficamente, hazlo estilo GTA VI». Nuevo `f19_look.js`: ambientes ATARDECER (por defecto), DÍA, NOCHE y CLÁSICO en Ajustes → Ambiente; cielo, bruma, mar, reflejos, farolas (`GLAMPS`) y, solo en PC con calidad alta, posproceso.
+- Carrocerías nuevas en `f4b_carmodel.js` (pasos de rueda, faros, parrillas y matrículas pegadas a la chapa con `G.D`), más detalle en suelo y árboles, arena en la orilla.
+- Pruebas: paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol 11/7/5 en juego; perf2 (nr) 431 calls / 588 979 tris (antes 441 / 563 255).

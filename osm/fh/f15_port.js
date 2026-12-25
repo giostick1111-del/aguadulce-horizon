@@ -38,6 +38,7 @@ function buildPort(){if(!PORTD.marina)return{};const deck=buildDeck();const vc=n
   st.rock=rocks.length;st.bol=bol.length;st.lamp=lamps.length;
   if(rocks.length)instanced(hc('rock',()=>{const g=new THREE.DodecahedronGeometry(.95,0);g.scale(1.1,.75,.95);return g}),new THREE.MeshLambertMaterial({color:0xffffff}),rocks,rockC);
   instanced(mergeParts([[cylG(.13,.16,.45,8),0,.22,0,0,0,0,1,1,1,'#2b2d30'],[cylG(.2,.2,.07,8),0,.47,0,0,0,0,1,1,1,'#2b2d30']]),vc,bol);
+  GLAMPS.push(...lamps.map(l=>[l[0],l[1],l[2],l[3],5.85,1.05]));
   instanced(mergeParts([[cylG(.07,.1,6,6),0,3,0,0,0,0,1,1,1,'#e9e9e6'],[boxG(.12,.1,1.2),0,6,.55,0,0,0,1,1,1,'#e9e9e6'],[boxG(.32,.14,.55),0,5.93,1.05,0,0,0,1,1,1,'#f4f1e6']]),vc,lamps);
   // balizas de la bocana: verde en el morro del dique, roja enfrente
   const beacon=(p,col,emi)=>{const y=Math.max(0,H(p[0],p[1]));const g=new THREE.Group();g.position.set(p[0],y,p[1]);

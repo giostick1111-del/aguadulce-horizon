@@ -58,6 +58,7 @@ function buildParks(){const vc=new THREE.MeshLambertMaterial({vertexColors:true}
   if(trees.length)instanced(mergeParts([[cylG(.14,.22,2.6,6),0,1.3,0,0,0,0,1,1,1,'#6b4a2f'],[new THREE.IcosahedronGeometry(1.7,1),0,3.5,0,0,0,0,1,.85,1,'#4c7d35'],[new THREE.IcosahedronGeometry(1.1,1),.9,3.1,.4,0,0,0,1,1,1,'#5a8f3d']]),vc,trees);
   if(palms.length)instanced(palmGeo(),new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),palms);
   if(benches.length)instanced(mergeParts([[boxG(1.6,.06,.45),0,.45,0,0,0,0,1,1,1,'#8a5a32'],[boxG(1.6,.4,.05),0,.68,-.2,0,0,0,1,1,1,'#8a5a32'],[boxG(.06,.45,.45),-.7,.22,0,0,0,0,1,1,1,'#333333'],[boxG(.06,.45,.45),.7,.22,0,0,0,0,1,1,1,'#333333']]),vc,benches);
+  GLAMPS.push(...lamps.map(l=>[l[0],l[1],l[2],0,3.75,0]));
   if(lamps.length)instanced(mergeParts([[cylG(.05,.07,3.6,6),0,1.8,0,0,0,0,1,1,1,'#2d3033'],[new THREE.SphereGeometry(.22,10,8),0,3.75,0,0,0,0,1,1,1,'#fff6dc']]),vc,lamps);
   if(false&&bins.length)instanced(mergeParts([[cylG(.22,.2,.8,10),0,.4,0,0,0,0,1,1,1,'#2e5d3a']]),vc,bins);
   if(swings.length)instanced(mergeParts([[boxG(.1,2.2,.1),-1.6,1.1,-.6,0,0,.18,1,1,1,'#d32f2f'],[boxG(.1,2.2,.1),-1.6,1.1,.6,0,0,.18,1,1,1,'#d32f2f'],[boxG(.1,2.2,.1),1.6,1.1,-.6,0,0,-.18,1,1,1,'#d32f2f'],[boxG(.1,2.2,.1),1.6,1.1,.6,0,0,-.18,1,1,1,'#d32f2f'],[boxG(3.4,.1,.1),0,2.15,0,0,0,0,1,1,1,'#1565c0'],[boxG(.5,.05,.2),-.7,.5,0,0,0,0,1,1,1,'#ffd600'],[boxG(.5,.05,.2),.7,.5,0,0,0,0,1,1,1,'#ffd600']]),vc,swings);

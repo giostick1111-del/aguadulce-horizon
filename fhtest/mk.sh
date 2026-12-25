@@ -1,0 +1,1 @@
+cd /home/claude/osm/fh && python3 build.py && cd /tmp/fhtest && sed 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' /home/claude/osm/aguadulce-horizon.html > index.html

@@ -121,7 +121,7 @@ function initScene(){
   camera=new THREE.PerspectiveCamera(62,1,0.45,UHQ?740:HQ?600:480);
   scene.add(new THREE.HemisphereLight(0xe3f0ff,0x9a8466,0.6));
   sun=new THREE.DirectionalLight(0xffe8c8,1.32);sun.position.set(-160,240,140);scene.add(sun);sun.target.userData.dyn=1;scene.add(sun.target);
-  if(HQ){sun.castShadow=true;sun.shadow.mapSize.set(UHQ?2048:1024,UHQ?2048:1024);const c=sun.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=10;c.far=700;c.updateProjectionMatrix();sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.09}
+  if(HQ){sun.castShadow=true;sun.shadow.mapSize.set(...(k=>[k,k])(UHQ?Math.min(4096,renderer.capabilities.maxTextureSize):1024));const c=sun.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=10;c.far=700;c.updateProjectionMatrix();sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.09}
   // sol visible
   const sc=cvs(128,128),sg=sc.getContext('2d'),q=sg.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,240,1)');q.addColorStop(.15,'rgba(255,250,220,.95)');q.addColorStop(.4,'rgba(255,230,170,.25)');q.addColorStop(1,'rgba(255,220,150,0)');sg.fillStyle=q;sg.fillRect(0,0,128,128);
   const sunS=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),fog:false,depthWrite:false,blending:THREE.AdditiveBlending}));sunS.scale.set(140,140,1);skyMesh.add(sunS);sunS.position.set(-160,240,140).normalize().multiplyScalar(HQ?600:430);
@@ -133,9 +133,9 @@ function buildGround(){
   const gt=paintGround();const n=TG.nx,m=TG.nz;
   const det=tileTex(256,256,(q,w,h)=>{q.fillStyle='#808080';q.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=100+Math.random()*80|0;q.fillStyle=`rgb(${v},${v},${v})`;q.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2.5,1+Math.random()*2.5)}});
   const mat=new THREE.MeshLambertMaterial({map:gt});mat.onBeforeCompile=sh=>{sh.uniforms.tDet={value:det};
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSlp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSlp=1.0-normal.y;');
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSlp;varying float vGy;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSlp=1.0-normal.y;vGy=position.y;');
     // en laderas y taludes empinados el dibujo del mapa (calles, aceras) se estira en vertical: ahí se pinta tierra/roca
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tDet;\nvarying float vSlp;').replace('#include <map_fragment>',`#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.40,0.33,0.24),0.3*smoothstep(0.12,0.3,vSlp));\n diffuseColor.rgb*=0.8+0.4*texture2D(tDet,vUv*vec2(${(WM/5).toFixed(1)},${(HM/5).toFixed(1)})).r;`)};
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tDet;\nvarying float vSlp;varying float vGy;').replace('#include <map_fragment>',`#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.40,0.33,0.24),0.3*smoothstep(0.12,0.3,vSlp));\n {vec2 gw=vUv*vec2(${WM.toFixed(1)},${HM.toFixed(1)});float d1=texture2D(tDet,gw/1.7).r,d2=texture2D(tDet,gw.yx/23.0).r,d3=texture2D(tDet,gw/97.0+.3).r;float k=(d1-.5)*.55+(d2-.5)*.8+(d3-.5)*.7;diffuseColor.rgb*=1.0+k*(1.0+smoothstep(.05,.3,vSlp));float sa=smoothstep(1.25,.45,vGy)*(1.0-smoothstep(.12,.3,vSlp));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.53,.35)*(1.0+k*.5)*mix(.55,1.0,smoothstep(.02,.45,vGy)),sa);float gg=(1.0-sa)*smoothstep(.0,.05,diffuseColor.g-max(diffuseColor.r,diffuseColor.b));diffuseColor.rgb*=mix(vec3(1.0),vec3(.82,1.02,.72),gg);}\n diffuseColor.rgb*=0.8+0.4*texture2D(tDet,vUv*vec2(${(WM/5).toFixed(1)},${(HM/5).toFixed(1)})).r;`)};
   // terreno en baldosas para que solo se dibuje lo que se ve
   const TS=40;for(let tj=0;tj<m-1;tj+=TS)for(let ti=0;ti<n-1;ti+=TS){const w=Math.min(TS,n-1-ti)+1,h=Math.min(TS,m-1-tj)+1,P=new Float32Array(w*h*3),U=new Float32Array(w*h*2);
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const gi=ti+i,gj=tj+j,k=j*w+i,x=Math.min(gi*GS,WM),z=Math.min(gj*GS,HM);P[k*3]=x;P[k*3+1]=TG.h[gj*n+gi];P[k*3+2]=z;U[k*2]=x/WM;U[k*2+1]=1-z/HM}
@@ -344,7 +344,7 @@ function buildRoads(){
     while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);
     console.log('env aceras',wkN,'esquinas',nj,'partidas',nsub,'ensanchadas',nwid,JSON.stringify(WIDP),'sueltas',wkDrop,'muros',mur)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
-  rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);ASPHE=asph;rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
+  rbMesh(asph,viceRoad(roadMat({map:TX.asph}),1),.05,3);ASPHE=asph;rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);
   if(curbs.i.length)chunkMesh(curbs.p,null,curbs.i,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}),0);
   if(TALUD.i.length)chunkMesh(TALUD.p,null,TALUD.i,new THREE.MeshLambertMaterial({color:0xa89a7c,side:THREE.DoubleSide}),0);
@@ -573,6 +573,8 @@ function buildSigns(){let n=0,miss=0;for(const p of (window.AG_POI||[])){const k
 const GENTEX={},GENI={};
 
 /* ============ VEGETACIÓN, FAROLAS, PUERTO ============ */
+/* farolas de mapillary, parques y puerto: [x,y,z,giro,altura,brazo] para encenderlas de noche */
+const GLAMPS=[];
 function buildDecor(){
   const vc=new THREE.MeshLambertMaterial({vertexColors:true}),vcd=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const lamps=[];window.__lampsArr=lamps;const palms=(window.__islandPalms||[]).slice(),trees=[],umb=[],umbC=[],loung=[],bins=[],boats=[],boatC=[];let side=1;
@@ -580,6 +582,7 @@ function buildDecor(){
     for(let i=0;i<P.length-2;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3],L=Math.hypot(bx-ax,bz-az);if(L<.5)continue;const dx=(bx-ax)/L,dz=(bz-az)/L,nx=-dz,nz=dx;
       const step=cls===6?11:cls<=4?27:cls===9?7:0;if(!step)continue;let t=carry;for(;t<L;t+=step){side=-side;
         if(cls>=1&&cls<=4){const o=hw+1.6,x=ax+dx*t+nx*o*side,z=az+dz*t+nz*o*side;if(!blockedAt(x,z,.4))lamps.push([x,H(x,z)+.15,z,Math.atan2(-nx*side,-nz*side)]);
+          if(cls<=2){const x3=ax+dx*(t+13)+nx*o*side,z3=az+dz*(t+13)+nz*o*side;if(!blockedAt(x3,z3,.9)&&!isSea(x3,z3)&&roadFree(x3,z3,.7))palms.push([x3,H(x3,z3)+.1,z3,Math.random()*TAU,.85+Math.random()*.45])}
           if(Math.random()<.15){const x2=ax+dx*(t+6)-nx*o*side,z2=az+dz*(t+6)-nz*o*side;if(!blockedAt(x2,z2,.6))bins.push([x2,H(x2,z2)+.15,z2,Math.atan2(dx,dz)])}}
         else if(cls===6){for(const s of [-1,1]){const o=hw-1.2,x=ax+dx*t+nx*o*s,z=az+dz*t+nz*o*s;if(!blockedAt(x,z,.4)&&!isSea(x,z))palms.push([x,H(x,z),z,Math.random()*TAU,.85+Math.random()*.35])}
           if(Math.random()<.5){const o=Math.max(.6,hw-.45),x=ax+dx*(t+5)+nx*o*side,z=az+dz*(t+5)+nz*o*side;if(!blockedAt(x,z,.3)&&!isSea(x,z))lamps.push([x,H(x,z),z,Math.atan2(-nx*side,-nz*side)])}}
@@ -599,7 +602,7 @@ function buildDecor(){
   const trunk=new THREE.CylinderGeometry(.15,.24,7,6,4);trunk.translate(0,3.5,0);const tp=trunk.attributes.position;for(let i=0;i<tp.count;i++){const y=tp.getY(i);tp.setX(i,tp.getX(i)+.012*y*y)}trunk.computeVertexNormals();
   const fr=[[trunk,0,0,0,0,0,0,1,1,1,'#8a6a48']];for(let i=0;i<9;i++){const f=new THREE.BoxGeometry(.55,.03,2.6);f.translate(0,0,1.3);fr.push([f,.59,6.95,0,.35+Math.random()*.35,i*TAU/9+Math.random()*.3,0,1,1,1,i%2?'#3f7a2a':'#4d8a32'])}
   palms.push(...MEDPALMS);instanced(palmGeo(),vcd,palms);
-  instanced(mergeParts([[cylG(.12,.2,2.4,6),0,1.2,0,0,0,0,1,1,1,'#6b4a2f'],[new THREE.IcosahedronGeometry(1.5,0),0,3.1,0,0,0,0,1,.85,1,'#4f7f37'],[new THREE.IcosahedronGeometry(1.05,0),.8,2.75,.35,0,0,0,1,1,1,'#5d8f3e'],[new THREE.IcosahedronGeometry(1.0,0),-.7,2.85,-.4,0,0,0,1,1,1,'#46732f']]),vc,trees);
+  instanced(treeGeo(),vc,trees);
   instanced(mergeParts([[cylG(.03,.03,2.4,6),0,1.2,0,0,0,0,1,1,1,'#dddddd'],[new THREE.ConeGeometry(1.35,.45,10,1,true),0,2.38,0,0,0,0,1,1,1,'#ffffff']]),vcd,umb,umbC);
   instanced(mergeParts([[boxG(.62,.08,1.9),0,.32,0,0,0,0,1,1,1,'#f4f4f4'],[boxG(.62,.08,.7),0,.52,-.75,-.6,0,0,1,1,1,'#f4f4f4']]),vc,loung);
   // papeleras suprimidas
@@ -608,6 +611,11 @@ function buildDecor(){
   const hg=new THREE.ExtrudeGeometry(hull,{depth:1.1,bevelEnabled:false});hg.rotateX(Math.PI/2);hg.translate(0,.8,0);
   instanced(mergeParts([[hg,0,0,0,0,Math.PI,0,1,1,1,'#ffffff'],[boxG(1.6,.7,2.2),0,1.1,.4,0,0,0,1,1,1,'#e9eef0'],[boxG(1.5,.25,1.6),0,1.55,.5,0,0,0,1,1,1,'#2b3a4a'],[cylG(.05,.06,9,5),0,5,-.3,0,0,0,1,1,1,'#cfcfcf']]),vc,boats,boatC);
 }
+/* árbol: tronco ramificado y copa de varias masas irregulares, más claras arriba y oscuras por debajo */
+function treeGeo(){const R=lcg(77),P=[[cylG(.11,.19,2.3,7),0,1.15,0,0,0,0,1,1,1,'#6b4a2f'],[cylG(.05,.09,1.3,5),.35,2.5,.1,0,0,-.55,1,1,1,'#6b4a2f'],[cylG(.05,.09,1.3,5),-.33,2.55,-.12,0,0,.5,1,1,1,'#6b4a2f']];
+  const cl=(x,y,z,r)=>{const g=new THREE.IcosahedronGeometry(r,HQ?2:1).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),k=1+.17*Math.sin(a*7+x*9)*Math.cos(c*8+z*5)+.11*Math.sin(b*13+a*9);p.setXYZ(i,a*k,b*k*.84,c*k);const l=Math.hypot(a,b,c)||1;n.setXYZ(i,a/l,b/l*.8+.25,c/l)}g.deleteAttribute('uv');P.push([g,x,y,z,0,0,0,1,1,1,['#4c7a34','#58883b','#416c2e','#64933f'][Math.floor(R()*4)]])};
+  cl(0,3.35,0,1.25);for(let i=0;i<5;i++){const a=i/5*TAU+R()*.5;cl(Math.cos(a)*.95,2.85+R()*.5,Math.sin(a)*.95,.72+R()*.25)}
+  const g=mergeParts(P),p=g.attributes.position,c=g.attributes.color;for(let i=0;i<p.count;i++)if(p.getY(i)>2.2){const k=clamp(.55+(p.getY(i)-2.2)*.28,.5,1.18);c.setXYZ(i,c.getX(i)*k,c.getY(i)*k,c.getZ(i)*k*.95)}return g}
 /* ============ MEDIANAS: isla central elevada con bordillo entre los dos sentidos de las avenidas ============ */
 function buildMedians(){const OW=ROADPATHS.map((r,i)=>Object.assign(r,{idx:i})).filter(r=>r.ow&&r.cls>=1&&r.cls<=3&&!r.rb&&!r.st);if(!OW.length)return 0;
   const grid=new Map(),GC2=30;for(const r of OW){const P=r.P;for(let i=0;i<P.length-2;i+=2){const k=Math.floor(P[i+1]/GC2)*1000+Math.floor(P[i]/GC2);(grid.get(k)||grid.set(k,[]).get(k)).push([r,i])}}

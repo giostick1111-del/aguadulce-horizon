@@ -51,6 +51,7 @@ function buildMapillary(){const D=WD.mly;if(!D)return 0;
   const tg=mergeParts([[cylG(.07,.07,3,8),0,1.5,0,0,0,0,1,1,1,'#3a3d40'],[boxG(.32,.95,.26),0,3.25,0,0,0,0,1,1,1,'#1d1f21'],[boxG(.4,1.05,.04),0,3.25,-.14,0,0,0,1,1,1,'#2a2c2e']]);
   instanced(tg,vc,tl);for(const [mat,y] of [[TLM.r,3.55],[TLM.a,3.25],[TLM.g,2.95]])instanced(new THREE.CircleGeometry(.1,10).translate(0,y,.135),mat,tl);
   // farolas modernas (las reales que faltaban)
+  GLAMPS.push(...lamps.map(l=>[l[0],l[1],l[2],l[3],7.72,1.3]));
   instanced(mergeParts([[cylG(.07,.11,8,8),0,4,0,0,0,0,1,1,1,'#6f7579'],[boxG(.08,.08,1.4),0,7.9,.65,0,0,0,1,1,1,'#6f7579'],[boxG(.32,.12,.6),0,7.85,1.3,0,0,0,1,1,1,'#55595c'],[boxG(.28,.03,.5),0,7.78,1.3,0,0,0,1,1,1,'#fff6d8']]),vc,lamps);
   // papeleras suprimidas
   instanced(mergeParts([[boxG(1.6,.05,.42),0,.45,0,0,0,0,1,1,1,'#8a5a32'],[boxG(1.6,.36,.05),0,.68,-.2,-.15,0,0,1,1,1,'#8a5a32'],[boxG(.06,.45,.45),.7,.22,0,0,0,0,1,1,1,'#2b2b2b'],[boxG(.06,.45,.45),-.7,.22,0,0,0,0,1,1,1,'#2b2b2b']]),vc,benches);

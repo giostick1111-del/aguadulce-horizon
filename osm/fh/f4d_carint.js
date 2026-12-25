@@ -115,7 +115,7 @@ function carDetail(g,T,G,ti,ci,mt){const lift=T.lift||0,W=T.W,gl=T.glass.map(p=>
   if(X.length)g.add(new THREE.Mesh(linVC(mergeParts(X)),stdMat('extVC',{vertexColors:true,roughness:.5,metalness:.2})));
   if(C.length)g.add(new THREE.Mesh(linVC(mergeParts(C)),stdMat('chrVC',{vertexColors:true,roughness:.15,metalness:1})));
   // matrículas españolas (número propio por coche)
-  const pm=plateTex(plateNum(ti*1000+ci*37+(g.id||0)));for(const [z,y,r] of [[fz+.028,.47+lift,0],[rz-.024,.5+lift,Math.PI]]){const p=new THREE.Mesh(hcG('plateG',()=>new THREE.PlaneGeometry(.52,.112)),pm);p.position.set(0,y,z);p.rotation.y=r;g.add(p)}
+  const pm=plateTex(plateNum(ti*1000+ci*37+(g.id||0)));for(const [h,f] of [[G.D.pf,1],[G.D.pr,-1]]){if(!h)continue;const p=new THREE.Mesh(hcG('plateG',()=>new THREE.PlaneGeometry(.52,.112)),pm);p.position.copy(h[0]).addScaledVector(h[1],.022);p.rotation.order='YXZ';p.rotation.set(-Math.asin(clamp(h[1].y,-.6,.6)),f>0?0:Math.PI,0);g.add(p)}
   // retrovisor interior: espejo de verdad en el coche del jugador (textura en directo), plateado en los demás
   const mir=new THREE.Mesh(hcG('mirP',()=>new THREE.PlaneGeometry(.23,.05)),stdMat('mirI',{color:0x9fb6c8,metalness:1,roughness:.08}));mir.position.set(0,mirY,mirZ-.003);mir.rotation.set(.1,Math.PI,0);g.add(mir);
   return{sw,col,cl,clCv,clT,sc,scM,drv,lm,arms,mir,mirPos:new THREE.Vector3(0,mirY,mirZ-.05),eye:new THREE.Vector3(dx,eyeY,eyeZ),swZ}}

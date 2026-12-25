@@ -23,5 +23,5 @@ Objetivo: arreglar los fallos de `bots/cola.json`, comprobar que nada se rompe y
    - Pasa los ids arreglados (y sus `reporte`) a `bots/procesados.json` y quítalos de `bots/cola.json`.
    - Entrada en `bots/HISTORIAL.md`: qué fallos, causa, cómo se arregló, resultado de pruebas, rendimiento.
    - `git add -A && git commit -m "Mecánico: <resumen>" && git push`.
-5. Nunca: cambiar la iluminación, volver a poner lo prohibido en PREFERENCIAS.md, borrar datos de jugadores,
+5. Nunca: cambiar los ambientes de `f19_look.js` (salvo que el fallo de la cola sea de ahí), volver a poner lo prohibido en PREFERENCIAS.md, borrar datos de jugadores,
    tocar `.github`, reescribir el historial de git ni hacer `push --force`.

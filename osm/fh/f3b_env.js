@@ -123,7 +123,7 @@ function buildStreetLife(){
       ends.push([ax,az,bx,bz,lo-.4,Math.min(up+.35,y0+4),dx,dz])}}
 
   // coches
-  if(cars.length)instanced(parkedCarGeo(),new THREE.MeshStandardMaterial({vertexColors:true,metalness:.35,roughness:.42,envMap:scene.environment||null}),cars,carC);
+  if(cars.length)instanced(parkedCarGeo(),new THREE.MeshStandardMaterial({vertexColors:true,metalness:.35,roughness:.42,envMap:envMap||null}),cars,carC);
   // tapias
   const W=SGB(),T=SGB(),Bal=SGB(),wc=new THREE.Color(),cap=new THREE.Color('#e3dccd'),iron=new THREE.Color('#ffffff'),hedgeC=['#3f6b2e','#4d7a34','#36602a'],BUG=['#c2185b','#d81b60','#ad1457','#e91e63','#f06292','#ffffff','#ff7043'];
   for(const run of walls){const pts=run.pts;wc.set(['#fbfaf6','#f6f1e6','#f2e8d6','#fdfdfb'][run.style]);const hBase=run.style===3?1.7:1.05;

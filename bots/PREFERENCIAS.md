@@ -11,7 +11,9 @@ Estas decisiones las tomó el dueño a lo largo del desarrollo. Ningún arreglo 
 ## Aspecto que el dueño NO quiere (ya se quitó; no volver a ponerlo)
 - Túneles (se quitaron; las antiguas trincheras de túnel son `r.wasT`).
 - El puente de Carlos III junto a (2510,2245) que quedaba "raro".
-- Iluminación/sombras "estilo GTA", bloom y materiales PBR: se volvió al `initScene` antiguo (niebla, sombras PCFSoft 2048, exposición 1.15). No cambiar la iluminación.
+- (CAMBIADO el 25-12-2026 a petición expresa del dueño: «mejórame el juego gráficamente, hazlo estilo GTA VI».) El aspecto por defecto es ahora el ambiente
+  ATARDECER de `f19_look.js` (cielo, bruma, mar, reflejos, posproceso), con DÍA, NOCHE y CLÁSICO en Ajustes. No lo quitéis ni lo suavicéis.
+  El ambiente CLÁSICO debe seguir viéndose como siempre (`initScene`: niebla lineal, exposición 1.15, sin posproceso).
 - Papeleras y toldos (eliminados en calles, parques y fachadas).
 - Figuras rosas.
 - Parpadeos (z-fighting) en casas y bloques: cualquier arreglo debe evitarlos.
