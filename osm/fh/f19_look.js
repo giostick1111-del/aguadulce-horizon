@@ -12,7 +12,7 @@ const LOOKS={
     sea:[.02,.22,.36],shal:[.16,.66,.68],foam:[1,1,1],env:1,night:0,wet:.12,bloom:.32,rays:.18,sat:1.16,shT:[.95,.99,1.06],hiT:[1.03,1.01,.96]},
   noche:{n:'🌃 NOCHE',sd:[-.55,.62,.42],sun:0x8fa8ff,si:.26,hs:0x5a62b0,hg:0x4a3350,hi:.25,exp:1.12,fog:[.17,.12,.25],fsun:[.22,.18,.34],near:150,far:735,aer:.0009,
     zen:[.025,.03,.09],mid:[.08,.06,.18],hor:[.36,.17,.34],anti:[.30,.15,.32],cl:[.30,.20,.36],cd:[.07,.06,.14],cov:.42,ms:[.06,.05,.12],disc:.35,
-    sea:[.01,.03,.08],shal:[.03,.10,.16],foam:[.45,.42,.60],env:.6,night:1,wet:.62,bloom:1.05,rays:0,sat:1.15,shT:[.94,.93,1.12],hiT:[1.03,1,1]},
+    sea:[.01,.03,.08],shal:[.03,.10,.16],foam:[.45,.42,.60],env:2.2,night:1,wet:.62,bloom:1.05,rays:0,sat:1.15,shT:[.94,.93,1.12],hiT:[1.03,1,1]},
   clasico:{n:'CLÁSICO',classic:true}};
 /* uniformes compartidos por TODOS los materiales: objetos planos (three.js clona vectores y texturas, pero estos los pasa por referencia) */
 const UV={sun:{value:{x:0,y:1,z:0}},sunC:{value:{x:1,y:1,z:1}},p:{value:{x:0,y:0,z:0,w:0}},hl:{value:{x:0,y:-999,z:0,w:0}},hd:{value:{x:0,y:0,z:1}}};
@@ -87,9 +87,8 @@ function bakeSky(L){const W=UHQ?4096:HQ?2048:1024;if(!LK.sky){LK.sky=new THREE.W
     LK.bk=fsQuad(SKYFS,{sun:{value:new THREE.Vector3()},fogC:{value:null},sunC:{value:null},zen:{value:null},midC:{value:null},hor:{value:null},anti:{value:null},cl:{value:null},cd:{value:null},ms:{value:null},cov:{value:.5},night:{value:0},disc:{value:1}})}
   const u=LK.bk.u;u.sun.value.copy(_c3(L.sd)).normalize();for(const [a,b] of [['fogC','fog'],['sunC','fsun'],['zen','zen'],['midC','mid'],['hor','hor'],['anti','anti'],['cl','cl'],['cd','cd'],['ms','ms']])u[a].value=_c3(L[b]);u.cov.value=L.cov;u.night.value=L.night;u.disc.value=L.disc;LK.bk.draw(LK.sky);LK.uSky.value=LK.sky.texture}
 /* mapa de entorno: el mismo cielo más un foco intenso donde está el sol (brillos en pintura y cromados) */
-function bakeEnv(L){const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{t:LK.uSky,sun:{value:_c3(L.sd).normalize()},c:{value:_c3(L.fsun)},k:{value:L.env},n:{value:L.night}},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+function bakeEnv(L){const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,blending:THREE.NoBlending,uniforms:{t:LK.uSky,sun:{value:_c3(L.sd).normalize()},c:{value:_c3(L.fsun)},k:{value:L.env},n:{value:L.night}},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:`uniform sampler2D t;uniform vec3 sun,c;uniform float k,n;varying vec3 d;${VSKYF}
-#include <encodings_pars_fragment>
 void main(){vec3 q=normalize(d);vec3 s=pow(vSkyAt(t,q),vec3(2.2))*(.62-n*.12)*k;s=mix(vec3(dot(s,vec3(.3,.59,.11))),s,.42);float a=max(dot(q,sun),0.0);s+=c*c*(pow(a,220.0)*9.0+pow(a,24.0)*.5)*(1.0-n*.9);
  if(q.y<0.0)s=mix(s*.6,vec3(.10,.09,.10)*(1.0-n*.8),smoothstep(0.0,-.25,q.y));gl_FragColor=linearToOutputTexel(vec4(s,1.0));}`,toneMapped:false});
   es.add(new THREE.Mesh(new THREE.SphereGeometry(50,48,24),m));const o=renderer.toneMapping;renderer.toneMapping=THREE.NoToneMapping;const t=pm.fromScene(es,.004).texture;renderer.toneMapping=o;pm.dispose();return t}

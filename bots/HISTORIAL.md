@@ -702,3 +702,4 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - «Mejórame el juego gráficamente, hazlo estilo GTA VI». Nuevo `f19_look.js`: ambientes ATARDECER (por defecto), DÍA, NOCHE y CLÁSICO en Ajustes → Ambiente; cielo, bruma, mar, reflejos, farolas (`GLAMPS`) y, solo en PC con calidad alta, posproceso.
 - Carrocerías nuevas en `f4b_carmodel.js` (pasos de rueda, faros, parrillas y matrículas pegadas a la chapa con `G.D`), más detalle en suelo y árboles, arena en la orilla.
 - Pruebas: paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil `ok []`; fútbol 11/7/5 en juego; perf2 (nr) 431 calls / 588 979 tris (antes 441 / 563 255).
+- Corregido `bakeEnv`: el shader no compilaba (función duplicada) y los reflejos salían de un color plano; ahora la pintura refleja el cielo de cada ambiente.
