@@ -54,7 +54,7 @@
     "x": 4660,
     "z": 1633,
     "cam": null,
-    "detalle": "Calle sin nombre (cls 3, camino en curvas junto a la Autovía, costa este): pegado a la calzada sube un muro de terreno casi vertical y una franja gris de acera trepa por la ladera. El terreno físico pasa de 14,6 a 25,0 m en 10 m (perfil cada 5 m desde -20 m: 16.6,15.8,15.2,15.0,14.8,14.7,14.6,18.3,25.0). Distinto del 20261124-1 (a 230 m).",
+    "detalle": "Calle sin nombre (cls 3, camino en curvas junto a la Autovía, costa este): pegado a la calzada sube un muro de terreno casi vertical y una franja gris de acera trepa por la ladera. El terreno físico pasa de 14,6 a 25,0 m en 10 m (perfil cada 5 m desde -20 m: 16.6,15.8,15.2,15.0,14.8,14.7,14.6,18.3,25.0). Distinto del 20261124-1 (a 230 m). | 2026-12-25 Mecánico: reproducido. La ladera es real (MDT05: 14→39 m en ~25 m); el suavizado general del terreno (3 pasadas 3×3 en buildTerrainGrid) sube el pie del cerro hasta 9 m sobre el MDT en (4650,1620) y la senda peatonal cls 7 (Calle Soledad, tramo de 36 m entre (4639,1583) y (4650,1617)) trepa por él. Probé pegar el perfil de las sendas cls 7 a ±1 m del MDT: el terreno baja solo 1-2 m y el aspecto casi no cambia; descartado. Sin arreglar (tocar el suavizado general afecta a todo el mapa).",
     "reporte": null,
     "prioridad": 2
   },
@@ -199,24 +199,13 @@
     "prioridad": 3
   },
   {
-    "id": "20261222-3",
-    "origen": "visual",
-    "tipo": "acera_irregular",
-    "x": 3436,
-    "z": 1528,
-    "cam": null,
-    "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada). | 2026-12-22 Mecánico: reproducido (acera en rampa junto a la fachada y mancha de tierra en la esquina norte); sin arreglo este turno. (2026-12-23) A ras de suelo desde Calle Puerto de Guadarrama (3450,1512, bache 1,24 m) se ve junto a la acera izquierda una zanja de tierra oscura bajo el nivel de las baldosas; probablemente el mismo defecto.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261223-1",
     "origen": "visual",
     "tipo": "acera_irregular",
     "x": 3596,
     "z": 1526,
     "cam": null,
-    "detalle": "Calle Puerto de Navacerrada / Calle Lago de San Mauricio (cruce en curva): la acera de la derecha (sentido oeste) es una explanada de baldosas muy ancha que sube en rampa hasta unos bloques blancos sueltos, y encima asoma un montículo de tierra liso de la ladera que tapa el pie de los edificios. Visto en sw9 y a ras de suelo (cámara a 1,6 m 10 m antes del cruce). Parece la rejilla del terreno y la acera estirada, no una plaza real.",
+    "detalle": "Calle Puerto de Navacerrada / Calle Lago de San Mauricio (cruce en curva): la acera de la derecha (sentido oeste) es una explanada de baldosas muy ancha que sube en rampa hasta unos bloques blancos sueltos, y encima asoma un montículo de tierra liso de la ladera que tapa el pie de los edificios. Visto en sw9 y a ras de suelo (cámara a 1,6 m 10 m antes del cruce). Parece la rejilla del terreno y la acera estirada, no una plaza real. | 2026-12-25 Mecánico: con el arreglo de esquinas de 20261222-3 (esquinas partidas para seguir el terreno) la explanada de esta esquina ya no flota sobre la ladera, pero sigue siendo muy ancha y se ve la ladera detrás; falta reverificar con la vista sw9 de la semilla 357.",
     "reporte": null,
     "prioridad": 3
   }

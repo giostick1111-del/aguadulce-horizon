@@ -306,7 +306,17 @@ function buildRoads(){
         const L=Math.hypot(ex-j.x,ez-j.z);if(L<.5)continue;j.A.push({ax:(ex-j.x)/L,az:(ez-j.z)/L,hw,L:La,rb:r[4]===2,ang:Math.atan2(ez-j.z,ex-j.x)})}}}
     const onRd=(x,z)=>{for(const rp of roadsNear(x,z)){if(rp.cls>7||rp.st)continue;if(distToRoad(rp,x,z)<rp.hw+.2)return true}return false};
     const wOut=(x,z,nx,nz)=>{for(let t=.6;t<=7;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return Math.max(1.2,t-.35);if(t>=1.2&&onRd(X,Z))return Math.max(1.2,t-.5)}for(let t=7.4;t<=FW;t+=.4){const X=x+nx*t,Z=z+nz*t;if(inB(X,Z))return t-.35;if(onRd(X,Z)||inPk(X,Z))break}return 3};
-    let nj=0;const tri=(ax,az,bx,bz,cx,cz)=>{const b=walk.p.length/3;walk.p.push(ax,0,az,bx,0,bz,cx,0,cz);walk.u.push(ax/2,az/2,bx/2,bz/2,cx/2,cz/2);walk.i.push(b,b+1,b+2)};
+    let nj=0,nsub=0,nwid=0;const WIDP=[];const tri0=(ax,az,bx,bz,cx,cz)=>{const b=walk.p.length/3;walk.p.push(ax,0,az,bx,0,bz,cx,0,cz);walk.u.push(ax/2,az/2,bx/2,bz/2,cx/2,cz/2);walk.i.push(b,b+1,b+2)};
+    /* las esquinas son triángulos grandes (del centro del cruce hasta 8-15 m) y sus vértices van a la altura del terreno; en una ladera el
+       terreno entre los vértices queda por encima del plano del triángulo y asomaba como una mancha de tierra sobre las baldosas (Calle
+       Puerto del Escudo / Puerto de Navacerrada, 3440,1516). Ahora se parte el lado más largo mientras el terreno en el centro o en mitad
+       de algún lado sube más de 6 cm sobre el plano o baja más de 30 cm (acera «en rampa» flotando sobre la ladera; como mucho 8 niveles; los tramos llanos siguen siendo un solo triángulo) */
+    const tri=(ax,az,bx,bz,cx,cz,dp=0)=>{if(dp<8){const ha=H(ax,az),hb=H(bx,bz),hc=H(cx,cz);const ex=(x,z,y)=>H(x,z)-y;
+        const E=[ex((ax+bx)/2,(az+bz)/2,(ha+hb)/2),ex((bx+cx)/2,(bz+cz)/2,(hb+hc)/2),ex((cx+ax)/2,(cz+az)/2,(hc+ha)/2),ex((ax+bx+cx)/3,(az+bz+cz)/3,(ha+hb+hc)/3)];const e=Math.max(...E),f=Math.min(...E);
+        if(e>.06||f<-.3){const lab=Math.hypot(bx-ax,bz-az),lbc=Math.hypot(cx-bx,cz-bz),lca=Math.hypot(ax-cx,az-cz),lm=Math.max(lab,lbc,lca);
+          if(lm>.8){if(!dp)nsub++;if(lm===lab){const mx=(ax+bx)/2,mz=(az+bz)/2;tri(ax,az,mx,mz,cx,cz,dp+1);tri(mx,mz,bx,bz,cx,cz,dp+1)}
+            else if(lm===lbc){const mx=(bx+cx)/2,mz=(bz+cz)/2;tri(ax,az,bx,bz,mx,mz,dp+1);tri(ax,az,mx,mz,cx,cz,dp+1)}
+            else{const mx=(cx+ax)/2,mz=(cz+az)/2;tri(ax,az,bx,bz,mx,mz,dp+1);tri(mx,mz,bx,bz,cx,cz,dp+1)}return}}}tri0(ax,az,bx,bz,cx,cz)};
     for(const j of J.values()){if(j.n<2||!urban(j.x,j.z)||j.A.length<2)continue;const A=j.A.sort((p,q)=>p.ang-q.ang);nj++;
       for(let k=0;k<A.length;k++){const a=A[k],b=A[(k+1)%A.length];let th=b.ang-a.ang;if(k===A.length-1)th+=TAU;if(th<.05||(a.rb&&b.rb))continue;/* glorietas: entre dos tramos del anillo está la isleta central, no se pavimenta */
         const nax=-a.az,naz=a.ax,nbx=b.az,nbz=-b.ax;// normales hacia el hueco entre los dos brazos
@@ -319,7 +329,12 @@ function buildRoads(){
             if(Math.hypot(cx-j.x,cz-j.z)<1.6*Math.max(ra,rb)&&!inB(cx,cz))pts=[[oax,oaz],[cx,cz],[obx,obz]]}}
         if(!pts&&th<=Math.PI)pts=[[oax,oaz],[obx,obz]];// ángulo abierto (casi recto de lado a lado): borde exterior en línea recta
         if(!pts){// ángulo de más de 180°: los bordes exteriores se prolongan hasta el centro y se unen con un arco de radio semianchura+acera
-          const qa=a.hw+wa,qb=b.hw+wb;pts=[[oax,oaz],[j.x+nax*qa,j.z+naz*qa]];const a0=a.ang+Math.PI/2;let a1=b.ang-Math.PI/2;while(a1<a0)a1+=TAU;const ns=Math.max(1,Math.ceil((a1-a0)/.4));
+          /* el ancho exterior se mide también en el centro del cruce: en un cruce en T casi recto, si al final de un brazo hay otra calle o
+             una fachada cerca (ancho 1,2 m) y en el centro no, el arco bajaba de golpe al ancho estrecho y quedaba una ranura de tierra entre
+             esta esquina y la acera de enfrente (Calle Puerto de Navacerrada frente a Puerto del Escudo, 3440,1516). Solo en cruces casi rectos (hasta 20° más de 180°; en las curvas abiertas
+             se ensanchaba la explanada) y nunca más que el ancho mayor de los dos brazos */
+          const wm=th<Math.PI+.35?Math.max(wa,wb):0,wa0=Math.min(wm,Math.max(wa,wOut(j.x+nax*a.hw,j.z+naz*a.hw,nax,naz))),wb0=Math.min(wm,Math.max(wb,wOut(j.x+nbx*b.hw,j.z+nbz*b.hw,nbx,nbz)));
+          if(wa0>wa+.3||wb0>wb+.3){nwid++;if(nwid<=12)WIDP.push([Math.round(j.x),Math.round(j.z)])}const qa=a.hw+wa0,qb=b.hw+wb0;pts=[[oax,oaz],[j.x+nax*qa,j.z+naz*qa]];const a0=a.ang+Math.PI/2;let a1=b.ang-Math.PI/2;while(a1<a0)a1+=TAU;const ns=Math.max(1,Math.ceil((a1-a0)/.4));
           for(let m=1;m<ns;m++){const f=m/ns,an=a0+(a1-a0)*f,rr=qa+(qb-qa)*f;pts.push([j.x+Math.cos(an)*rr,j.z+Math.sin(an)*rr])}pts.push([j.x+nbx*qb,j.z+nbz*qb],[obx,obz])}
         pts.unshift([pax,paz]);pts.push([pbx,pbz]);// desde el borde de la calzada (el centro queda bajo el asfalto, que se pinta encima)
         for(let m=0;m+1<pts.length;m++)tri(j.x,j.z,pts[m][0],pts[m][1],pts[m+1][0],pts[m+1][1]);
@@ -327,7 +342,7 @@ function buildRoads(){
         for(let m=1;m+2<pts.length;m++){const [x0,z0]=pts[m],[x1,z1]=pts[m+1],L=Math.hypot(x1-x0,z1-z0);if(L<.3)continue;let nx=-(z1-z0)/L,nz=(x1-x0)/L;if(nx*((x0+x1)/2-j.x)+nz*((z0+z1)/2-j.z)<0){nx=-nx;nz=-nz}
           muro(x0,z0,x1,z1,nx,nz,nx,nz,H(x0,z0)+.174,H(x1,z1)+.174,(x,z)=>!onRd(x,z))}}}
     while(walk.yc.length<walk.p.length/3)walk.yc.push(NaN);
-    console.log('env aceras',wkN,'esquinas',nj,'sueltas',wkDrop,'muros',mur)}
+    console.log('env aceras',wkN,'esquinas',nj,'partidas',nsub,'ensanchadas',nwid,JSON.stringify(WIDP),'sueltas',wkDrop,'muros',mur)}
   rbMesh(shoulder,roadMat({color:0x8d8a84}),.03,1);const RP=roadPBR();rbMesh(walk,RP?RP.walk:roadMat({map:TX.walk}),.17,1);rbMesh(prom,RP?RP.prom:roadMat({map:TX.prom}),.06,1);rbMesh(pier,roadMat({map:TX.pier}),.25,1,.65);
   rbMesh(asph,RP?RP.asph:roadMat({map:TX.asph}),.05,3);ASPHE=asph;rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);

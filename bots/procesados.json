@@ -940,5 +940,20 @@
     "fecha": "2026-12-24",
     "causa": "Los invernaderos de OSM (áreas tipo 5, malla de plástico con opacidad 0,85) no se recortaban contra las calles como los edificios del Catastro (roadBldFix). El polígono del invernadero de 200×163 m en (832–1032, 3176–3339) cubría la calle cls 4 (Calle del Plátano), que pasaba por debajo del techo, a 5,6 m: desde la calzada parecía un túnel.",
     "arreglo": "Regla general: en f3_world3d.js los invernaderos de OSM pasan por roadBldFix (se apartan de la calzada +1 m o se parten por ella) y en f1_world.js roadBldFix admite partir de nuevo cada mitad (hasta 6 niveles) solo para estos invernaderos, para los cruzados por varias calles; los edificios del Catastro siguen igual. 3 de 5 invernaderos recortados (13 piezas). A ras de suelo en los dos sentidos y en cenital: la calle queda al aire libre entre las paredes de los invernaderos."
+  },
+  {
+    "id": "20261222-3",
+    "origen": "visual",
+    "tipo": "acera_irregular",
+    "x": 3436,
+    "z": 1528,
+    "cam": null,
+    "detalle": "Calle Puerto del Escudo (junto a Puerto de Navacerrada): la acera de un lado sube en rampa muy por encima de la calzada y bajo la fachada del bloque queda una franja inclinada; en la otra acera asoma una mancha de tierra marrón sobre las baldosas junto a una farola. A 70 m de 20261123-3 pero distinto (acera, no calzada). | 2026-12-22 Mecánico: reproducido (acera en rampa junto a la fachada y mancha de tierra en la esquina norte); sin arreglo este turno. (2026-12-23) A ras de suelo desde Calle Puerto de Guadarrama (3450,1512, bache 1,24 m) se ve junto a la acera izquierda una zanja de tierra oscura bajo el nivel de las baldosas; probablemente el mismo defecto.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "resuelto",
+    "fecha": "2026-12-25",
+    "causa": "Las esquinas de acera de los cruces (f3_world3d.js) son triángulos grandes desde el centro del cruce hasta 8-15 m, con los vértices a la altura del terreno; en la ladera el plano quedaba hasta 1,5 m por encima del suelo (acera «en rampa») o por debajo (asomaba la tierra). Además, en el cruce en T casi recto de Calle Puerto de Navacerrada frente a Puerto del Escudo (3436,1524) el lado de enfrente medía 7 m de ancho en un brazo y 1,2 m en el otro (choca con el cruce de al lado) y el arco bajaba de golpe al ancho estrecho en el centro: quedaba una ranura de tierra de ~3×6 m en (3438–3442, 1513–1519), la «mancha de tierra» sobre las baldosas.",
+    "arreglo": "Dos reglas generales en las esquinas: (1) cada triángulo se parte por el lado más largo mientras el terreno en su centro o a mitad de un lado sube más de 6 cm sobre el plano o baja más de 30 cm (hasta 8 niveles; 1895 esquinas partidas, los tramos llanos siguen igual): la acera junto a la fachada pasa de +1,05/+1,5 m a +0,22/+0,31 m sobre el terreno. (2) En cruces casi rectos (hasta 20° más de 180°) el ancho exterior se mide también en el centro del cruce, sin pasar del ancho mayor de los dos brazos (68 esquinas). En cenital y a ras de suelo desde Puerto del Escudo: desaparece la ranura de tierra; queda solo una cuña pequeña junto a la fachada. Revisadas 4 de las esquinas ensanchadas: sin efectos raros (en dos se tapan cuñas de tierra)."
   }
 ]
