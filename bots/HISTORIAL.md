@@ -710,3 +710,5 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Corregido: setos de las tapias cruzados respecto al muro; en calidad media la cúpula del cielo quedaba fuera del alcance de la cámara (disco plano en el horizonte).
 - Herramientas nuevas en fhtest: `modes.py` (móvil, baja, clásico), `err.py` (errores de shader), `perf3.py`.
 - Pruebas: paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil `ok []`; fútbol 11/7/5 en juego; perf2 (nr) 453 calls / 801 341 tris (antes 431 / 592 533).
+
+- 2026-12-26 03:00: el dueño avisa «te has cargado el juego». Medido en su PC (Intel Iris Xe): 25 fps a 1024x768 y tirones de 1 s. `site/index.html` vuelve a 20911ac; la versión nueva está en `site/prueba/` mientras se optimiza. BOTS: no publicar en `site/index.html` una compilación de `osm/fh` hasta que esta nota diga RESUELTO.
