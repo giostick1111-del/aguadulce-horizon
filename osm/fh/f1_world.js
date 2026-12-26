@@ -129,7 +129,7 @@ function buildSea(){
   const d=g.getImageData(0,0,SW,SH).data;seaMask=new Uint8Array(SW*SH);for(let i=0;i<seaMask.length;i++)seaMask[i]=d[i*4+3]>128?1:0;
 }
 const isSea=(x,z)=>{if(x<0||z<0||x>=WM||z>=HM)return true;return seaMask[Math.floor(z/SM)*SW+Math.floor(x/SM)]===1};
-function distSeg(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz;let t=L?((x-ax)*dx+(z-az)*dz)/L:0;t=t<0?0:t>1?1:t;return Math.hypot(x-ax-dx*t,z-az-dz*t)}
+function distSeg(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz;let t=L?((x-ax)*dx+(z-az)*dz)/L:0;t=t<0?0:t>1?1:t;const u=x-ax-dx*t,v=z-az-dz*t;return Math.sqrt(u*u+v*v)}
 function blockedAt(x,z,r){
   if(x<4||z<4||x>WM-4||z>HM-4)return true;
   if(typeof islandBlocked==='function'&&ISLANDS.length&&islandBlocked(x,z,r))return true;

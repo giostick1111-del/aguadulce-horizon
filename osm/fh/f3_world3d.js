@@ -633,7 +633,7 @@ function buildMedians(){const OW=ROADPATHS.map((r,i)=>Object.assign(r,{idx:i})).
   if(curbs.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(curbs.p,3));g.setIndex(curbs.i);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}));m.receiveShadow=HQ;scene.add(m)}
   MEDPALMS=palms;return n}
 let MEDPALMS=[];
-function distToRoad(r,x,z){const P=r.P;let m=1e9;for(let i=0;i<P.length-2;i+=2){const d=distSeg(x,z,P[i],P[i+1],P[i+2],P[i+3]);if(d<m)m=d}return m}
+function distToRoad(r,x,z){const P=r.P,n=P.length-2;let m=1e18;for(let i=0;i<n;i+=2){const ax=P[i],az=P[i+1],dx=P[i+2]-ax,dz=P[i+3]-az,qx=x-ax,qz=z-az,L=dx*dx+dz*dz;let t=L?(qx*dx+qz*dz)/L:0;t=t<0?0:t>1?1:t;const u=qx-dx*t,v=qz-dz*t,d=u*u+v*v;if(d<m)m=d}return Math.sqrt(m)}
 /* índice espacial de calles: incremental. Antes se creaba una sola vez en la primera llamada (en mitad de buildRoads, con solo 7 calles
    cargadas) y todas las comprobaciones «¿pisa otra calzada?» (aceras, pasos de cebra, isletas) veían el mapa casi vacío */
 let _RN=null,_RNn=0;function roadsNear(x,z){if(!_RN)_RN=new Map();if(_RNn<ROADPATHS.length){for(;_RNn<ROADPATHS.length;_RNn++){const rp=ROADPATHS[_RNn];if(rp.cls>5)continue;const P=rp.P,seen=new Set();for(let i=0;i<P.length;i+=2){const k=Math.floor(P[i+1]/40)*1000+Math.floor(P[i]/40);if(seen.has(k))continue;seen.add(k);(_RN.get(k)||_RN.set(k,[]).get(k)).push(rp)}}}
