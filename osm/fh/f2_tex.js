@@ -100,10 +100,16 @@ function instanced(geo,mat,list,colors,depth){if(!list.length)return null;if(col
   const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s=new THREE.Vector3();
   for(const c of cells.values()){const im=new THREE.InstancedMesh(geo,mat,c.l.length);
     c.l.forEach((t,i)=>{q.setFromEuler(e.set(t[7]||0,t[3]||0,0,'YXZ'));s.set(t[4]||1,t[5]||t[4]||1,t[6]||t[4]||1);m.compose(v.set(t[0],t[1],t[2]),q,s);im.setMatrixAt(i,m);if(colors)im.setColorAt(i,c.c[i])});
-    im.frustumCulled=false;if(depth)im.customDepthMaterial=depth;if(HQ){im.castShadow=true;im.receiveShadow=true}scene.add(im);DECO.push({im,x:c.x,z:c.z,y:0})}
+    im.frustumCulled=false;if(depth)im.customDepthMaterial=depth;if(HQ){im.castShadow=true;im.receiveShadow=true}scene.add(im);DECO.push({im,x:c.x,z:c.z,y:0,cs:im.castShadow})}
   return true}
+/* piezas pequeñas de los coches (botones, tornillería, molduras) que a esa distancia ocupan menos de unos píxeles: no se dibujan.
+   Cada coche tiene unas 100 piezas; con esto los lejanos se quedan en 10-15. Se usa la capa y no «visible» para no pisar lo que ocultan otras partes del juego */
+const cy0=()=>camera.position.y;
+function carLOD(cx,cy,cz){if(typeof ME==='undefined'||!ME)return;const f=c=>{if(!c||!c.m||!c.m.visible)return;const m=c.m;let l=m.userData.lod;if(!l){l=[];m.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const r=o.userData.lr||o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z);if(r<.2)o.castShadow=false;l.push([o,r])});m.userData.lod=l;m.userData.lk=-1}
+    const full=c===ME&&(camMode===2||!started),d=Math.hypot(c.x-cx,(c.y||0)+.8-cy,c.z-cz),lim=full?0:d*.0055,k=full?0:Math.max(1,Math.round(Math.log(Math.max(1,d))*8));if(k===m.userData.lk)return;m.userData.lk=k;for(const [o,r] of l)o.layers.mask=r<lim?0:1};
+  f(ME);for(const c of OTHER)if(c!==ME)f(c)}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sph=new THREE.Sphere(new THREE.Vector3(),140);
 function cullDeco(){_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);const cx=camera.position.x,cz=camera.position.z;
-  for(const d of DECO){const dd=Math.hypot(d.x-cx,d.z-cz);if(dd>(HQ?360:260)){d.im.visible=false;continue}if(dd<150){d.im.visible=true;continue}_sph.center.set(d.x,5,d.z);d.im.visible=_fr.intersectsSphere(_sph)}}
+  carLOD(cx,cy0(),cz);for(const d of DECO){const dx=d.x-cx,dz=d.z-cz,dd=Math.sqrt(dx*dx+dz*dz);if(d.cs)d.im.castShadow=dd<235;if(dd>(HQ?360:260)){d.im.visible=false;continue}if(dd<150){d.im.visible=true;continue}_sph.center.set(d.x,5,d.z);d.im.visible=_fr.intersectsSphere(_sph)}}
 /* une varias geometrías simples en una (para objetos instanciados de varias piezas) */
 function mergeG(gs){const P=[],N=[];for(let g of gs){if(g.index)g=g.toNonIndexed();g.computeVertexNormals();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return o}

@@ -1394,11 +1394,17 @@ function instanced(geo,mat,list,colors,depth){if(!list.length)return null;if(col
   const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s=new THREE.Vector3();
   for(const c of cells.values()){const im=new THREE.InstancedMesh(geo,mat,c.l.length);
     c.l.forEach((t,i)=>{q.setFromEuler(e.set(t[7]||0,t[3]||0,0,'YXZ'));s.set(t[4]||1,t[5]||t[4]||1,t[6]||t[4]||1);m.compose(v.set(t[0],t[1],t[2]),q,s);im.setMatrixAt(i,m);if(colors)im.setColorAt(i,c.c[i])});
-    im.frustumCulled=false;if(depth)im.customDepthMaterial=depth;if(HQ){im.castShadow=true;im.receiveShadow=true}scene.add(im);DECO.push({im,x:c.x,z:c.z,y:0})}
+    im.frustumCulled=false;if(depth)im.customDepthMaterial=depth;if(HQ){im.castShadow=true;im.receiveShadow=true}scene.add(im);DECO.push({im,x:c.x,z:c.z,y:0,cs:im.castShadow})}
   return true}
+/* piezas pequeñas de los coches (botones, tornillería, molduras) que a esa distancia ocupan menos de unos píxeles: no se dibujan.
+   Cada coche tiene unas 100 piezas; con esto los lejanos se quedan en 10-15. Se usa la capa y no «visible» para no pisar lo que ocultan otras partes del juego */
+const cy0=()=>camera.position.y;
+function carLOD(cx,cy,cz){if(typeof ME==='undefined'||!ME)return;const f=c=>{if(!c||!c.m||!c.m.visible)return;const m=c.m;let l=m.userData.lod;if(!l){l=[];m.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const r=o.userData.lr||o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z);if(r<.2)o.castShadow=false;l.push([o,r])});m.userData.lod=l;m.userData.lk=-1}
+    const full=c===ME&&(camMode===2||!started),d=Math.hypot(c.x-cx,(c.y||0)+.8-cy,c.z-cz),lim=full?0:d*.0055,k=full?0:Math.max(1,Math.round(Math.log(Math.max(1,d))*8));if(k===m.userData.lk)return;m.userData.lk=k;for(const [o,r] of l)o.layers.mask=r<lim?0:1};
+  f(ME);for(const c of OTHER)if(c!==ME)f(c)}
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sph=new THREE.Sphere(new THREE.Vector3(),140);
 function cullDeco(){_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);const cx=camera.position.x,cz=camera.position.z;
-  for(const d of DECO){const dd=Math.hypot(d.x-cx,d.z-cz);if(dd>(HQ?360:260)){d.im.visible=false;continue}if(dd<150){d.im.visible=true;continue}_sph.center.set(d.x,5,d.z);d.im.visible=_fr.intersectsSphere(_sph)}}
+  carLOD(cx,cy0(),cz);for(const d of DECO){const dx=d.x-cx,dz=d.z-cz,dd=Math.sqrt(dx*dx+dz*dz);if(d.cs)d.im.castShadow=dd<235;if(dd>(HQ?360:260)){d.im.visible=false;continue}if(dd<150){d.im.visible=true;continue}_sph.center.set(d.x,5,d.z);d.im.visible=_fr.intersectsSphere(_sph)}}
 /* une varias geometrías simples en una (para objetos instanciados de varias piezas) */
 function mergeG(gs){const P=[],N=[];for(let g of gs){if(g.index)g=g.toNonIndexed();g.computeVertexNormals();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return o}
 
@@ -2733,7 +2739,17 @@ function mkCarModel(ti,ci){if(CARS[ti].bike)return mkBikeModel(ti,ci);const T=CA
   if(!HQ){const b=new THREE.Mesh(new THREE.PlaneGeometry(W+1,T.L+1),new THREE.MeshBasicMaterial({map:TX.blob,transparent:true,depthWrite:false}));b.rotation.x=-Math.PI/2;b.position.y=.06;b.renderOrder=6;g.add(b)}
   const INT=carDetail(g,T,G,ti,ci);
   const body=new THREE.Group();while(g.children.length){const o=g.children[0];g.remove(o);body.add(o)}g.add(body);
-  g.userData={wheels,body,paint,tail:TLm,rev:RVm,head:HLm,int:INT,glass:glassM};return g}
+  g.userData={wheels,body,paint,tail:TLm,rev:RVm,head:HLm,int:INT,glass:glassM};slimCar(g,ti);return g}
+/* une las piezas fijas que comparten material (de ~120 mallas por coche a ~35). No toca nada que se mueva o se oculte: volante, conductor, brazos, espejo, ruedas */
+const SLIM=new Map();
+function slimCar(g,ti){const keep=new Set(),scan=(v,d)=>{if(!v||typeof v!=='object'||d>3)return;if(v.isObject3D){keep.add(v);return}if(v.isMaterial||v.isTexture||v.isVector3||v.nodeType)return;for(const k in v)scan(v[k],d+1)};scan(g.userData.int,0);for(const w of g.userData.wheels){keep.add(w.piv);keep.add(w.spin)}keep.add(g.userData.body);
+  g.updateMatrixWorld(true);let ri=0;for(const root of [g,...keep]){const R=ri++;if(root.isMesh)continue;const L=[],walk=o=>{for(const c of o.children){if(keep.has(c))continue;if(c.isMesh&&!c.isInstancedMesh&&!Array.isArray(c.material)&&!c.children.length&&c.visible&&c.geometry.attributes.normal)L.push(c);else if(!c.isMesh)walk(c)}};walk(root);if(L.length<2)continue;
+    const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),G=new Map();for(const o of L){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const r=o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z),a=o.geometry.attributes,k=o.material.uuid+(r<.22?'s':'b')+(a.uv?'u':'')+o.renderOrder+(o.castShadow&&r>=.22?'c':'');let q=G.get(k);if(!q)G.set(k,q={l:[],m:o.material,uv:!!a.uv,ro:o.renderOrder,cs:o.castShadow&&r>=.22,r:0});q.l.push(o);q.r=Math.max(q.r,r)}
+    let gi=0;for(const q of G.values()){const I=gi++;if(q.l.length<2){const o=q.l[0];o.castShadow=q.cs;continue}let nv=0;for(const o of q.l)nv+=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;const key=ti+'|'+R+'|'+I+'|'+nv+'|'+q.l.length;let geo=SLIM.get(key);
+      if(!geo){const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=q.uv?new Float32Array(nv*2):null,C=q.m.vertexColors?new Float32Array(nv*3).fill(1):null,v=new THREE.Vector3(),M=new THREE.Matrix4(),NM=new THREE.Matrix3();let w=0;
+        for(const o of q.l){M.multiplyMatrices(inv,o.matrixWorld);NM.getNormalMatrix(M);const flip=M.determinant()<0,a=o.geometry.attributes,ix=o.geometry.index,n=ix?ix.count:a.position.count;for(let t=0;t<n;t+=3)for(let e=0;e<3;e++){const j=t+(flip?2-e:e),i=ix?ix.getX(j):j;v.fromBufferAttribute(a.position,i).applyMatrix4(M);P[w*3]=v.x;P[w*3+1]=v.y;P[w*3+2]=v.z;v.fromBufferAttribute(a.normal,i).applyMatrix3(NM).normalize();N[w*3]=v.x;N[w*3+1]=v.y;N[w*3+2]=v.z;if(U){U[w*2]=a.uv.getX(i);U[w*2+1]=a.uv.getY(i)}if(C&&a.color){C[w*3]=a.color.getX(i);C[w*3+1]=a.color.getY(i);C[w*3+2]=a.color.getZ(i)}w++}}
+        geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('normal',new THREE.BufferAttribute(N,3));if(U)geo.setAttribute('uv',new THREE.BufferAttribute(U,2));if(C)geo.setAttribute('color',new THREE.BufferAttribute(C,3));geo.computeBoundingSphere();SLIM.set(key,geo)}
+      const o=new THREE.Mesh(geo,q.m);o.castShadow=q.cs;o.receiveShadow=q.l[0].receiveShadow;o.renderOrder=q.ro;o.userData.lr=q.r;for(const p of q.l)p.parent.remove(p);root.add(o)}}}
 function zB_(T){return(T.glass[1][0]+T.glass[2][0])/2-.05}
 /* luces de freno y marcha atrás */
 function carLights(c,brk){const u=c.m.userData;if(!u.tail)return;const b=brk?3.2:.6;if(Math.abs(u.tail.emissiveIntensity-b)>.01)u.tail.emissiveIntensity=b;const r=c.vf<-.5?1.2:0;if(u.rev.emissiveIntensity!==r)u.rev.emissiveIntensity=r}
@@ -4769,7 +4785,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261226-0304';
+const BUILD_ID='20261226-0312';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */
@@ -5162,18 +5178,18 @@ function autoQ(gap){if(gap>.25||document.hidden){aq.t=aq.n=0;return}if(aq.wait>0
   if(fps<want){aq.good=0;const min=IS_TOUCH?.7:.6;if(aq.s>min){aq.top=Math.min(aq.top,aq.s);drsSet(Math.max(min,aq.s*clamp(Math.sqrt(fps/want),.8,.95)));aq.wait=.4;return}
     if(fps>=want*.8||aq.stage>=4)return;aq.stage++;aq.wait=.6;
     if(aq.stage===1){FQ.value=0;POST.on=false}else if(aq.stage===2){if(GRASS){scene.remove(GRASS.me);GRASS=null}}else if(aq.stage===3)sun.castShadow=false;else{scene.fog.far*=.8;camera.far*=.8;camera.updateProjectionMatrix()}}
-  else if(++aq.good>=6&&aq.s<aq.top-.05){aq.good=0;drsSet(aq.s+.05);aq.wait=.4}}
+  else if(++aq.good>=6){aq.good=0;aq.top=Math.min(1,aq.top+.02);if(aq.s<1&&aq.s+.05<=aq.top+.001){drsSet(aq.s+.05);aq.wait=.4}}}
 function spawnPoint(){const m=WD.markers.start,x=m[0]*K,z=m[1]*K;const rn=roadNear(x,z,1,4,false);if(rn){const s=rn.s;return{x:(s.ax+s.bx)/2,z:(s.az+s.bz)/2,yaw:Math.atan2(s.bx-s.ax,s.bz-s.az)}}return{x,z,yaw:0}}
 let apRev=0,apStuck=0;function autoPilot(){if(apRev>0){apRev-=1/60;return{thr:0,brk:1,str:apRev>.6?-1:0,hb:false,nos:false}}if(Math.abs(ME.vf)<1.5&&RACE.t>2){apStuck+=1/60;if(apStuck>1){apStuck=0;apRev=1.4}}else apStuck=0;const R=RACE,pr=projectOnPath(R.ev.path,ME.x,ME.z,R.hint,80),p=pathAt(R.ev.path,pr.d+7+Math.abs(ME.vf)*.3);let d=Math.atan2(p.x-ME.x,p.z-ME.z)-ME.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));let vt=99;for(let k=8;k<=70;k+=8){const q=pathAt(R.ev.path,pr.d+k);vt=Math.min(vt,Math.sqrt(9*Math.max(5,q.R))+k*.35)}return{thr:ME.vf<vt?1:0,brk:ME.vf>vt+4?1:0,str:clamp(d*2.2,-1,1),hb:false,nos:ME.vf<vt-10}}
 /* sube a la gráfica todo el pueblo y compila los materiales con la pantalla de carga puesta, para que luego no haya tirones al entrar en cada zona */
-function warmUp(){const c=ME;camera.position.set(c.x,c.y+4,c.z+10);camera.lookAt(c.x,c.y,c.z);sunFollow(c.x,c.y,c.z);skyMesh.position.copy(camera.position);const fc=[];scene.traverse(o=>{if(o.isMesh&&o.frustumCulled){fc.push(o);o.frustumCulled=false}});try{renderScene(.016);renderScene(.016)}catch(e){console.warn('warm',e)}for(const o of fc)o.frustumCulled=true}
+function warmUp(){const c=ME;camera.position.set(c.x,c.y+4,c.z+10);camera.lookAt(c.x,c.y,c.z);sunFollow(c.x,c.y,c.z);skyMesh.position.copy(camera.position);const fc=[];scene.traverse(o=>{if(o.isMesh&&o.frustumCulled){fc.push(o);o.frustumCulled=false}});try{renderScene(.016);if(!HEAVY)renderScene(.016)}catch(e){console.warn('warm',e)}for(const o of fc)o.frustumCulled=true}
 function step(t){$('loadT').textContent=t}
 function boot(){
   const tasks=[['MAPA',()=>{loadBlds();console.log('env calles-edificio',BDROP.size,BCUT);console.log('env publicos',assignPublic());buildSea();buildRoadIdx();loadDEM();const terr=()=>{buildTerrainGrid();conformTerrain();shoreFix();flattenPitches();flattenPort();return strFinish()};// si al terminar se descarta algún puente, se rehace el terreno sin sus rebajes
       for(let k=0;k<6&&terr();k++){}}],['TEXTURAS',()=>{makeTextures();makeTextures2();TX.atlas=paintAtlas();initScene()}],['ORTOFOTO PNOA',()=>ORTHO_P],['TERRENO',buildGround],['CALLES',buildRoads],
     ['EDIFICIOS',()=>{buildBuildings(renderer.capabilities.isWebGL2);console.log('env locales frente alto',SHOPUP)}],['RÓTULOS',()=>{console.log('env pub',JSON.stringify(buildPublic()));buildSigns()}],['PALMERAS Y FAROLAS',buildDecor],['RUTAS',()=>{buildGraph();defineEvents();buildEventMarkers();buildTraps();buildTraffic()}],['CALLES Y JARDINES',()=>{const a=buildStreetLife(),b=buildNature(),pl=buildPools(),sd=buildStreetDetail();console.log('env detail',JSON.stringify(sd),JSON.stringify(buildMapillary()));console.log('pools',pl);console.log('env',JSON.stringify(a),JSON.stringify(b))}],['PARQUES',()=>console.log('env parques',JSON.stringify(buildParks()),JSON.stringify(buildPK()))],['PUERTO',()=>console.log('env puerto',JSON.stringify(buildPort()))],['CAMPOS DE FÚTBOL',()=>console.log('env futbol',JSON.stringify(buildFutbol()))],
     ['AJUSTE DEL TERRENO',()=>{console.log('env carve',JSON.stringify(carveGround()));console.log('env frozen',freezeStatic())}],
-    ['COCHE',()=>{initSkids();initLook();ME=newCar(S.car||0,S.col||0);const s=spawnPoint();Object.assign(ME,{x:s.x,z:s.z,yaw:s.yaw,y:surfaceY(s.x,s.z)});camYaw=s.yaw;initInput();setLook(lookKey());warmUp()}]];
+    ['COCHE',()=>{const _t=[performance.now()],mk=()=>_t.push(performance.now());initSkids();initLook();mk();ME=newCar(S.car||0,S.col||0);const s=spawnPoint();Object.assign(ME,{x:s.x,z:s.z,yaw:s.yaw,y:surfaceY(s.x,s.z)});camYaw=s.yaw;initInput();mk();setLook(lookKey());mk();warmUp();mk();window.__bt2=_t.map((v,i)=>i?Math.round(v-_t[i-1]):0)}]];
   let i=0;const next=()=>{if(i>=tasks.length){$('load').hidden=true;requestAnimationFrame(frame);if(S.nick&&location.hash!=='#show')startGame();else if(location.hash!=='#show')$('login').hidden=false;return}const t=tasks[i++];step(t[0]+'…');
     setTimeout(()=>{try{const t0=performance.now();Promise.resolve(t[1]()).then(()=>{(window.__bt=window.__bt||{})[t[0]]=Math.round(performance.now()-t0);next()})}catch(e){$('loadT').textContent='Error ('+t[0]+'): '+e.message;console.error(e)}},20)};next()}
 function startGame(){$('login').hidden=true;$('hud').hidden=false;if(IS_TOUCH){$('touch').hidden=false;document.body.classList.add('touchUI','playing')}started=true;audio();initSocial();initSettings();initFootInput();initFutbol();initPost();initFull();goFull();netInit();bigMsg('¡A RODAR!','#ff2d95');devHash()}
