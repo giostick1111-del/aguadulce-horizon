@@ -25,13 +25,13 @@ function groundTiles(){const N=UHQ?1024:512,q=N/512;
     for(let i=0;i<620;i++){const x=Math.random()*N,y=Math.random()*N,r=(1.2+Math.pow(Math.random(),3)*8)*q,v=120+Math.random()*80|0,a=Math.random()*3;wrap(g,(X,Y)=>{g.fillStyle='rgba(40,28,16,.42)';g.beginPath();g.ellipse(X+r*.3,Y+r*.35,r*1.05,r*.8,a,0,TAU);g.fill();g.fillStyle=`rgb(${v+14},${v+2},${v-20})`;g.beginPath();g.ellipse(X,Y,r,r*.74,a,0,TAU);g.fill();g.fillStyle='rgba(255,244,220,.26)';g.beginPath();g.ellipse(X-r*.25,Y-r*.25,r*.5,r*.34,a,0,TAU);g.fill()},x,y,12*q)}
     for(let i=0;i<900;i++){const x=Math.random()*N,y=Math.random()*N,a=Math.random()*TAU,l=(4+Math.random()*10)*q;g.strokeStyle=['rgba(196,178,116,.55)','rgba(120,112,58,.5)','rgba(88,66,38,.5)'][i%3];g.lineWidth=.9*q;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}});
   TX.gConc=tileTex(N/2,N/2,(g,w)=>{g.fillStyle='#a8a398';g.fillRect(0,0,w,w);for(let i=0;i<16000;i++){const v=90+Math.random()*150|0;g.fillStyle=`rgba(${v},${v-3},${v-10},.35)`;const s=.6+Math.random()*1.6;g.fillRect(Math.random()*w,Math.random()*w,s,s)}});
-  for(const t of [TX.gGrass,TX.gSoil,TX.gConc]){t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=UHQ?12:4}}
+  for(const t of [TX.gGrass,TX.gSoil,TX.gConc]){t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=HEAVY?12:4}}
 function groundMat(gt){groundTiles();TX.wmask=paintWMask();const mat=new THREE.MeshLambertMaterial({map:gt});
   mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{tG:{value:TX.gGrass},tS:{value:TX.gSoil},tC:{value:TX.gConc},tWM:{value:TX.wmask}});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vSlp;varying float vGy;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSlp=1.0-normal.y;vGy=position.y;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>\nuniform sampler2D tG,tS,tC,tWM;varying float vSlp;varying float vGy;float gDir=1.0,gAO=1.0;\n${VNOISE}
-${UHQ?'':'#define g2(t,p) mapTexelToLinear(texture2D(t,p)).rgb\n#define g2x'}
-vec3 ${UHQ?'g2':'g3'}(sampler2D t,vec2 p){vec3 a=mapTexelToLinear(texture2D(t,p)).rgb,b=mapTexelToLinear(texture2D(t,vec2(p.y*.31-p.x*.22,p.x*.31+p.y*.22)+.37)).rgb;return a*.62+b*.38;}`)
+${HEAVY?'':'#define g2(t,p) mapTexelToLinear(texture2D(t,p)).rgb'}
+vec3 ${HEAVY?'g2':'g3'}(sampler2D t,vec2 p){vec3 a=mapTexelToLinear(texture2D(t,p)).rgb,b=mapTexelToLinear(texture2D(t,vec2(p.y*.31-p.x*.22,p.x*.31+p.y*.22)+.37)).rgb;return a*.62+b*.38;}`)
      .replace('#include <map_fragment>',`vec3 mc=mapTexelToLinear(texture2D(map,vUv)).rgb;vec2 gw=vUv*vec2(${WM.toFixed(2)},${HM.toFixed(2)});float D=length(vFW);
  vec4 wm=texture2D(tWM,vUv);float ml=dot(mc,vec3(.3,.59,.11));
  // la ortofoto (1 m por píxel) solo decide QUÉ hay y su tono; el grano lo ponen los materiales
@@ -50,7 +50,7 @@ vec3 ${UHQ?'g2':'g3'}(sampler2D t,vec2 p){vec3 a=mapTexelToLinear(texture2D(t,p)
  // de lejos manda la foto real, corregida de tono
  vec3 fa=mix(mc*vec3(1.02,.98,.90),vec3(ml)*mix(vec3(1.10,1.0,.80),vec3(.92,1.02,.62),gr),.55);fa=mix(fa,sand,sa);c=mix(c,fa,smoothstep(60.0,420.0,D)*.62);
  // relieve fino: diferencia de tono hacia el sol
- float nr=smoothstep(55.0,12.0,D)*(1.0-sa*.6);if(nr>0.0){vec2 e=normalize(uVSun.xz)*.05;float a=mix(texture2D(tS,gw/3.4).g,texture2D(tG,gw/2.6).g,gr),b=mix(texture2D(tS,(gw+e)/3.4).g,texture2D(tG,(gw+e)/2.6).g,gr);gDir=1.0+clamp((a-b)*2.6,-.45,.45)*nr;}
+${HEAVY?` float nr=smoothstep(55.0,12.0,D)*(1.0-sa*.6);if(nr>0.0){vec2 e=normalize(uVSun.xz)*.05;float a=mix(texture2D(tS,gw/3.4).g,texture2D(tG,gw/2.6).g,gr),b=mix(texture2D(tS,(gw+e)/3.4).g,texture2D(tG,(gw+e)/2.6).g,gr);gDir=1.0+clamp((a-b)*2.6,-.45,.45)*nr;}`:''}
  gAO=wm.r;diffuseColor.rgb*=c;`)
      .replace('reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert','reflectedLight.directDiffuse*=gDir*mix(.72,1.0,gAO);reflectedLight.indirectDiffuse*=mix(.42,1.0,gAO);reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert')};
   mat.customProgramCacheKey=()=>'suelo';return mat}
@@ -134,7 +134,7 @@ function orthoTrees(){if(!(ORTHO.complete&&ORTHO.naturalWidth>0))return{t:[],s:[
 
 /* ---- hierba 3D alrededor de la cámara: una sola llamada de dibujo; cada mata se recoloca sola en la tarjeta gráfica ---- */
 let GRASS=null;
-function buildGrass(){if(!HQ||!renderer.capabilities.isWebGL2)return;const N=UHQ&&!IS_TOUCH?10500:IS_TOUCH?1500:4500,S=UHQ&&!IS_TOUCH?60:46;const P=[],C=[],Nn=[],R=lcg(8);
+function buildGrass(){if(!HQ||!renderer.capabilities.isWebGL2)return;const N=HEAVY?10500:IS_TOUCH?1500:3200,S=HEAVY?60:40;const P=[],C=[],Nn=[],R=lcg(8);
   for(let b=0;b<7;b++){const a=R()*TAU,x=(R()-.5)*.42,z=(R()-.5)*.42,h=.08+R()*.15,w=.0055+R()*.005,lx=Math.cos(a)*h*.55,lz=Math.sin(a)*h*.55,tx=-Math.sin(a)*w,tz=Math.cos(a)*w;const q=[[x-tx,0,z-tz,.35],[x+tx,0,z+tz,.35],[x+lx*.35+tx*.7,h*.62,z+lz*.35+tz*.7,.8],[x+lx*.35-tx*.7,h*.62,z+lz*.35-tz*.7,.8],[x+lx,h,z+lz,1.15]];for(const i of [0,1,2,0,2,3,3,2,4]){P.push(q[i][0],q[i][1],q[i][2]);C.push(q[i][3],q[i][3],q[i][3]);Nn.push(0,1,0)}}
   const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));const O=[];for(let i=0;i<N;i++)O.push(R()*S,R()*S,R()*TAU,R());g.setAttribute('ofs',new THREE.InstancedBufferAttribute(new Float32Array(O),4));g.instanceCount=N;
   const ht=new THREE.DataTexture(TG.h,TG.nx,TG.nz,THREE.RedFormat,THREE.FloatType);ht.internalFormat='R32F';ht.minFilter=ht.magFilter=THREE.NearestFilter;ht.needsUpdate=true;const cu={value:new THREE.Vector3()};

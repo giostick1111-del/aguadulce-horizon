@@ -110,8 +110,9 @@ const _sd=new THREE.Vector3(-160,240,140).normalize(),_sr=new THREE.Vector3(),_s
 function sunFollow(x,y,z){if(!HQ||!sun)return;const tx=180/sun.shadow.mapSize.x;const a=x*_sr.x+y*_sr.y+z*_sr.z,b=x*_su.x+y*_su.y+z*_su.z,c=x*_sd.x+y*_sd.y+z*_sd.z;
   const A=Math.round(a/tx)*tx,B=Math.round(b/tx)*tx;const px=_sr.x*A+_su.x*B+_sd.x*c,py=_sr.y*A+_su.y*B+_sd.y*c,pz=_sr.z*A+_su.z*B+_sd.z*c;
   sun.target.position.set(px,py,pz);sun.position.set(px+_sd.x*330,py+_sd.y*330,pz+_sd.z*330)}
+let PRMAX=1;
 function initScene(){
-  renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:HQ,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,UHQ?1.5:IS_TOUCH?1:1.2));
+  renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:HQ,powerPreference:'high-performance'});PRMAX=Math.min(devicePixelRatio||1,HEAVY?1.5:IS_TOUCH?1:1.2);renderer.setPixelRatio(PRMAX*drsStart());
   renderer.setClearColor(0xcfe0ea);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   if(HQ){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap}
   scene=new THREE.Scene();const FOG=0xcfe0ea;scene.fog=new THREE.Fog(FOG,HQ?170:120,HQ?700:500);
@@ -121,12 +122,12 @@ function initScene(){
   camera=new THREE.PerspectiveCamera(62,1,0.45,UHQ?740:HQ?600:480);
   scene.add(new THREE.HemisphereLight(0xe3f0ff,0x9a8466,0.6));
   sun=new THREE.DirectionalLight(0xffe8c8,1.32);sun.position.set(-160,240,140);scene.add(sun);sun.target.userData.dyn=1;scene.add(sun.target);
-  if(HQ){sun.castShadow=true;sun.shadow.mapSize.set(...(k=>[k,k])(UHQ?Math.min(4096,renderer.capabilities.maxTextureSize):1024));const c=sun.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=10;c.far=700;c.updateProjectionMatrix();sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.09}
+  if(HQ){sun.castShadow=true;sun.shadow.mapSize.set(...(k=>[k,k])(HEAVY?Math.min(4096,renderer.capabilities.maxTextureSize):IS_TOUCH?1024:2048));const c=sun.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=10;c.far=700;c.updateProjectionMatrix();sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.09}
   // sol visible
   const sc=cvs(128,128),sg=sc.getContext('2d'),q=sg.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,240,1)');q.addColorStop(.15,'rgba(255,250,220,.95)');q.addColorStop(.4,'rgba(255,230,170,.25)');q.addColorStop(1,'rgba(255,220,150,0)');sg.fillStyle=q;sg.fillRect(0,0,128,128);
   const sunS=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),fog:false,depthWrite:false,blending:THREE.AdditiveBlending}));sunS.scale.set(140,140,1);skyMesh.add(sunS);sunS.position.set(-160,240,140).normalize().multiplyScalar(HQ?600:430);
   addEventListener('resize',resize);resize()}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){if(aq.s)renderer.setPixelRatio(PRMAX*aq.s);const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 /* registro de capas planas apoyadas en el terreno (asfalto, aceras, parques, medianas…) y teselas del suelo */
 const OVL=[],GTILES=[];
 function buildGround(){

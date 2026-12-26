@@ -53,9 +53,11 @@ const fmt=n=>Math.round(n).toLocaleString('es-ES')+' €';
 const IS_TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;
 /* calidad gráfica: 0 baja, 1 media (móviles modernos: sombras reales), 2 alta (PC) */
 const GPUNAME=(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}})();
-const QL=(()=>{let q;try{const s=JSON.parse(localStorage.getItem('ag3d')||'{}');q=s&&s.set&&s.set.q}catch(e){}if(q===0||q===1||q===2)return q;if(!IS_TOUCH)return 2;
+/* gráfica integrada (la mayoría de portátiles): mismo pueblo y mismos materiales, pero sin posproceso, con sombras a 2048 y resolución dinámica */
+const IGPU=!IS_TOUCH&&/Intel|UHD|Iris|Vega|Radeon(\(TM\)| \(TM\))? Graphics|SwiftShader|Basic Render|llvmpipe/i.test(GPUNAME)&&!/Arc/i.test(GPUNAME)&&!/[?&]pot=1/.test(location.search);
+const QL=(()=>{const u=/[?&]q=([012])/.exec(location.search);if(u)return +u[1];let q;try{const s=JSON.parse(localStorage.getItem('ag3d')||'{}');q=s&&s.set&&s.set.q}catch(e){}if(q===0||q===1||q===2)return q;if(!IS_TOUCH)return 2;
   if(/Apple GPU|Adreno \(TM\) (6[4-9]\d|7\d\d|8\d\d)|Mali-G(7[1-9]|[1-9]\d\d|6[1-9]0)|Immortalis|Xclipse|Maleoon/i.test(GPUNAME))return 1;if((navigator.deviceMemory||4)>=6)return 1;return 0})();
-const HQ=QL>=1,UHQ=QL>=2;
+const HQ=QL>=1,UHQ=QL>=2,HEAVY=UHQ&&!IGPU&&!IS_TOUCH;
 let S=null;try{S=JSON.parse(localStorage.getItem('ag3d')||'null')}catch(e){}
 S=S||{nick:'',cash:0,kills:0,deaths:0};
 const save=()=>{if(/p2/.test(location.hash))return;try{localStorage.setItem('ag3d',JSON.stringify(S))}catch(e){}};

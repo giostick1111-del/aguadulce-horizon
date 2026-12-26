@@ -10,7 +10,7 @@ const CELL={APT:0,APT2:1,GLASS:2,HOUSEUP:3,METAL:4,SHOP:5,PORTAL:6,HOUSEDN:7,PLA
 const CTYPE={5:1,12:1,21:1,22:1,2:0,6:2,23:2,25:2};
 const FQ={value:0};// 1 = relieve e interiores por píxel (PC con calidad alta); lo apaga autoQ si el equipo no puede
 function atlasMat(map,webgl2){
-  const m=new THREE.MeshLambertMaterial({map,vertexColors:true,side:THREE.DoubleSide}),FULL=webgl2&&UHQ;
+  const m=new THREE.MeshLambertMaterial({map,vertexColors:true,side:THREE.DoubleSide}),FULL=webgl2&&HQ&&!IS_TOUCH;
   m.onBeforeCompile=sh=>{sh.uniforms.tDat={value:TX.dat};sh.uniforms.tSky=LK.uSky;sh.uniforms.uQ=FQ;sh.uniforms.tWM={value:TX.wmask||null};
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 atl;varying vec4 vAtl;varying vec3 vWN;varying vec3 vWP;')
       .replace('#include <uv_vertex>','#include <uv_vertex>\nvAtl=atl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWN=normal;vWP=(modelMatrix*vec4(position,1.0)).xyz;');

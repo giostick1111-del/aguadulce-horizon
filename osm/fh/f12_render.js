@@ -12,7 +12,7 @@ function initPost(){/* gráficos como antes: sin postproceso */return;if(QL<1||w
       fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){gl_FragColor=linearToOutputTexel(texture2D(tDiffuse,vUv));}'});C.addPass(O);
     POST.comp=C;POST.bloom=B;POST.on=true;addEventListener('resize',()=>{if(POST.comp){POST.comp.setPixelRatio(renderer.getPixelRatio());POST.comp.setSize(innerWidth,innerHeight)}})}catch(e){console.warn('post',e);POST.on=false}}
 /* en móvil las sombras se recalculan un fotograma sí y otro no (la mitad de trabajo de GPU para el mapa de sombras) */
-let _shN=0;function renderScene(dt){if(!UHQ&&renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=false;if((_shN++&1)===0)renderer.shadowMap.needsUpdate=true}lookTick(dt);if(POST.on&&POST.sc)postRender();else renderer.render(scene,camera)}
+let _shN=0;function renderScene(dt){if(!HEAVY&&renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=false;if((_shN++&1)===0)renderer.shadowMap.needsUpdate=true}lookTick(dt);if(POST.on&&POST.sc)postRender();else renderer.render(scene,camera)}
 
 /* ---- máscara de brillo para el atlas de fachadas: cristal liso y reflectante, paredes mates ---- */
 function atlasGloss(atlasTex){const src=atlasTex.image,W=src.width,Hh=src.height,c=cvs(W,Hh),g=c.getContext('2d');g.drawImage(src,0,0);const d=g.getImageData(0,0,W,Hh),p=d.data;
