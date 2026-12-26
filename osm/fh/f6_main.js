@@ -179,10 +179,10 @@ const dbg={n:0,t:0,r:0,f:0};
 /* fluidez: primero se ajusta sola la resolución interna (casi no se nota) y solo si no basta se apagan efectos. Se vigila siempre, no solo al arrancar.
    Los parones (cambiar de pestaña, cargar una zona) no cuentan. */
 let aq={t:0,n:0,stage:0,s:0,good:0,top:1,wait:2};
-function drsStart(){const px=innerWidth*innerHeight*PRMAX*PRMAX;aq.s=IGPU?clamp(Math.sqrt(1.15e6/px),.6,1):1;aq.top=1;return aq.s}
+function drsStart(){const px=innerWidth*innerHeight*PRMAX*PRMAX;aq.s=IGPU?clamp(Math.sqrt(1.5e6/px),.7,1):1;aq.top=1;return aq.s}
 function drsSet(s){s=clamp(Math.round(s*20)/20,.55,1);if(s===aq.s)return false;aq.s=s;renderer.setPixelRatio(PRMAX*s);renderer.setSize(innerWidth,innerHeight,false);return true}
-function autoQ(gap){if(gap>.25||document.hidden){aq.t=aq.n=0;return}if(aq.wait>0){aq.wait-=gap;return}aq.t+=gap;aq.n++;if(aq.t<1.2)return;const fps=aq.n/aq.t,cp=fpsCap(),want=cp?cp*.88:50;aq.t=0;aq.n=0;
-  if(fps<want){aq.good=0;const min=IS_TOUCH?.7:.6;if(aq.s>min){aq.top=Math.min(aq.top,aq.s);drsSet(Math.max(min,aq.s*clamp(Math.sqrt(fps/want),.8,.95)));aq.wait=.4;return}
+function autoQ(gap){if(gap>.25||document.hidden){aq.t=aq.n=0;return}if(aq.wait>0){aq.wait-=gap;return}aq.t+=gap;aq.n++;if(aq.t<1.2)return;const fps=aq.n/aq.t,cp=fpsCap(),want=cp?cp*.88:IGPU?42:50;aq.t=0;aq.n=0;
+  if(fps<want){aq.good=0;const min=.7;if(aq.s>min){aq.top=Math.min(aq.top,aq.s);drsSet(Math.max(min,aq.s*clamp(Math.sqrt(fps/want),.8,.95)));aq.wait=.4;return}
     if(fps>=want*.8||aq.stage>=4)return;aq.stage++;aq.wait=.6;
     if(aq.stage===1){FQ.value=0;POST.on=false}else if(aq.stage===2){if(GRASS){scene.remove(GRASS.me);GRASS=null}}else if(aq.stage===3)sun.castShadow=false;else{scene.fog.far*=.8;camera.far*=.8;camera.updateProjectionMatrix()}}
   else if(++aq.good>=6){aq.good=0;aq.top=Math.min(1,aq.top+.02);if(aq.s<1&&aq.s+.05<=aq.top+.001){drsSet(aq.s+.05);aq.wait=.4}}}

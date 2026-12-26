@@ -27,3 +27,8 @@ Estas decisiones las tomó el dueño a lo largo del desarrollo. Ningún arreglo 
 - Que vaya fluido en móvil y PC (móvil limitado a 30 fps, sin calentarse).
 - Créditos en la pestaña de controles: Catastro, IGN (PNOA, MDT05), OpenStreetMap, Mapillary, TORCS.
 - Modo fútbol (F11/F7/F5) funcionando.
+
+## Rendimiento (26-12-2026)
+- El PC del dueño lleva una gráfica integrada Intel Iris Xe (8 GB de RAM). Un cambio gráfico que lo deje por debajo de 40 fps «se carga el juego», por bonito que sea.
+- Todo efecto caro va detrás de `HEAVY` (gráfica dedicada). No subir la resolución de las sombras ni añadir pasadas de posproceso para `IGPU`.
+- No tocar `site/antes/` (copia de seguridad del juego anterior).
