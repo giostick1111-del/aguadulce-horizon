@@ -723,3 +723,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 170 calls, 226 928 tris, 218 texturas, 2254 geometrías (versión optimizada para gráficas integradas; antes ~416-440 calls).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 1-3, 5: 1-1).
 - Cola: 18 fallos.
+
+## 2026-12-26 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, bbed1ac).
+- Cola: 18 fallos. Revisados 5 (capturas a ras de suelo en los dos sentidos y cenital, perfil cada 5 m):
+  - 20261216-1 (4537,1724, calle sin nombre cls 3, costa este): ya no se reproduce. Perfil suave 20,9→25,9 m (curvatura máx. 1,27 m, sin la bajada de 3,2 m). Lo resolvió fitRoadGrid (2026-12-20); pasa a procesados como resuelto, sin cambios de código.
+  - 20261127-1 (4660,1633): probé acotar el suavizado general del terreno (`buildTerrainGrid`) a ±3 m del MDT: 4673 nodos acotados, baches iguales (7 >1,2 m), pero en el sitio el suelo solo baja 2,5 m y a ras de suelo no cambia (es la rejilla de 6 m sobre una ladera de ~1 m/m y una senda que sube de verdad). Descartado y deshecho.
+  - 20261124-1, 20261205-1 (4451,1747 / 4486,1764) y 20261124-4 (3650,1939): siguen igual; anotado en la cola.
+- Juego sin cambios: no se recompiló `site/index.html` ni se publicó versión nueva (la web sigue con la del 2026-12-26 03:24). Por eso no se pasaron las pruebas de regresión completas.
+- Rendimiento de referencia de la versión publicada (perf2, nr): 367 calls, 646 655 tris, 211 texturas, 2253 geometrías.
+- Cola: 17 fallos.

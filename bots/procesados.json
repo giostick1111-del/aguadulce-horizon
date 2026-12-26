@@ -955,5 +955,20 @@
     "fecha": "2026-12-25",
     "causa": "Las esquinas de acera de los cruces (f3_world3d.js) son triángulos grandes desde el centro del cruce hasta 8-15 m, con los vértices a la altura del terreno; en la ladera el plano quedaba hasta 1,5 m por encima del suelo (acera «en rampa») o por debajo (asomaba la tierra). Además, en el cruce en T casi recto de Calle Puerto de Navacerrada frente a Puerto del Escudo (3436,1524) el lado de enfrente medía 7 m de ancho en un brazo y 1,2 m en el otro (choca con el cruce de al lado) y el arco bajaba de golpe al ancho estrecho en el centro: quedaba una ranura de tierra de ~3×6 m en (3438–3442, 1513–1519), la «mancha de tierra» sobre las baldosas.",
     "arreglo": "Dos reglas generales en las esquinas: (1) cada triángulo se parte por el lado más largo mientras el terreno en su centro o a mitad de un lado sube más de 6 cm sobre el plano o baja más de 30 cm (hasta 8 niveles; 1895 esquinas partidas, los tramos llanos siguen igual): la acera junto a la fachada pasa de +1,05/+1,5 m a +0,22/+0,31 m sobre el terreno. (2) En cruces casi rectos (hasta 20° más de 180°) el ancho exterior se mide también en el centro del cruce, sin pasar del ancho mayor de los dos brazos (68 esquinas). En cenital y a ras de suelo desde Puerto del Escudo: desaparece la ranura de tierra; queda solo una cuña pequeña junto a la fachada. Revisadas 4 de las esquinas ensanchadas: sin efectos raros (en dos se tapan cuñas de tierra)."
+  },
+  {
+    "id": "20261216-1",
+    "origen": "visual",
+    "tipo": "escalon",
+    "x": 4537,
+    "z": 1724,
+    "cam": null,
+    "detalle": "Calle sin nombre (cls 3) en la ladera de la costa este, al norte de la glorieta de 20261205-1 (a ~65 m) y de 20261124-1 (a ~90 m): perfil a lo largo de la calle cada 5 m desde -30 m: 21.0, 22.7, 24.3, 21.1, 21.7, 21.3, 21.5, 21.8, 23.0, 22.3, 22.6, 23.0, 24.1 → bajada de 3,2 m en 5 m unos 15-20 m antes del punto. A ras de suelo (captura al azar y a 2 m) el borde de la ladera junto a la calzada muestra franjas negras (caras de talud/muro mal orientadas o sin textura) y la calzada se tuerce contra el cerro. Perfil transversal 27,3→21,5 m en 9 m. | 2026-12-16 Mecánico: reproducido. La calle (cls 3, idx 30) va a 9,5 m de eje de la vía cls 1 idx 756, 3-4 m más alta: misma causa que 20261124-1 (rejilla de terreno de 6 m). Las franjas negras eran la cara de abajo del asfalto de la vía de arriba, que quedaba en el aire porque el ajuste fino baja el suelo dibujado bajo la calle de abajo: ARREGLADO con una regla general (murete de hormigón bajo el canto del asfalto donde el suelo queda >50 cm por debajo; 1093 tramos en todo el mapa). Sigue: el perfil del eje tiene ondas de ~1 m (22,4→23,4 m en 3 m) y el borde derecho de la calzada sube hacia el talud; sin arreglar (física sobre la rejilla, como 20261124-1). | 2026-12-20 Mecánico: con fitRoadGrid el eje de la vía 30 en 4537-4550 queda más pegado al perfil (H-perfil entre -0,75 y -0,14 m, antes hasta +0,71 m); falta reverificar a ras de suelo. | 2026-12-26 Inspector: sw7 de la semilla 360 en (4523,1733), a 16 m: desde la glorieta a ras de suelo en 4 direcciones y en oblicua no se ve escalón en la calzada; la carretera de arriba va por la ladera con su acera blanca. Sin confirmar si está arreglado. | 2026-12-26 Mecánico: reverificado a ras de suelo en los dos sentidos y en cenital: perfil a lo largo de la vía 28 cada 5 m desde -30 m: 20,9, 20,7, 20,8, 21,0, 21,0, 21,3, 21,6, 22,2, 23,2, 23,6, 23,7, 25,0, 25,9 (sin la bajada de 3,2 m; curvatura máx. 1,27 m, cuesta normal). Resuelto por fitRoadGrid (2026-12-20); confirmado también por el Inspector el 2026-12-26.",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "resuelto",
+    "fecha": "2026-12-26",
+    "causa": "rejilla del terreno de 6 m que no seguía el eje de la calle en la ladera",
+    "arreglo": "fitRoadGrid (2026-12-20); verificado el 2026-12-26 sin cambios de código"
   }
 ]
