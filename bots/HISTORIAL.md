@@ -733,3 +733,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Juego sin cambios: no se recompiló `site/index.html` ni se publicó versión nueva (la web sigue con la del 2026-12-26 03:24). Por eso no se pasaron las pruebas de regresión completas.
 - Rendimiento de referencia de la versión publicada (perf2, nr): 367 calls, 646 655 tris, 211 texturas, 2253 geometrías.
 - Cola: 17 fallos.
+
+## 2026-12-27 — Inspector (semilla 361)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, 3f5b074).
+- 1 fallo nuevo (prioridad 3): 20261227-1, pretil/estribo en cuña del paso elevado de la Autovía de Roquetas sobre la glorieta (214,2815).
+- Inspección automática: 6 baches >1,2 m, los mismos de siempre (Bonalgua 3502,1525 2,32 m; Piqueras; Manzanal; Guadarrama; Autovía de Roquetas 122,3406 y 198,2719). Capturas a ras de suelo de los 5 primeros: cuestas de las calles Puerto en ladera, sin escalones; en 122,3406 una de las cámaras quedó dentro del talud (pantalla negra, no es fallo del juego). Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 Calle Jesús de Perceval (1136,2920); sw1 (721,1270) cruce con explanada de tierra; sw2 (3576,1981) cuesta hacia el mar; sw3 Rambla de la Gitana (3833,1748) glorieta con palmeras y escaparate; sw5 (251,2806) muro de la rampa del paso elevado; sw6 Calle Sierra Alhamilla (507,3093); sw7/sw8 Carretera de Alicún (693,2936 / 1789,3332); sw9 Calle Reino de Castilla (1912,2759).
+- Motos 5–8 en Calle Sierra Alhamilla (507,3093), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, manillar y retrovisores correctos); 6/13/21/25 km/h a los 6 s.
+- Rendimiento (inspector, sin reportes): 497 calls, 461 430 tris, 219 texturas, 2254 geometrías (ayer 170 / 226 928 desde otro punto de vista; la cifra depende de dónde mire la cámara al medir).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 3-0, 5: 2-2).
+- Cola: 18 fallos.
