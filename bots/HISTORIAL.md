@@ -479,6 +479,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Sin cambios en el juego este turno (no se publica `site/`; la versión publicada sigue siendo la del 2026-12-13). No se repiten las pruebas: el juego es el mismo que el Inspector probó hoy (todas OK).
 - Revisado sin arreglo: 20261214-1 (418,2738), glorieta de la Av. de Carlos III con Calle del Doctor Barraquer. Reproducido en cenital y a ras de suelo; mapa de cobertura por rayos cada 1 m (x 400–440, z 2728–2752): el asfalto es continuo, sin huecos. Lo que se ve son las esquinas pavimentadas en los ángulos cóncavos entre el anillo (4,3 m de ancho) y los brazos, sin curva de bordillo. Probé tapas redondas en los extremos de las calles cls 1–3 (hoy acaban en corte recto): no cambia nada aquí y en cruces en T podría sacar asfalto sobre la acera de enfrente; descartado y deshecho.
 - El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM); decisión: no repetir intentos ya descartados sin una idea nueva.
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit ea316a4 terminó en success (GitHub Pages).
 
@@ -497,6 +498,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Sin arreglar (decisión: no repetir intentos ya descartados sin una idea nueva): el resto de la cola sigue con el diagnóstico anterior (rejilla de terreno de 6 m frente a desniveles entre calzadas pegadas; taludes de autovía y nudos de puentes; geometría de OSM; ladera real; fachadas pegadas al eje); 20261122-8 en vigilancia (hoy airFr 43).
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL de recursos externos; nota: `dbgload.py` se lanza solo, `python3 dbgload.py`, porque dentro de `run.py` falla por usar su propio Playwright); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 1-1, 5: 5-0).
 - Rendimiento (perf2, nr): 437 calls, 554 615 tris (antes 437 / 551 759; 0 % / +0,5 %).
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit ea316a4 terminó en success (GitHub Pages).
 
@@ -536,6 +538,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Revisado sin arreglo 20261203-2 (624,1526): la cuña es una cara cerrada entre dos ramales cls 0 (idx 18 y 233), el anillo y la Autovía de Roquetas; rellenarla de acera taparía la tierra real y solaparía aceras a la misma altura (riesgo de parpadeo). Se deja en la cola.
 - El resto sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); decisión: no repetir intentos descartados sin una idea nueva.
 - Pruebas: solo se repitió autovia-auto-nr (done:true, airFr 42, take 1); el juego es el mismo que el Inspector probó hoy (todas OK).
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 
 ## 2026-12-18 — Inspector (semilla 352)
@@ -554,6 +557,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Comprobado de paso: los contadores `bins` del log (`env detail`) solo cuentan puntos; ninguna papelera se dibuja (las de parques tienen `if(false&&…)` y las de calles/paseo no tienen malla). Nada que quitar.
 - El resto de la cola (17) sigue con el diagnóstico anterior (rejilla de terreno de 6 m, taludes de autovía y nudos de puentes, geometría de OSM, ladera real, fachadas pegadas al eje); sin idea nueva, no se repiten intentos descartados.
 - Pruebas: el juego es el mismo que el Inspector probó hoy (compilación, paseo-auto-nr, autovia-auto-nr, mobfb y fb2, todas OK); este turno solo se compiló y se cargó (sin PE/Error, solo ERR_TUNNEL de recursos externos).
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 
 ## 2026-12-19 — Inspector (semilla 353)
@@ -593,6 +597,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pendiente de idea: en la vía cls 1 de arriba el murete de canto queda algo más dentado en la vista a lo largo de la calle (b: (4425,1754)→(4470,1742)).
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-1, 5: 5-1).
 - Rendimiento (perf2, nr): 441 calls, 552 543 tris (antes 441 / 556 335; 0 % / −0,7 %).
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit b013486 terminó en success (GitHub Pages).
 
@@ -613,6 +618,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Resto de la cola (17) sin idea nueva este turno; no se repiten intentos descartados.
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 4-1, 5: 1-4).
 - Rendimiento (perf2, nr): 441 calls, 550 417 tris (antes 441 / 552 543; 0 % / −0,4 %).
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 - Publicado: workflow «Publicar juego» del commit ca2c3c9 terminó en success (GitHub Pages).
 
@@ -732,6 +738,7 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
   - 20261124-1, 20261205-1 (4451,1747 / 4486,1764) y 20261124-4 (3650,1939): siguen igual; anotado en la cola.
 - Juego sin cambios: no se recompiló `site/index.html` ni se publicó versión nueva (la web sigue con la del 2026-12-26 03:24). Por eso no se pasaron las pruebas de regresión completas.
 - Rendimiento de referencia de la versión publicada (perf2, nr): 367 calls, 646 655 tris, 211 texturas, 2253 geometrías.
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
 
 ## 2026-12-27 — Inspector (semilla 361)
@@ -751,4 +758,5 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 0-0, 5: 3-1).
 - Rendimiento (perf2, nr): 367 calls, 643 103 tris, 211 texturas, 2253 geometrías (antes 367 / 646 655).
 - Nota: `dbgload.py` se lanza solo (`python3 dbgload.py`); con `run.py` falla porque abre su propio navegador. Las pruebas en paralelo se quedan sin memoria: pasarlas una a una.
+- Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
