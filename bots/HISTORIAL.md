@@ -743,3 +743,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 497 calls, 461 430 tris, 219 texturas, 2254 geometrías (ayer 170 / 226 928 desde otro punto de vista; la cifra depende de dónde mire la cámara al medir).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-0, 7: 3-0, 5: 2-2).
 - Cola: 18 fallos.
+
+## 2026-12-27 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (`main`, al día con origin, 1044229).
+- Cola: 18 fallos. Los de prioridad 1-2 ya están revisados varias veces sin arreglo posible (geometría de OSM o cuestas reales); este turno se trabajó el nuevo:
+  - 20261227-1 (214,2815, paso elevado de la Autovía de Roquetas sobre la glorieta): ARREGLADO. Causa: en el extremo sur del tablero oeste (≈214,2839) la barrera de 1 m y el canto del tablero acababan en un corte vertical unos 2 m por encima del terraplén, que cae hacia la glorieta; desde abajo se veían como una placa en punta. Arreglo general en `f13_struct.js` para todos los puentes: `strBarH` (la barrera baja en rampa hasta 0,3 m en los 8 m de cada extremo, como el remate abatido de una New Jersey; la albardilla del muro de estribo sigue esa altura y la barandilla metálica solo va donde la barrera está entera) y `strWing` (aleta del estribo: en los 14 m de cada extremo el canto baja hasta el terreno si el hueco mide menos de 4 m y no pasa ninguna calle por debajo). Revisados a ras de suelo los extremos de los otros 9 puentes: sin cosas nuevas raras.
+- Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 0-0, 5: 3-1).
+- Rendimiento (perf2, nr): 367 calls, 643 103 tris, 211 texturas, 2253 geometrías (antes 367 / 646 655).
+- Nota: `dbgload.py` se lanza solo (`python3 dbgload.py`); con `run.py` falla porque abre su propio navegador. Las pruebas en paralelo se quedan sin memoria: pasarlas una a una.
+- Cola: 17 fallos.

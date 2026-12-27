@@ -970,5 +970,24 @@
     "fecha": "2026-12-26",
     "causa": "rejilla del terreno de 6 m que no seguía el eje de la calle en la ladera",
     "arreglo": "fitRoadGrid (2026-12-20); verificado el 2026-12-26 sin cambios de código"
+  },
+  {
+    "id": "20261227-1",
+    "origen": "visual",
+    "tipo": "pretil_puente",
+    "x": 214,
+    "z": 2815,
+    "cam": [
+      189.0,
+      46.0,
+      2815.0
+    ],
+    "detalle": "Paso elevado de la Autovía de Roquetas sobre la glorieta (214,2815): a ras de suelo, una placa gris/blanca triangular (pretil o estribo del puente) sobresale en la mediana y sube en cuña hasta el tablero, cortando la vista (sw4, c4d mirando al oeste). Puede ser el muro de la rampa acabando en punta; revisar si debe rematarse o recortarse. | 2026-12-27 Mecánico: reproducido (cámara a ras de suelo en (214,2843) mirando al norte): era el final del tablero oeste del paso elevado; la barrera de 1 m y el canto acababan en un corte vertical 2 m por encima del terraplén, que cae hacia la glorieta, y se veían como una placa en punta. Arreglado con una regla general en f13_struct.js para todos los puentes: barrera rebajada en rampa en los 8 m de cada extremo (strBarH, también la albardilla del muro de estribo) y aleta del estribo (strWing): en los 14 m de cada extremo el canto baja hasta el terreno si el hueco es < 4 m y no pasa ninguna calle por debajo.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "arreglado",
+    "fecha": "2026-12-27",
+    "causa": "final del tablero del puente con barrera de 1 m y canto cortados en vertical, 2 m por encima del terraplén que cae hacia la glorieta",
+    "arreglo": "f13_struct.js: barrera rebajada en rampa en los 8 m de cada extremo (strBarH) y aleta de estribo hasta el terreno en los 14 m de cada extremo (strWing), para todos los puentes"
   }
 ]

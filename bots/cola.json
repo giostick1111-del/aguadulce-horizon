@@ -197,20 +197,5 @@
     "detalle": "Calle Puerto de Navacerrada / Calle Lago de San Mauricio (cruce en curva): la acera de la derecha (sentido oeste) es una explanada de baldosas muy ancha que sube en rampa hasta unos bloques blancos sueltos, y encima asoma un montículo de tierra liso de la ladera que tapa el pie de los edificios. Visto en sw9 y a ras de suelo (cámara a 1,6 m 10 m antes del cruce). Parece la rejilla del terreno y la acera estirada, no una plaza real. | 2026-12-25 Mecánico: con el arreglo de esquinas de 20261222-3 (esquinas partidas para seguir el terreno) la explanada de esta esquina ya no flota sobre la ladera, pero sigue siendo muy ancha y se ve la ladera detrás; falta reverificar con la vista sw9 de la semilla 357.",
     "reporte": null,
     "prioridad": 3
-  },
-  {
-    "id": "20261227-1",
-    "origen": "visual",
-    "tipo": "pretil_puente",
-    "x": 214,
-    "z": 2815,
-    "cam": [
-      189.0,
-      46.0,
-      2815.0
-    ],
-    "detalle": "Paso elevado de la Autovía de Roquetas sobre la glorieta (214,2815): a ras de suelo, una placa gris/blanca triangular (pretil o estribo del puente) sobresale en la mediana y sube en cuña hasta el tablero, cortando la vista (sw4, c4d mirando al oeste). Puede ser el muro de la rampa acabando en punta; revisar si debe rematarse o recortarse.",
-    "reporte": null,
-    "prioridad": 3
   }
 ]
