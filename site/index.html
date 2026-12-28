@@ -1858,7 +1858,7 @@ function chunkMesh(P,U,I,mat,order,shadow){const C=320,buckets=new Map();for(let
 function curbStrip(G,P,off,y0,y1){for(let i=0;i<P.length-2;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L,nz=(bx-ax)/L;
   const x0=ax+nx*off,z0=az+nz*off,x1=bx+nx*off,z1=bz+nz*off,h0=H(x0,z0),h1=H(x1,z1),v=G.p.length/3;G.p.push(x0,h0+y0,z0,x1,h1+y0,z1,x1,h1+y1,z1,x0,h0+y1,z0);G.i.push(v,v+1,v+2,v,v+2,v+3)}}
 function roadMat(o){return new THREE.MeshLambertMaterial(Object.assign({side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3},o))}
-let ASPHE=null;const ISLANDS=[];const ROADPATHS=[];const WALKQ=[];const TALUD={p:[],i:[]};
+let ASPHE=null;const ISLANDS=[];const ROADPATHS=[];const WALKQ=[];const TALUD={p:[],i:[]};let TALN=0;
 /* altura del eje (perfil suavizado de conformTerrain) en cada punto de P, interpolada por distancia recorrida */
 function centerY(r,P){const n=P.length/2,o=new Float32Array(n);if(!r.cy||!r.dp){for(let i=0;i<n;i++)o[i]=H(P[i*2],P[i*2+1]);return o}const D=r.dp,m=D.length/2,cum=[0];for(let i=1;i<m;i++)cum.push(cum[i-1]+Math.hypot(D[i*2]-D[i*2-2],D[i*2+1]-D[i*2-1]));
   let s=0,j=0;for(let i=0;i<n;i++){if(i>0)s+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);while(j<m-2&&cum[j+1]<s)j++;const t=cum[j+1]>cum[j]?clamp((s-cum[j])/(cum[j+1]-cum[j]),0,1):0;o[i]=r.cy[j]+(r.cy[Math.min(m-1,j+1)]-r.cy[j])*t}return o}
@@ -1908,7 +1908,18 @@ function buildRoads(){
         if(PM){const keep=RIBYC;let s0=0;for(let q=0;q<P.length/2;q++)if(P[q*2]===PM[0]&&P[q*2+1]===PM[1]){s0=q;break}RIBYC=keep.slice(s0,s0+PM.length/2);
           ribbon(line,PM,.07,hw-.45,.14,4,false);ribbon(line,PM,.07,-(hw-.45),.14,4,false);if(r[4]!==2&&hw>3.5)ribbon(dash,PM,.075,0,.15,6,false);RIBYC=keep}}
       // talud: falda desde el borde del arcén hasta el terreno, para que la plataforma no quede «flotando»
-      for(const s of [-1,1])for(let i=0;i<P.length/2-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],L=Math.hypot(bx-ax,bz-az);if(L<.05)continue;const nx=-(bz-az)/L*s,nz=(bx-ax)/L*s,o=hw+1;const x0=ax+nx*o,z0=az+nz*o,x1=bx+nx*o,z1=bz+nz*o;const h0=H(x0,z0),h1=H(x1,z1),y0=clamp(RIBYC[i]+.05,h0,h0+.35)+.03,y1=clamp(RIBYC[i+1]+.05,h1,h1+.35)+.03,g0=H(x0+nx*3,z0+nz*3)-.4,g1=H(x1+nx*3,z1+nz*3)-.4;if(y0-g0<.3&&y1-g1<.3)continue;const v=TALUD.p.length/3;TALUD.p.push(x0,y0,z0,x1,y1,z1,x1+nx*3,g1,z1+nz*3,x0+nx*3,g0,z0+nz*3);TALUD.i.push(v,v+1,v+2,v,v+2,v+3)}RIBYC=null}
+      /* (2026-12-28) antes un cuadrilátero suelto por tramo con su normal: en las curvas se solapaban o dejaban huecos y cada losa se
+         sombreaba distinta (bordes en dientes de sierra entre calzada y mediana). Ahora franja continua con vértices compartidos y
+         normal a inglete en cada vértice, como ribbon() */
+      {const n=P.length/2,NX=[],NZ=[],KK=[];for(let i=0;i<n;i++){const x=P[i*2],z=P[i*2+1];const d1x=i>0?x-P[i*2-2]:0,d1z=i>0?z-P[i*2-1]:0,d2x=i<n-1?P[i*2+2]-x:0,d2z=i<n-1?P[i*2+3]-z:0;const l1=Math.hypot(d1x,d1z)||1,l2=Math.hypot(d2x,d2z)||1;let tx,tz,k=1;
+          if(i===0){tx=d2x/l2;tz=d2z/l2}else if(i===n-1){tx=d1x/l1;tz=d1z/l1}else{tx=d1x/l1+d2x/l2;tz=d1z/l1+d2z/l2;const L=Math.hypot(tx,tz);if(L<1e-3){tx=d1x/l1;tz=d1z/l1}else{tx/=L;tz/=L;k=1/Math.max(.7,(tx*d1x+tz*d1z)/l1)}}NX.push(-tz);NZ.push(tx);KK.push(k)}
+        /* falda corta y empinada (1,5 m hasta 30 cm bajo el terreno): el arcén queda como mucho 0,38 m sobre el terreno, y con 3 m de falda
+           casi plana el relieve la cortaba en escalera */
+        const TW=1.5;for(const s of [-1,1]){const o=hw+1,V=new Array(n).fill(-1),Y=[],G=[],HB=[],X0=[],Z0=[],X1=[],Z1=[];
+          for(let i=0;i<n;i++){const nx=NX[i]*s,nz=NZ[i]*s,k=KK[i];const x0=P[i*2]+nx*o*k,z0=P[i*2+1]+nz*o*k,x1=P[i*2]+nx*(o+TW)*k,z1=P[i*2+1]+nz*(o+TW)*k;const h0=H(x0,z0);X0.push(x0);Z0.push(z0);X1.push(x1);Z1.push(z1);HB.push(h0);Y.push(clamp(RIBYC[i]+.05,h0,h0+.35)+.03);G.push(H(x1,z1)-.3)}
+          const vx=i=>{if(V[i]<0){V[i]=TALUD.p.length/3;TALUD.p.push(X0[i],Y[i],Z0[i],X1[i],G[i],Z1[i])}return V[i]};
+          for(let i=0;i<n-1;i++){if(Math.hypot(P[i*2+2]-P[i*2],P[i*2+3]-P[i*2+1])<.05)continue;if((Y[i]-G[i]<.25&&Y[i+1]-G[i+1]<.25)||(Y[i]-HB[i]<.15&&Y[i+1]-HB[i+1]<.15))continue;TALN++;const a=vx(i),b=vx(i+1);TALUD.i.push(a,b,b+1,a,b+1,a+1)}}}
+      RIBYC=null}
     else if(cls===5){ribbon(asph,P,hw,0,6,6,true)}
     else if(cls===6)ribbon(prom,P,hw,0,3,3,true);else if(cls===7)ribbon(walk,P,hw,0,2,2,true);else if(cls===9)ribbon(pier,P,hw,0,4,4,true);
     if(r[4]!==2&&cls!==0&&((cls<=3&&!ow)||(cls<=2&&ow&&wpx>=56)||(cls===4&&!ow&&hw>2.9))){const jA=(nodes.get(r[5]+','+r[6])||0)>1,jB=(nodes.get(r[r.length-2]+','+r[r.length-1])||0)>1,PD=trimP(P,jA?hw+6:0,jB?hw+6:0);if(PD){const keep=RIBYC;if(keep){let s0=0;for(let q=0;q<P.length/2;q++)if(P[q*2]===PD[0]&&P[q*2+1]===PD[1]){s0=q;break}RIBYC=keep.slice(s0,s0+PD.length/2)}ribbon(dash,PD,.075,0,.15,6,false);RIBYC=keep}}
@@ -2017,7 +2028,7 @@ function buildRoads(){
   rbMesh(asph,aoRoad(viceRoad(roadMat({map:TX.asph}),1)),.05,3);ASPHE=asph;rbMesh(dash,roadMat({map:TX.dash,transparent:true,alphaTest:.5}),.06,4);rbMesh(line,roadMat({map:TX.solid}),.06,4);
   rbMesh(zeb,roadMat({map:TX.zebra,transparent:true,alphaTest:.5,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);rbMesh(stop,roadMat({map:TX.solid,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),.11,8);
   if(curbs.i.length)chunkMesh(curbs.p,null,curbs.i,new THREE.MeshLambertMaterial({color:0xcfccc4,side:THREE.DoubleSide}),0);
-  if(TALUD.i.length)chunkMesh(TALUD.p,null,TALUD.i,new THREE.MeshLambertMaterial({color:0xa89a7c,side:THREE.DoubleSide}),0);
+  console.log('env talud',TALN);if(TALUD.i.length)chunkMesh(TALUD.p,null,TALUD.i,new THREE.MeshLambertMaterial({color:0xa89a7c,side:THREE.DoubleSide}),0);
   console.log('env medians',buildMedians());buildRoundabouts();console.log('env struct',JSON.stringify(buildStructures()))}
 /* glorietas: isla central con césped, bordillo y palmeras */
 function buildRoundabouts(){const segs=WD.roads.filter(r=>r[4]===2&&r[0]<=5);const par=segs.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));const ends=new Map();
@@ -4793,7 +4804,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261227-0529';
+const BUILD_ID='20261228-0520';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */

@@ -989,5 +989,24 @@
     "fecha": "2026-12-27",
     "causa": "final del tablero del puente con barrera de 1 m y canto cortados en vertical, 2 m por encima del terraplén que cae hacia la glorieta",
     "arreglo": "f13_struct.js: barrera rebajada en rampa en los 8 m de cada extremo (strBarH) y aleta de estribo hasta el terreno en los 14 m de cada extremo (strWing), para todos los puentes"
+  },
+  {
+    "id": "20261220-2",
+    "origen": "visual",
+    "tipo": "mediana_irregular",
+    "x": 172,
+    "z": 3333,
+    "cam": [
+      172,
+      125,
+      3333
+    ],
+    "detalle": "Autovía de Roquetas (oeste), junto a la salida hacia Avenida de las Losas: las medianas/arcenes blancos entre la autovía y los ramales tienen bordes en zigzag y cuñas puntiagudas que se meten en la tierra (cenital y a ras de suelo). Lo mismo, más suave, en (194,2687) junto a Av. de Carlos III. Detalle visual, no afecta a la conducción. | 2026-12-22 (Inspector): el mismo borde en dientes de sierra negros entre calzada y mediana verde sigue hasta (122,3406) (curvatura 1,31 m). | 2026-12-28 Mecánico: reproducido en cenital (22 y 60 m) y a ras de suelo en (160,3345) y (122,3406). La franja clara con dientes es el talud de la autovía (falda desde el borde del arcén hasta el terreno). Arreglado en f3_world3d.js para todas las autovías: el talud era un cuadrilátero suelto por tramo (solapes y huecos en las curvas, cada losa con su sombreado) y una falda de 3 m casi plana (de +0,38 m a −0,4 m) que el relieve cortaba en escalera; ahora es una franja continua con normales a inglete, de 1,5 m hasta 30 cm bajo el terreno, y solo donde el arcén queda más de 15 cm sobre el terreno.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "arreglado",
+    "fecha": "2026-12-28",
+    "causa": "talud de autovía hecho con cuadriláteros sueltos por tramo y falda de 3 m casi plana que el terreno (rejilla de 6 m) cortaba en dientes de sierra",
+    "arreglo": "f3_world3d.js: talud en franja continua con vértices compartidos y normal a inglete, 1,5 m de ancho hasta 0,3 m bajo el terreno, y solo donde el borde del arcén queda >15 cm sobre el terreno (todas las autovías cls 0)"
   }
 ]

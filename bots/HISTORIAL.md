@@ -770,3 +770,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 286 calls, 744 508 tris, 218 texturas, 2254 geometrías (depende del punto de vista al medir).
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 1-0, 5: 3-1).
 - Cola: 17 fallos.
+
+## 2026-12-28 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, e42c57d).
+- Cola: 17 fallos. Los de prioridad 1-2 ya están revisados muchas veces sin arreglo posible (geometría de OSM o cuestas reales); este turno se trabajó 20261220-2, que nunca había revisado el Mecánico, y se reverificó 20261223-1.
+  - 20261220-2 (172,3333 y 122,3406, Autovía de Roquetas): ARREGLADO. Causa: la franja clara con dientes de sierra era el talud de la autovía (`f3_world3d.js`, rama cls 0 de `buildRoads`): (1) un cuadrilátero suelto por tramo, con su normal, que en las curvas se solapaba o dejaba huecos y se sombreaba distinto en cada losa; (2) una falda de 3 m casi plana (el arcén queda como mucho 0,38 m sobre el terreno por el tope de `rbMesh`, y bajaba hasta 0,4 m bajo tierra), así que el relieve de la rejilla de 6 m la cortaba en escalera; (3) se ponía también donde el arcén va a ras de suelo. Arreglo general en todas las autovías: franja continua con vértices compartidos y normal a inglete (como `ribbon`), de 1,5 m hasta 0,3 m bajo el terreno, y solo donde el borde del arcén queda más de 15 cm sobre el terreno (nuevo diagnóstico `env talud`: 7445 tramos). Comprobado en cenital (22, 50 y 60 m) y a ras de suelo en (160,3345), (122,3406), (172,3333) y (194,2687): bordes rectos, sin huecos ni losas flotando.
+  - 20261223-1 (3596,1526): reverificado; la esquina pavimentada sigue siendo ancha hasta las fachadas, sin flotar. Sin arreglar.
+- Pruebas: compilación OK; dbgload sin errores (solo ERR_TUNNEL); paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-2, 7: 1-3, 5: 4-2).
+- Rendimiento (perf2, nr): 367 calls, 648 207 tris (+0,8 %), 211 texturas, 2253 geometrías (antes 367 / 643 103).
+- Cola: 16 fallos.

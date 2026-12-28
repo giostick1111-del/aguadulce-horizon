@@ -173,28 +173,13 @@
     "prioridad": 3
   },
   {
-    "id": "20261220-2",
-    "origen": "visual",
-    "tipo": "mediana_irregular",
-    "x": 172,
-    "z": 3333,
-    "cam": [
-      172,
-      125,
-      3333
-    ],
-    "detalle": "Autovía de Roquetas (oeste), junto a la salida hacia Avenida de las Losas: las medianas/arcenes blancos entre la autovía y los ramales tienen bordes en zigzag y cuñas puntiagudas que se meten en la tierra (cenital y a ras de suelo). Lo mismo, más suave, en (194,2687) junto a Av. de Carlos III. Detalle visual, no afecta a la conducción. | 2026-12-22 (Inspector): el mismo borde en dientes de sierra negros entre calzada y mediana verde sigue hasta (122,3406) (curvatura 1,31 m).",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261223-1",
     "origen": "visual",
     "tipo": "acera_irregular",
     "x": 3596,
     "z": 1526,
     "cam": null,
-    "detalle": "Calle Puerto de Navacerrada / Calle Lago de San Mauricio (cruce en curva): la acera de la derecha (sentido oeste) es una explanada de baldosas muy ancha que sube en rampa hasta unos bloques blancos sueltos, y encima asoma un montículo de tierra liso de la ladera que tapa el pie de los edificios. Visto en sw9 y a ras de suelo (cámara a 1,6 m 10 m antes del cruce). Parece la rejilla del terreno y la acera estirada, no una plaza real. | 2026-12-25 Mecánico: con el arreglo de esquinas de 20261222-3 (esquinas partidas para seguir el terreno) la explanada de esta esquina ya no flota sobre la ladera, pero sigue siendo muy ancha y se ve la ladera detrás; falta reverificar con la vista sw9 de la semilla 357.",
+    "detalle": "Calle Puerto de Navacerrada / Calle Lago de San Mauricio (cruce en curva): la acera de la derecha (sentido oeste) es una explanada de baldosas muy ancha que sube en rampa hasta unos bloques blancos sueltos, y encima asoma un montículo de tierra liso de la ladera que tapa el pie de los edificios. Visto en sw9 y a ras de suelo (cámara a 1,6 m 10 m antes del cruce). Parece la rejilla del terreno y la acera estirada, no una plaza real. | 2026-12-25 Mecánico: con el arreglo de esquinas de 20261222-3 (esquinas partidas para seguir el terreno) la explanada de esta esquina ya no flota sobre la ladera, pero sigue siendo muy ancha y se ve la ladera detrás; falta reverificar con la vista sw9 de la semilla 357. | 2026-12-28 Mecánico: reverificado a ras de suelo y en cenital (50 m): la esquina pavimentada sigue siendo ancha (llega hasta las fachadas del Catastro) y detrás se ve la ladera real; no flota. Sin arreglar.",
     "reporte": null,
     "prioridad": 3
   }
