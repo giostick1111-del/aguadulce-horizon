@@ -760,3 +760,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Nota: `dbgload.py` se lanza solo (`python3 dbgload.py`); con `run.py` falla porque abre su propio navegador. Las pruebas en paralelo se quedan sin memoria: pasarlas una a una.
 - Publicado: workflow «Publicar juego» de 814e480 terminado en success.
 - Cola: 17 fallos.
+
+## 2026-12-28 — Inspector (semilla 362)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, 4a09700).
+- 0 fallos nuevos.
+- Inspección automática: 6 baches >1,2 m, los mismos de siempre (Bonalgua 3502,1525 2,32 m; Piqueras 3421,1507 1,56; Manzanal 3395,1507 1,54; Autovía de Roquetas 122,3406 1,31 y 198,2719 1,25; Guadarrama 3450,1512 1,24). Capturas a ras de suelo (2 m) de los 5 primeros en dos direcciones: cuestas de las calles Puerto en ladera sin escalones nuevos; en Piqueras y Manzanal una de las cámaras quedó contra una fachada (no es fallo); 122,3406 y 198,2719 ya en cola (20261220-2 / 20261124-6). Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (440,3112); sw1 (1800,2737); sw2 (145,2806) glorieta bajo el paso elevado; sw3 (2609,2193) Calle Galán, explanada de tierra; sw4 (2176,2401) la cámara quedó dentro de la manzana (revisado en cenital y desde 3 lados: patio interior de tierra, bien); sw5 (1207,2552); sw6 (598,1866) glorieta de la Autovía de Roquetas; sw7 (497,2794); sw8 (2127,2753) contenedores (no papeleras); sw9 (678,3087).
+- Motos 5–8 en Calle Montiel (1207,2552), vista lateral y vista interior (camMode 2): bien las 4 (a 0,05 m del suelo, piloto, manillar y retrovisores correctos); 11/23/35/42 km/h a los 6 s.
+- Rendimiento (inspector, sin reportes): 286 calls, 744 508 tris, 218 texturas, 2254 geometrías (depende del punto de vista al medir).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 1-0, 5: 3-1).
+- Cola: 17 fallos.
