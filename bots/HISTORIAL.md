@@ -780,3 +780,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 367 calls, 648 207 tris (+0,8 %), 211 texturas, 2253 geometrías (antes 367 / 643 103).
 - Cola: 16 fallos.
 - Publicado: workflow «Publicar juego» de b41131c terminado en success.
+
+## 2026-12-29 — Inspector (semilla 363)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado otra vez: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (`main`, al día con origin, c922ea6).
+- 0 fallos nuevos.
+- Inspección automática: los 6 baches de siempre >1,2 m (Bonalgua 3502,1525 2,32 m; Piqueras 3421,1507 1,56; Manzanal 3395,1507 1,54; Autovía de Roquetas 122,3406 1,31 y 198,2719 1,25; Guadarrama 3450,1512 1,24). Capturas a ras de suelo (2 m): cuestas de las calles Puerto en ladera, sin escalones nuevos (varias cámaras quedaron contra fachadas o el talud, no es fallo); Autovía de Roquetas con el talud nuevo continuo, bien. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (496,907) Carretera de Alicún; sw1 (3702,1500); sw2 (2031,1267) Calle Baqueira Beret; sw3 (654,2955); sw4 (2534,2234); sw5 (345,1725) Autovía del Mediterráneo (la columna rosa es el aro de carrera); sw6 (1764,2459) glorieta; sw7 (3912,1815) muro de contención junto al puerto; sw8 (3132,2714) Paseo Marítimo, sombrillas de playa; sw9 (547,3105) Calle Sierra Alhamilla.
+- Nota: en las capturas sw* el cartel de calle del HUD va una captura por detrás (se repite el nombre de la anterior); es el tiempo de refresco del cartel, no un fallo del mapa.
+- Motos 5–8 en Calle Movimiento Indaliano (2031,1267), vista lateral, trasera y vista interior (camMode 2): bien las 4 (piloto, manillar y retrovisores correctos); 7/14/22/26 km/h a los 1,8 s girando.
+- Rendimiento (inspector, sin reportes): 365 calls, 467 383 tris, 218 texturas, 2254 geometrías (depende del punto de vista al medir).
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 5-3, 5: 2-1).
+- Cola: 16 fallos (sin cambios).
