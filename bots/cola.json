@@ -70,21 +70,6 @@
     "prioridad": 2
   },
   {
-    "id": "20261128-1",
-    "origen": "visual",
-    "tipo": "estribo_puente",
-    "x": 932,
-    "z": 1179,
-    "cam": [
-      932.0,
-      null,
-      1154.0
-    ],
-    "detalle": "Paso superior sobre la Autovía del Mediterráneo (zona Camino de la Gamberra): el terraplén de tierra junto al estribo termina en un corte vertical pegado a la pila de hormigón, y la tierra sube por encima de la calzada lateral (la cámara al azar sw6 quedó metida dentro del terraplén). Desde arriba, el tablero del puente acaba en una punta triangular que se solapa con la calzada siguiente. Distinto de los baches ya confirmados de la zona (20261122-15, 20261123-2). | 2026-11-28 Mecánico: reproducido (terraplén de acceso del paso superior cortado en vertical junto a la pila, y punta triangular del tablero en la vista cenital). Sin arreglar este turno: nudo de varios ramales (f13_struct + conformTerrain), se deja para otro turno.",
-    "reporte": null,
-    "prioridad": 2
-  },
-  {
     "id": "20261205-1",
     "origen": "visual",
     "tipo": "calzada_ladera",

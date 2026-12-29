@@ -19,7 +19,15 @@ function strPrep(){if(STR.prepped)return;STR.prepped=true;const conn=new Map();
           const s=st.S[i]+(st.S[i+1]-st.S[i])*t,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(s<3||s>st.L-3)continue;const y=st.hA+(st.hB-st.hA)*s/st.L;st.over=true;if(y-6.4>.8||H(x,z)>y-1)(r.under||(r.under=[])).push({x,z,y:Math.max(.8,y-6.4),st})}}}}
   // puentes que en el terreno real no tienen gálibo (tablero a ras o por debajo del suelo): calle normal a ras de suelo
   STR.list=STR.list.filter(st=>{if(st.kind!=='b')return true;const P=st.P,n=P.length/2;let gap=0;for(let i=0;i<n;i+=3){const y=st.hA+(st.hB-st.hA)*st.S[i]/st.L;gap=Math.max(gap,y-H(P[i*2],P[i*2+1]))}let low=1e9;for(let i=0;i<n;i+=3){const y=st.hA+(st.hB-st.hA)*st.S[i]/st.L;low=Math.min(low,y-H(P[i*2],P[i*2+1]))}
-    const ok=st.over?(st.L>=40&&low>-.6):gap>=3;if(!ok){st.r[4]=0;return false}return true});
+    const ok=st.over?(st.L>=40&&low>-.6):gap>=3;st.gap=gap;st.low=low;if(!ok){st.drop=true;return true}return true});
+  /* calzadas gemelas de un viaducto (una por sentido, ramales paralelos): si una se queda como puente, las paralelas que en OSM también son puente
+     y solo fallan por gálibo (rambla poco honda) siguen siendo puente, en vez de un terraplén de tierra pegado a las pilas del tablero vecino */
+  {const kept=STR.list.filter(s=>s.kind==='b'&&!s.drop);let tw=0;const dP=(Q,x,z)=>{let d=1e9;for(let i=0;i<Q.length-2;i+=2)d=Math.min(d,distSeg(x,z,Q[i],Q[i+1],Q[i+2],Q[i+3]));return d};
+    for(const st of STR.list){if(!st.drop||st.over||st.L<20||st.gap<1.5||st.low<-.6)continue;const P=st.P,n=P.length/2,tx=P[n*2-2]-P[0],tz=P[n*2-1]-P[1],tl=Math.hypot(tx,tz)||1;
+      for(const B of kept){const m=B.P.length/2,bx=B.P[m*2-2]-B.P[0],bz=B.P[m*2-1]-B.P[1],bl=Math.hypot(bx,bz)||1;if(Math.abs(tx*bx+tz*bz)/(tl*bl)<.94)continue;
+        let ok=true;for(let i=0;i<n;i+=2)if(dP(B.P,P[i*2],P[i*2+1])>26){ok=false;break}if(ok){st.drop=false;tw++;break}}}
+    STR.twinKept=tw}
+  STR.list=STR.list.filter(st=>{if(st.drop){st.r[4]=0;return false}return true});
   const keep=new Set(STR.list);for(const r of WD.roads)if(r.under)r.under=r.under.filter(u=>keep.has(u.st));}
 function clearUnder(st,hA,hB){const P=st.P,n=P.length/2,h=TG.h,nx=TG.nx,nz=TG.nz,R=st.hw+1.5;
   for(let i=0;i<n-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;const x0=Math.max(0,Math.floor((Math.min(ax,bx)-R)/GS)),x1=Math.min(nx-1,Math.ceil((Math.max(ax,bx)+R)/GS)),z0=Math.max(0,Math.floor((Math.min(az,bz)-R)/GS)),z1=Math.min(nz-1,Math.ceil((Math.max(az,bz)+R)/GS));
@@ -31,9 +39,18 @@ function strFinish(){// tras ajustar el terreno: alturas definitivas de los extr
   const n0=STR.list.length;STR.list=STR.list.filter(st=>{if(st.kind!=='b')return true;const P=st.P,n=P.length/2,hA=H(P[0],P[1]),hB=H(P[n*2-2],P[n*2-1]);let clr=false;for(let i=0;i<n;i++){const y=hA+(hB-hA)*st.S[i]/st.L;const ab=Math.min(st.S[i],st.L-st.S[i])<8;// junto a los estribos el tablero ya va pegado al suelo: se tolera más
         const g=y-H(P[i*2],P[i*2+1]);if(g<(ab?-1.5:-.6)){if(!ab&&st.over&&g>-4){clr=true;continue}st.r[4]=0;return false}}if(clr)clearUnder(st,hA,hB);return true});
   const removed=n0-STR.list.length;if(removed){const keep=new Set(STR.list);for(const r of WD.roads)if(r.under)r.under=r.under.filter(u=>keep.has(u.st));return removed}
-  for(const st of STR.list){const P=st.P,n=P.length/2;if(st.kind!=='p'){st.hA=H(P[0],P[1]);st.hB=H(P[n*2-2],P[n*2-1])}else st.hA=H(P[0],P[1]);
+  for(const st of STR.list){const P=st.P,n=P.length/2;if(st.kind!=='p'){st.hA=H(P[0],P[1]);st.hB=H(P[n*2-2],P[n*2-1])}else st.hA=H(P[0],P[1]);if(st.kind==='b')strEndCap(st);
     for(let i=0;i<n-1;i++){const x0=Math.min(P[i*2],P[i*2+2])-st.hw-2,x1=Math.max(P[i*2],P[i*2+2])+st.hw+2,z0=Math.min(P[i*2+1],P[i*2+3])-st.hw-2,z1=Math.max(P[i*2+1],P[i*2+3])+st.hw+2;
       for(let gz=Math.floor(z0/16);gz<=Math.floor(z1/16);gz++)for(let gx=Math.floor(x0/16);gx<=Math.floor(x1/16);gx++){const k=gz*1000+gx;let l=STR.grid.get(k);if(!l)STR.grid.set(k,l=[]);l.push([st,i])}}}strTwins();STR.ready=true}
+/* junto a los estribos el tablero va casi a ras de suelo y su altura sale del terreno en el eje: con ladera de través, los nodos de la rejilla bajo las esquinas
+   quedaban por encima del tablero y la tierra asomaba sobre el asfalto (el final del puente se veía en punta). Se dejan 12 cm bajo el tablero en sus primeros/últimos
+   10 m y en los 3 m de junta con la calle que sigue */
+function strEndCap(st){const P=st.P,n=P.length/2,h=TG.h,nx=TG.nx,nz=TG.nz,R=st.hw+1.5;let c=0,mx=0;
+  for(const k of [0,n-1]){const k2=k===0?Math.min(n-1,5):Math.max(0,n-6);let ix=P[k2*2]-P[k*2],iz=P[k2*2+1]-P[k*2+1];const L=Math.hypot(ix,iz)||1;ix/=L;iz/=L;const ex=P[k*2],ez=P[k*2+1],s0=k===0?0:st.L,sg=k===0?1:-1;
+    const x0=Math.max(0,Math.floor((ex-16)/GS)),x1=Math.min(nx-1,Math.ceil((ex+16)/GS)),z0=Math.max(0,Math.floor((ez-16)/GS)),z1=Math.min(nz-1,Math.ceil((ez+16)/GS));
+    for(let gz=z0;gz<=z1;gz++)for(let gx=x0;gx<=x1;gx++){const q=gz*nx+gx;if(h[q]<0)continue;const x=gx*GS,z=gz*GS,a=(x-ex)*ix+(z-ez)*iz,l=Math.abs((x-ex)*-iz+(z-ez)*ix);if(a<-5||a>10||l>R)continue;
+      const y=strY(st,s0+sg*clamp(a,0,st.L))-.12;if(h[q]>y){mx=Math.max(mx,h[q]-y);h[q]=y;c++}}}
+  STR.capN=(STR.capN||0)+c;STR.capMax=Math.max(STR.capMax||0,mx)}
 /* puentes gemelos (una calzada por sentido, como el de Carlos III sobre la rambla junto a El Parador):
    un único tablero continuo entre ambas calzadas con mediana de hormigón, sin pretiles solapados en medio */
 function strTwins(){const B=STR.list.filter(s=>s.kind==='b');for(const st of B){st.inSd=0;st.inO=0;st.med=false}
@@ -138,7 +155,7 @@ function buildStructures(){const C=SGB(),A=SGB(),M=SGB(),Lt=SGB(),D=SGB();const 
   // líneas en el tablero
   const ln=RB();for(const st of STR.list){if(st.kind==='p')continue;const P=st.P;const hR=st.inSd===1?Math.min(st.hw,st.inO-.35):st.hw,hL=st.inSd===-1?Math.min(st.hw,st.inO-.35):st.hw;ribbon(ln,P,.07,hR-.35,.14,4,false);ribbon(ln,P,.07,-(hL-.35),.14,4,false)}
   if(ln.i.length){for(let i=0;i<ln.p.length;i+=3)ln.p[i+1]=GH(ln.p[i],ln.p[i+2])+.08;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ln.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(ln.u,2));g.setIndex(ln.i);g.computeVertexNormals();const m=new THREE.Mesh(g,roadMat({map:TX.solid}));m.renderOrder=4;m.frustumCulled=false;scene.add(m)}
-  return{n:STR.list.length,abut,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
+  return{n:STR.list.length,tw:STR.twinKept||0,cap:[STR.capN||0,+(STR.capMax||0).toFixed(2)],abut,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
 /* ¿el punto está libre de calzadas (de coches)? para farolas, señales y mobiliario */
 let _RCG=null;
 function roadFree(x,z,m){if(!_RCG){_RCG=new Map();for(const rp of ROADPATHS){if(rp.cls>5||rp.cls===4.5)continue;const P=rp.P;for(let i=0;i<P.length-2;i+=2){const x0=Math.min(P[i],P[i+2])-rp.hw-2,x1=Math.max(P[i],P[i+2])+rp.hw+2,z0=Math.min(P[i+1],P[i+3])-rp.hw-2,z1=Math.max(P[i+1],P[i+3])+rp.hw+2;

@@ -1008,5 +1008,24 @@
     "fecha": "2026-12-28",
     "causa": "talud de autovía hecho con cuadriláteros sueltos por tramo y falda de 3 m casi plana que el terreno (rejilla de 6 m) cortaba en dientes de sierra",
     "arreglo": "f3_world3d.js: talud en franja continua con vértices compartidos y normal a inglete, 1,5 m de ancho hasta 0,3 m bajo el terreno, y solo donde el borde del arcén queda >15 cm sobre el terreno (todas las autovías cls 0)"
+  },
+  {
+    "id": "20261128-1",
+    "origen": "visual",
+    "tipo": "estribo_puente",
+    "x": 932,
+    "z": 1179,
+    "cam": [
+      932.0,
+      null,
+      1154.0
+    ],
+    "detalle": "Paso superior sobre la Autovía del Mediterráneo (zona Camino de la Gamberra): el terraplén de tierra junto al estribo termina en un corte vertical pegado a la pila de hormigón, y la tierra sube por encima de la calzada lateral (la cámara al azar sw6 quedó metida dentro del terraplén). Desde arriba, el tablero del puente acaba en una punta triangular que se solapa con la calzada siguiente. Distinto de los baches ya confirmados de la zona (20261122-15, 20261123-2). | 2026-11-28 Mecánico: reproducido (terraplén de acceso del paso superior cortado en vertical junto a la pila, y punta triangular del tablero en la vista cenital). Sin arreglar este turno: nudo de varios ramales (f13_struct + conformTerrain), se deja para otro turno. | 2026-12-29 Mecánico: ARREGLADO (ver causa y arreglo).",
+    "reporte": null,
+    "prioridad": 2,
+    "estado": "arreglado",
+    "fecha": "2026-12-29",
+    "causa": "En OSM el cruce de la Autovía del Mediterráneo sobre la Rambla de las Hortichuelas son varios puentes paralelos (las dos calzadas y el ramal), pero solo se conservaba uno: los demás no pasaban la regla de 3 m de gálibo (rambla poco honda) y se volvían terraplén de tierra pegado a las pilas del tablero vecino, por encima de la calzada lateral. Además, en los extremos de los puentes la altura del tablero sale del terreno en el eje, y con ladera de través la tierra bajo las esquinas quedaba por encima del asfalto: el final del tablero se veía en punta («^») con tierra entre el puente y la calle siguiente.",
+    "arreglo": "f13_struct.js (reglas generales): (1) puentes gemelos: un puente de OSM que solo falla por gálibo (≥1,5 m), mide ≥20 m, no queda enterrado y va paralelo (cos ≥0,94) a menos de 26 m de un puente conservado sigue siendo puente (2 en el mapa, los dos aquí); (2) strEndCap: en los primeros/últimos 10 m de cada tablero y 5 m de junta, los nodos de la rejilla del terreno quedan 12 cm bajo el tablero (80 nodos). Revisados en captura los 26 extremos de los 13 puentes."
   }
 ]
