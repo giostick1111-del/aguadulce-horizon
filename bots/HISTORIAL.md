@@ -801,3 +801,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 367 calls, 645 343 tris (antes 367 / 648 207), 211 texturas, 2253 geometrías.
 - Cola: 15 fallos.
 - Publicado: workflow «Publicar juego» de fecbc04 terminado en success (el clon estaba en HEAD suelto: se subió con `push origin HEAD:main`, avance rápido sin forzar).
+
+## 2026-12-30 — Inspector (semilla 364)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, 45b9c2a).
+- 0 fallos nuevos.
+- Inspección automática: los 6 baches de siempre >1,2 m (Bonalgua 3502,1525 2,32 m; Piqueras 3421,1507 1,56; Manzanal 3395,1507 1,54; Autovía de Roquetas 122,3406 1,31 y 198,2719 1,25; Guadarrama 3450,1512 1,24). Capturas a ras de suelo (2 m): cuestas de las calles Puerto en ladera, sin escalones nuevos (una cámara quedó contra una fachada, no es fallo); Autovía de Roquetas con el talud continuo, bien. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (3668,1796) cruce con paso de cebra; sw1 (556,3329) avenida con locales; sw2 (1859,1782) calle entre campos; sw3 (2810,2460) Paseo de los Sauces; sw4 (3350,1935) glorieta con palmeras; sw5 (462,2954) Calle Mármoles; sw6 (153,3364) autovía con mediana; sw7 (3295,1617) Calle Nápoles; sw8 (657,3369) terraza con sombrillas; sw9 (192,2529) arcén de autovía junto al campo.
+- Motos 5–8 en Calle Nápoles (3295,1617), vista lateral, trasera y vista interior (camMode 2): bien las 4 (piloto, manillar y retrovisores correctos, ruedas en el suelo, 5 cm); 6/13/21/25 km/h a los 1,8 s girando.
+- Rendimiento (inspector, sin reportes): 315 calls, 390 316 tris, 220 texturas, 2253 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 2-0).
+- Cola: 15 fallos (sin cambios).
