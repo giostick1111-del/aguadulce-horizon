@@ -811,3 +811,12 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 315 calls, 390 316 tris, 220 texturas, 2253 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 42, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 2-2, 5: 2-0).
 - Cola: 15 fallos (sin cambios).
+
+## 2026-12-30 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, e130e1b).
+- Cola: 15 fallos. Este turno se revisaron los que el Mecánico no miraba desde noviembre y los de aceras en cuña:
+  - 20261127-3 (Calle Ribadelago, 670,3395): NO REPRODUCIBLE. Fachadas a 4,6–5,8 m del eje (norte) y 5,6–6,2 m (sur), calzada 7,6 m: acera mínima 0,8 m (x 560), el resto 1–2,4 m; ninguna de 0,5 m. Pasado a procesados.
+  - 20261127-2 (Fray Leopoldo / Latón, 3380,1600): NO ES FALLO. Los surcos cada ~24 m coinciden en la ortofoto PNOA con las separaciones de los bloques de adosados y están en el MDT05; la casa de una planta se ve entera desde (3392,1606). Pasado a procesados.
+  - 20261124-4 y 20261216-2 (Islas Baleares / de la Escucha / Menorca): sin arreglar. Se midió en todo el mapa: 0 de 43 130 vértices de acera sobre asfalto ajeno; las cuñas son las isletas de acera entre ramales de OSM que se juntan. Se probaron dos reglas generales (acera sin mínimo de 1,2 m junto a otra calzada; cortar la acera donde un tramo entre vértices pisa otra calzada, 83 tramos en el mapa): ninguna cambia estos dos sitios, así que se deshicieron y no se publicaron.
+- Juego sin cambios (no se tocó `osm/` ni `site/`); por eso no se pasaron las pruebas de regresión ni se recompiló `site/index.html`.
+- Cola: 13 fallos.
