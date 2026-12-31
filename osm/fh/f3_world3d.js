@@ -403,7 +403,14 @@ let SHOPUP=0;function buildBuildings(webgl2){
   const CH=256,CW=Math.ceil(WM/CH),map=new Map();const getG=b=>{const k=clamp(Math.floor((b.z0+b.z1)/2/CH),0,99)*CW+clamp(Math.floor((b.x0+b.x1)/2/CH),0,CW-1);let g=map.get(k);if(!g){g=GB();map.set(k,g)}return g};
   const col=new THREE.Color(),stone=new THREE.Color('#d8cdb8');
   // alturas de todos los edificios antes de levantar paredes: hace falta saber cuánto tapa el vecino
-  for(const b of BL){let hx=-1e9,hn=1e9;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y>hx)hx=y;if(y<hn)hn=y}b._B=Math.max(hn,hx-2.2);
+  let PCALLE=0,PCMAX=0;const PCP=[];for(const b of BL){let hx=-1e9,hn=1e9;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y>hx)hx=y;if(y<hn)hn=y}
+    /* planta baja a la cota de la calle: el suelo de la calle (rebajado al trazar la calzada) puede quedar más bajo en mitad de una fachada que en sus
+       esquinas (calle sin salida que muere en la fachada, calle que pasa en vaguada): se mira también el terreno a lo largo de las paredes pegadas a una
+       calzada, no solo en los vértices (antes quedaba un zócalo liso de hasta 1,5 m entre la calle y los escaparates) */
+    let hs=hn;if(b.kind!==6)for(let i=0,n=b.p.length/2;i<n;i++){const ax=b.p[i*2],az=b.p[i*2+1],j=(i+1)%n,cx=b.p[j*2],cz=b.p[j*2+1],L=Math.hypot(cx-ax,cz-az);
+      for(let s=1.5;s<L-.5;s+=1.5){const x=ax+(cx-ax)*s/L,z=az+(cz-az)*s/L,y=H(x,z);if(y<hs-.05){const rn=roadNear(x,z,0,7,false);if(rn&&rn.d<2.5)hs=y}}}
+    if(hs<hn-.05&&hn>hx-2.2){const nb=Math.max(hs,hx-2.2);PCALLE++;PCMAX=Math.max(PCMAX,hn-nb);PCP.push([Math.round((b.x0+b.x1)/2),Math.round((b.z0+b.z1)/2),+(hn-nb).toFixed(2)])}
+    b._B=Math.max(hs,hx-2.2);
     /* bajos comerciales en ladera (locales a pie de calle): el suelo de la tienda va a la cota de la acera baja y la parte de atrás queda metida en el cerro,
        con la cubierta a la altura de la calle alta (antes el edificio se subía hasta 2,2 m y los escaparates quedaban sobre un zócalo) */
     if(hx-hn>1&&hx-hn<=8&&b.kind===3&&b.lv<=3&&((b.area<1800&&b.lv<=2)||b.use===42)){let lx=0,lz=0;for(let i=0;i<b.p.length;i+=2)if(H(b.p[i],b.p[i+1])===hn){lx=b.p[i];lz=b.p[i+1]}
@@ -414,6 +421,7 @@ let SHOPUP=0;function buildBuildings(webgl2){
       const ru=roadNear(ux,uz,0,7,false),rl=roadNear(lx,lz,0,7,false);if(ru&&ru.d<6&&(!rl||rl.d>ru.d+3)){b._B=hx-.05;b.frontUp=1;SHOPUP++}}
     // edificios del muelle: la planta baja a la cota del muelle aunque por detrás se metan en la ladera (como los reales, adosados al cerro)
     if(PMASK&&hn<=PDECK+.05&&portBld((b.x0+b.x1)/2,(b.z0+b.z1)/2))b._B=PDECK;b._top=b._B+b.h}
+  console.log('env planta calle',PCALLE,+PCMAX.toFixed(2),JSON.stringify(PCP.sort((a,b)=>b[2]-a[2]).slice(0,8)));
   /* tramos de pared compartidos con el edificio de al lado (medianeras): no se dibujan hasta la altura del vecino.
      Dos caras en el mismo plano se pelean por pintarse y eso daba los parpadeos de textura y de sombra */
   let onx=0,onz=0;const cover=(b,a,c)=>{const L=Math.hypot(c[0]-a[0],c[1]-a[1]),dx=(c[0]-a[0])/L,dz=(c[1]-a[1])/L,out=[];const gx0=clamp(Math.floor((Math.min(a[0],c[0])-1)/GC),0,GWc-1),gx1=clamp(Math.floor((Math.max(a[0],c[0])+1)/GC),0,GWc-1),gz0=clamp(Math.floor((Math.min(a[1],c[1])-1)/GC),0,GHc-1),gz1=clamp(Math.floor((Math.max(a[1],c[1])+1)/GC),0,GHc-1);const seen=new Set();

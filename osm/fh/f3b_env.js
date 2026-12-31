@@ -105,7 +105,7 @@ function buildStreetLife(){
           if(ok){if(!run)run={pts:[],style:Math.floor(R()*4),gate:4+R()*8};run.pts.push([x,z,nx,nz]);if(run.pts.length>=run.gate){flush();u+=0}}else flush()}}
       flush()}}
   // muro de contención al fondo de las calles sin salida que acaban contra una ladera entre fachadas (antes el talud de tierra asomaba como un montículo)
-  const ends=[];let nDrop=0;const DROPS=[];
+  const ends=[];let nDrop=0;const ENDFAC=[];const DROPS=[];
   for(const r of WD.roads){const cls=r[0];if(cls<3||cls>4||r[4]===1||r[4]===3||r[4]===4)continue;const m=(r.length-5)/2;if(m<2)continue;const hw=r[1]*K/2,walkW=2.4;
     for(const e of [0,1]){const i=e?m-1:0,j=e?m-2:1;if((nodes.get(r[5+i*2]+','+r[6+i*2])||0)>1)continue;
       const te=r._te&&r._te[e],ex=te?te[0]:r[5+i*2]*K,ez=te?te[1]:r[6+i*2]*K,px=te?te[2]:r[5+j*2]*K,pz=te?te[3]:r[6+j*2]*K,L=Math.hypot(ex-px,ez-pz);if(L<2)continue;const dx=(ex-px)/L,dz=(ez-pz)/L,nx=-dz,nz=dx;
@@ -117,6 +117,9 @@ function buildStreetLife(){
       if(up-y0<1.2&&!drop)continue;
       let nb=0;for(const s of [-1,1]){let hit=false;for(const a of [1,-2,-5,-8])for(let d=-2;d<=12&&!hit;d+=1)if(houseAt(ex+nx*s*(hw+walkW+d)+dx*a,ez+nz*s*(hw+walkW+d)+dz*a))hit=true;if(hit)nb++}
       if(nb<2)continue;// solo entre fachadas
+      /* la calle muere contra la fachada de un edificio (a menos de 5 m por delante en todo el ancho de la calzada): la pared del edificio ya cierra el fondo; el muro blanco liso
+         quedaba delante de los escaparates cruzando la calzada (Calle Medina Azahara, 1416,2600) */
+      if(!drop){let fac=true;for(const o of [-hw*.8,0,hw*.8]){let hit=false;for(let t=1;t<=5&&!hit;t+=1)if(houseAt(ex+dx*t+nx*o,ez+dz*t+nz*o))hit=true;if(!hit){fac=false;break}}if(fac){ENDFAC.push([Math.round(ex),Math.round(ez),+dx.toFixed(2),+dz.toFixed(2)]);continue}}
       let t0=.6;if(drop){t0=hw+.3;for(let t=.5;t<=hw+4;t+=.5){if(H(ex+dx*t,ez+dz*t)<y0-.6){t0=Math.max(.6,t-.5);break}}}// el pretil en la arista donde empieza a caer el eje
       const o=hw+walkW+.4,ax=ex+dx*t0-nx*o,az=ez+dz*t0-nz*o,bx=ex+dx*t0+nx*o,bz=ez+dz*t0+nz*o;
       let lo=1e9;for(let k=0;k<=8;k++)lo=Math.min(lo,H(ax+(bx-ax)*k/8,az+(bz-az)*k/8));
@@ -154,7 +157,7 @@ function buildStreetLife(){
   const hc=hedges.map(()=>new THREE.Color(hedgeC[Math.floor(R()*3)]));
   plants(5,hedges);
   instanced(mergeParts([[new THREE.IcosahedronGeometry(.7,0),0,0,0,0,0,0,1.4,.7,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.5,0),.7,-.35,.2,0,0,0,1,1.2,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.35,0),-.6,-.5,.1,0,0,0,1,1.4,.8,'#3f6b2e']]),new THREE.MeshLambertMaterial({vertexColors:true}),flowers,flC);
-  return{cars:cars.length,walls:walls.length,ends:ends.length,pretiles:nDrop,pos:DROPS}}
+  console.log('env remates contra fachada',ENDFAC.length,JSON.stringify(ENDFAC));return{cars:cars.length,walls:walls.length,ends:ends.length,pretiles:nDrop,pos:DROPS}}
 
 /* ---- vegetación mediterránea: adelfas, pinos carrasco y matorral seco en las lomas ---- */
 function buildNature(){const R=lcg(99);const vc=new THREE.MeshLambertMaterial({vertexColors:true});

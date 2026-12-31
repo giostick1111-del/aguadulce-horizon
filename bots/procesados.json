@@ -1057,5 +1057,24 @@
     "fecha": "2026-12-30",
     "causa": "Medido otra vez (rayos cada 8 m a lo largo de Calle Ribadelago, idx 119 y 128, x 560–700): las fachadas del Catastro están a 4,6–5,8 m del eje por el norte y a 5,6–6,2 m por el sur, con calzada de 7,6 m; la acera más estrecha mide 0,8 m (x 560, lado norte) y el resto 1–2,4 m. No se ve ninguna acera de 0,5 m ni fachada pegada al bordillo (capturas a ras de suelo en los dos sentidos y cenital a 45 m). La asimetría que queda es el eje de OSM ~0,8 m descentrado entre fachadas.",
     "arreglo": "Sin cambios en el juego."
+  },
+  {
+    "id": "20261231-1",
+    "origen": "visual",
+    "tipo": "remate_calle",
+    "x": 1416,
+    "z": 2600,
+    "cam": [
+      1421.0,
+      58.3,
+      2630.0
+    ],
+    "detalle": "Calle sin nombre (cls 4, idx con 14 vértices, de (1428,2662) a (1416,2600)) entre casas blancas, zona Calle Medina Azahara: la calle acaba sin salida contra la fachada con escaparates de un bloque y justo delante, cruzando todo el ancho de la calzada, hay un bloque blanco liso sin textura de ~1,5 m de alto (como un muro o acera levantada sin bordillo). A ras de suelo (cámara 1,6 m en (1421,2630) mirando al norte) se ve como una losa blanca plana tapando la planta baja; parece el remate del final de calle o un murete sin material. Detalle visual, no bloquea (blockedAt del eje libre hasta el final).",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "arreglado",
+    "fecha": "2026-12-31",
+    "causa": "El «bloque blanco» era el muro de contención que se pone al fondo de las calles cls 3-4 sin salida que acaban contra una ladera entre fachadas (f3b_env.js): aquí la calle muere contra la fachada del bloque 4185 del Catastro, cuyo terreno sube detrás, y el muro liso de ~1,5 m quedaba 1,5 m delante de los escaparates cruzando la calzada. Además el bloque se apoyaba en la cota de sus esquinas (58,2 m) y no en la de la calle rebajada frente a su fachada (56,7 m), con 1 m de zócalo.",
+    "arreglo": "Reglas generales: (1) no se pone el muro de fondo si por delante del final, a menos de 5 m y en todo el ancho de la calzada, hay un edificio (su fachada ya cierra la calle): 2 finales en el mapa, (1416,2600) y (1142,2548); (2) buildBuildings mira también el terreno a lo largo de las paredes pegadas a una calzada (cada 1,5 m) para la cota de la planta baja, con el tope de 2,2 m de siempre: 29 edificios, máx. 1,04 m (este), el resto ≤0,43 m."
   }
 ]

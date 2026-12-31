@@ -2077,7 +2077,14 @@ let SHOPUP=0;function buildBuildings(webgl2){
   const CH=256,CW=Math.ceil(WM/CH),map=new Map();const getG=b=>{const k=clamp(Math.floor((b.z0+b.z1)/2/CH),0,99)*CW+clamp(Math.floor((b.x0+b.x1)/2/CH),0,CW-1);let g=map.get(k);if(!g){g=GB();map.set(k,g)}return g};
   const col=new THREE.Color(),stone=new THREE.Color('#d8cdb8');
   // alturas de todos los edificios antes de levantar paredes: hace falta saber cuánto tapa el vecino
-  for(const b of BL){let hx=-1e9,hn=1e9;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y>hx)hx=y;if(y<hn)hn=y}b._B=Math.max(hn,hx-2.2);
+  let PCALLE=0,PCMAX=0;const PCP=[];for(const b of BL){let hx=-1e9,hn=1e9;for(let i=0;i<b.p.length;i+=2){const y=H(b.p[i],b.p[i+1]);if(y>hx)hx=y;if(y<hn)hn=y}
+    /* planta baja a la cota de la calle: el suelo de la calle (rebajado al trazar la calzada) puede quedar más bajo en mitad de una fachada que en sus
+       esquinas (calle sin salida que muere en la fachada, calle que pasa en vaguada): se mira también el terreno a lo largo de las paredes pegadas a una
+       calzada, no solo en los vértices (antes quedaba un zócalo liso de hasta 1,5 m entre la calle y los escaparates) */
+    let hs=hn;if(b.kind!==6)for(let i=0,n=b.p.length/2;i<n;i++){const ax=b.p[i*2],az=b.p[i*2+1],j=(i+1)%n,cx=b.p[j*2],cz=b.p[j*2+1],L=Math.hypot(cx-ax,cz-az);
+      for(let s=1.5;s<L-.5;s+=1.5){const x=ax+(cx-ax)*s/L,z=az+(cz-az)*s/L,y=H(x,z);if(y<hs-.05){const rn=roadNear(x,z,0,7,false);if(rn&&rn.d<2.5)hs=y}}}
+    if(hs<hn-.05&&hn>hx-2.2){const nb=Math.max(hs,hx-2.2);PCALLE++;PCMAX=Math.max(PCMAX,hn-nb);PCP.push([Math.round((b.x0+b.x1)/2),Math.round((b.z0+b.z1)/2),+(hn-nb).toFixed(2)])}
+    b._B=Math.max(hs,hx-2.2);
     /* bajos comerciales en ladera (locales a pie de calle): el suelo de la tienda va a la cota de la acera baja y la parte de atrás queda metida en el cerro,
        con la cubierta a la altura de la calle alta (antes el edificio se subía hasta 2,2 m y los escaparates quedaban sobre un zócalo) */
     if(hx-hn>1&&hx-hn<=8&&b.kind===3&&b.lv<=3&&((b.area<1800&&b.lv<=2)||b.use===42)){let lx=0,lz=0;for(let i=0;i<b.p.length;i+=2)if(H(b.p[i],b.p[i+1])===hn){lx=b.p[i];lz=b.p[i+1]}
@@ -2088,6 +2095,7 @@ let SHOPUP=0;function buildBuildings(webgl2){
       const ru=roadNear(ux,uz,0,7,false),rl=roadNear(lx,lz,0,7,false);if(ru&&ru.d<6&&(!rl||rl.d>ru.d+3)){b._B=hx-.05;b.frontUp=1;SHOPUP++}}
     // edificios del muelle: la planta baja a la cota del muelle aunque por detrás se metan en la ladera (como los reales, adosados al cerro)
     if(PMASK&&hn<=PDECK+.05&&portBld((b.x0+b.x1)/2,(b.z0+b.z1)/2))b._B=PDECK;b._top=b._B+b.h}
+  console.log('env planta calle',PCALLE,+PCMAX.toFixed(2),JSON.stringify(PCP.sort((a,b)=>b[2]-a[2]).slice(0,8)));
   /* tramos de pared compartidos con el edificio de al lado (medianeras): no se dibujan hasta la altura del vecino.
      Dos caras en el mismo plano se pelean por pintarse y eso daba los parpadeos de textura y de sombra */
   let onx=0,onz=0;const cover=(b,a,c)=>{const L=Math.hypot(c[0]-a[0],c[1]-a[1]),dx=(c[0]-a[0])/L,dz=(c[1]-a[1])/L,out=[];const gx0=clamp(Math.floor((Math.min(a[0],c[0])-1)/GC),0,GWc-1),gx1=clamp(Math.floor((Math.max(a[0],c[0])+1)/GC),0,GWc-1),gz0=clamp(Math.floor((Math.min(a[1],c[1])-1)/GC),0,GHc-1),gz1=clamp(Math.floor((Math.max(a[1],c[1])+1)/GC),0,GHc-1);const seen=new Set();
@@ -2431,7 +2439,7 @@ function buildStreetLife(){
           if(ok){if(!run)run={pts:[],style:Math.floor(R()*4),gate:4+R()*8};run.pts.push([x,z,nx,nz]);if(run.pts.length>=run.gate){flush();u+=0}}else flush()}}
       flush()}}
   // muro de contención al fondo de las calles sin salida que acaban contra una ladera entre fachadas (antes el talud de tierra asomaba como un montículo)
-  const ends=[];let nDrop=0;const DROPS=[];
+  const ends=[];let nDrop=0;const ENDFAC=[];const DROPS=[];
   for(const r of WD.roads){const cls=r[0];if(cls<3||cls>4||r[4]===1||r[4]===3||r[4]===4)continue;const m=(r.length-5)/2;if(m<2)continue;const hw=r[1]*K/2,walkW=2.4;
     for(const e of [0,1]){const i=e?m-1:0,j=e?m-2:1;if((nodes.get(r[5+i*2]+','+r[6+i*2])||0)>1)continue;
       const te=r._te&&r._te[e],ex=te?te[0]:r[5+i*2]*K,ez=te?te[1]:r[6+i*2]*K,px=te?te[2]:r[5+j*2]*K,pz=te?te[3]:r[6+j*2]*K,L=Math.hypot(ex-px,ez-pz);if(L<2)continue;const dx=(ex-px)/L,dz=(ez-pz)/L,nx=-dz,nz=dx;
@@ -2443,6 +2451,9 @@ function buildStreetLife(){
       if(up-y0<1.2&&!drop)continue;
       let nb=0;for(const s of [-1,1]){let hit=false;for(const a of [1,-2,-5,-8])for(let d=-2;d<=12&&!hit;d+=1)if(houseAt(ex+nx*s*(hw+walkW+d)+dx*a,ez+nz*s*(hw+walkW+d)+dz*a))hit=true;if(hit)nb++}
       if(nb<2)continue;// solo entre fachadas
+      /* la calle muere contra la fachada de un edificio (a menos de 5 m por delante en todo el ancho de la calzada): la pared del edificio ya cierra el fondo; el muro blanco liso
+         quedaba delante de los escaparates cruzando la calzada (Calle Medina Azahara, 1416,2600) */
+      if(!drop){let fac=true;for(const o of [-hw*.8,0,hw*.8]){let hit=false;for(let t=1;t<=5&&!hit;t+=1)if(houseAt(ex+dx*t+nx*o,ez+dz*t+nz*o))hit=true;if(!hit){fac=false;break}}if(fac){ENDFAC.push([Math.round(ex),Math.round(ez),+dx.toFixed(2),+dz.toFixed(2)]);continue}}
       let t0=.6;if(drop){t0=hw+.3;for(let t=.5;t<=hw+4;t+=.5){if(H(ex+dx*t,ez+dz*t)<y0-.6){t0=Math.max(.6,t-.5);break}}}// el pretil en la arista donde empieza a caer el eje
       const o=hw+walkW+.4,ax=ex+dx*t0-nx*o,az=ez+dz*t0-nz*o,bx=ex+dx*t0+nx*o,bz=ez+dz*t0+nz*o;
       let lo=1e9;for(let k=0;k<=8;k++)lo=Math.min(lo,H(ax+(bx-ax)*k/8,az+(bz-az)*k/8));
@@ -2480,7 +2491,7 @@ function buildStreetLife(){
   const hc=hedges.map(()=>new THREE.Color(hedgeC[Math.floor(R()*3)]));
   plants(5,hedges);
   instanced(mergeParts([[new THREE.IcosahedronGeometry(.7,0),0,0,0,0,0,0,1.4,.7,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.5,0),.7,-.35,.2,0,0,0,1,1.2,.8,'#ffffff'],[new THREE.IcosahedronGeometry(.35,0),-.6,-.5,.1,0,0,0,1,1.4,.8,'#3f6b2e']]),new THREE.MeshLambertMaterial({vertexColors:true}),flowers,flC);
-  return{cars:cars.length,walls:walls.length,ends:ends.length,pretiles:nDrop,pos:DROPS}}
+  console.log('env remates contra fachada',ENDFAC.length,JSON.stringify(ENDFAC));return{cars:cars.length,walls:walls.length,ends:ends.length,pretiles:nDrop,pos:DROPS}}
 
 /* ---- vegetación mediterránea: adelfas, pinos carrasco y matorral seco en las lomas ---- */
 function buildNature(){const R=lcg(99);const vc=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -3945,7 +3956,15 @@ function strPrep(){if(STR.prepped)return;STR.prepped=true;const conn=new Map();
           const s=st.S[i]+(st.S[i+1]-st.S[i])*t,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(s<3||s>st.L-3)continue;const y=st.hA+(st.hB-st.hA)*s/st.L;st.over=true;if(y-6.4>.8||H(x,z)>y-1)(r.under||(r.under=[])).push({x,z,y:Math.max(.8,y-6.4),st})}}}}
   // puentes que en el terreno real no tienen gálibo (tablero a ras o por debajo del suelo): calle normal a ras de suelo
   STR.list=STR.list.filter(st=>{if(st.kind!=='b')return true;const P=st.P,n=P.length/2;let gap=0;for(let i=0;i<n;i+=3){const y=st.hA+(st.hB-st.hA)*st.S[i]/st.L;gap=Math.max(gap,y-H(P[i*2],P[i*2+1]))}let low=1e9;for(let i=0;i<n;i+=3){const y=st.hA+(st.hB-st.hA)*st.S[i]/st.L;low=Math.min(low,y-H(P[i*2],P[i*2+1]))}
-    const ok=st.over?(st.L>=40&&low>-.6):gap>=3;if(!ok){st.r[4]=0;return false}return true});
+    const ok=st.over?(st.L>=40&&low>-.6):gap>=3;st.gap=gap;st.low=low;if(!ok){st.drop=true;return true}return true});
+  /* calzadas gemelas de un viaducto (una por sentido, ramales paralelos): si una se queda como puente, las paralelas que en OSM también son puente
+     y solo fallan por gálibo (rambla poco honda) siguen siendo puente, en vez de un terraplén de tierra pegado a las pilas del tablero vecino */
+  {const kept=STR.list.filter(s=>s.kind==='b'&&!s.drop);let tw=0;const dP=(Q,x,z)=>{let d=1e9;for(let i=0;i<Q.length-2;i+=2)d=Math.min(d,distSeg(x,z,Q[i],Q[i+1],Q[i+2],Q[i+3]));return d};
+    for(const st of STR.list){if(!st.drop||st.over||st.L<20||st.gap<1.5||st.low<-.6)continue;const P=st.P,n=P.length/2,tx=P[n*2-2]-P[0],tz=P[n*2-1]-P[1],tl=Math.hypot(tx,tz)||1;
+      for(const B of kept){const m=B.P.length/2,bx=B.P[m*2-2]-B.P[0],bz=B.P[m*2-1]-B.P[1],bl=Math.hypot(bx,bz)||1;if(Math.abs(tx*bx+tz*bz)/(tl*bl)<.94)continue;
+        let ok=true;for(let i=0;i<n;i+=2)if(dP(B.P,P[i*2],P[i*2+1])>26){ok=false;break}if(ok){st.drop=false;tw++;break}}}
+    STR.twinKept=tw}
+  STR.list=STR.list.filter(st=>{if(st.drop){st.r[4]=0;return false}return true});
   const keep=new Set(STR.list);for(const r of WD.roads)if(r.under)r.under=r.under.filter(u=>keep.has(u.st));}
 function clearUnder(st,hA,hB){const P=st.P,n=P.length/2,h=TG.h,nx=TG.nx,nz=TG.nz,R=st.hw+1.5;
   for(let i=0;i<n-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3],dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;const x0=Math.max(0,Math.floor((Math.min(ax,bx)-R)/GS)),x1=Math.min(nx-1,Math.ceil((Math.max(ax,bx)+R)/GS)),z0=Math.max(0,Math.floor((Math.min(az,bz)-R)/GS)),z1=Math.min(nz-1,Math.ceil((Math.max(az,bz)+R)/GS));
@@ -3957,9 +3976,18 @@ function strFinish(){// tras ajustar el terreno: alturas definitivas de los extr
   const n0=STR.list.length;STR.list=STR.list.filter(st=>{if(st.kind!=='b')return true;const P=st.P,n=P.length/2,hA=H(P[0],P[1]),hB=H(P[n*2-2],P[n*2-1]);let clr=false;for(let i=0;i<n;i++){const y=hA+(hB-hA)*st.S[i]/st.L;const ab=Math.min(st.S[i],st.L-st.S[i])<8;// junto a los estribos el tablero ya va pegado al suelo: se tolera más
         const g=y-H(P[i*2],P[i*2+1]);if(g<(ab?-1.5:-.6)){if(!ab&&st.over&&g>-4){clr=true;continue}st.r[4]=0;return false}}if(clr)clearUnder(st,hA,hB);return true});
   const removed=n0-STR.list.length;if(removed){const keep=new Set(STR.list);for(const r of WD.roads)if(r.under)r.under=r.under.filter(u=>keep.has(u.st));return removed}
-  for(const st of STR.list){const P=st.P,n=P.length/2;if(st.kind!=='p'){st.hA=H(P[0],P[1]);st.hB=H(P[n*2-2],P[n*2-1])}else st.hA=H(P[0],P[1]);
+  for(const st of STR.list){const P=st.P,n=P.length/2;if(st.kind!=='p'){st.hA=H(P[0],P[1]);st.hB=H(P[n*2-2],P[n*2-1])}else st.hA=H(P[0],P[1]);if(st.kind==='b')strEndCap(st);
     for(let i=0;i<n-1;i++){const x0=Math.min(P[i*2],P[i*2+2])-st.hw-2,x1=Math.max(P[i*2],P[i*2+2])+st.hw+2,z0=Math.min(P[i*2+1],P[i*2+3])-st.hw-2,z1=Math.max(P[i*2+1],P[i*2+3])+st.hw+2;
       for(let gz=Math.floor(z0/16);gz<=Math.floor(z1/16);gz++)for(let gx=Math.floor(x0/16);gx<=Math.floor(x1/16);gx++){const k=gz*1000+gx;let l=STR.grid.get(k);if(!l)STR.grid.set(k,l=[]);l.push([st,i])}}}strTwins();STR.ready=true}
+/* junto a los estribos el tablero va casi a ras de suelo y su altura sale del terreno en el eje: con ladera de través, los nodos de la rejilla bajo las esquinas
+   quedaban por encima del tablero y la tierra asomaba sobre el asfalto (el final del puente se veía en punta). Se dejan 12 cm bajo el tablero en sus primeros/últimos
+   10 m y en los 3 m de junta con la calle que sigue */
+function strEndCap(st){const P=st.P,n=P.length/2,h=TG.h,nx=TG.nx,nz=TG.nz,R=st.hw+1.5;let c=0,mx=0;
+  for(const k of [0,n-1]){const k2=k===0?Math.min(n-1,5):Math.max(0,n-6);let ix=P[k2*2]-P[k*2],iz=P[k2*2+1]-P[k*2+1];const L=Math.hypot(ix,iz)||1;ix/=L;iz/=L;const ex=P[k*2],ez=P[k*2+1],s0=k===0?0:st.L,sg=k===0?1:-1;
+    const x0=Math.max(0,Math.floor((ex-16)/GS)),x1=Math.min(nx-1,Math.ceil((ex+16)/GS)),z0=Math.max(0,Math.floor((ez-16)/GS)),z1=Math.min(nz-1,Math.ceil((ez+16)/GS));
+    for(let gz=z0;gz<=z1;gz++)for(let gx=x0;gx<=x1;gx++){const q=gz*nx+gx;if(h[q]<0)continue;const x=gx*GS,z=gz*GS,a=(x-ex)*ix+(z-ez)*iz,l=Math.abs((x-ex)*-iz+(z-ez)*ix);if(a<-5||a>10||l>R)continue;
+      const y=strY(st,s0+sg*clamp(a,0,st.L))-.12;if(h[q]>y){mx=Math.max(mx,h[q]-y);h[q]=y;c++}}}
+  STR.capN=(STR.capN||0)+c;STR.capMax=Math.max(STR.capMax||0,mx)}
 /* puentes gemelos (una calzada por sentido, como el de Carlos III sobre la rambla junto a El Parador):
    un único tablero continuo entre ambas calzadas con mediana de hormigón, sin pretiles solapados en medio */
 function strTwins(){const B=STR.list.filter(s=>s.kind==='b');for(const st of B){st.inSd=0;st.inO=0;st.med=false}
@@ -4064,7 +4092,7 @@ function buildStructures(){const C=SGB(),A=SGB(),M=SGB(),Lt=SGB(),D=SGB();const 
   // líneas en el tablero
   const ln=RB();for(const st of STR.list){if(st.kind==='p')continue;const P=st.P;const hR=st.inSd===1?Math.min(st.hw,st.inO-.35):st.hw,hL=st.inSd===-1?Math.min(st.hw,st.inO-.35):st.hw;ribbon(ln,P,.07,hR-.35,.14,4,false);ribbon(ln,P,.07,-(hL-.35),.14,4,false)}
   if(ln.i.length){for(let i=0;i<ln.p.length;i+=3)ln.p[i+1]=GH(ln.p[i],ln.p[i+2])+.08;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ln.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(ln.u,2));g.setIndex(ln.i);g.computeVertexNormals();const m=new THREE.Mesh(g,roadMat({map:TX.solid}));m.renderOrder=4;m.frustumCulled=false;scene.add(m)}
-  return{n:STR.list.length,abut,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
+  return{n:STR.list.length,tw:STR.twinKept||0,cap:[STR.capN||0,+(STR.capMax||0).toFixed(2)],abut,b:STR.list.filter(s=>s.kind==='b').length,t:STR.list.filter(s=>s.kind==='t').length,p:STR.list.filter(s=>s.kind==='p').length,pil}}
 /* ¿el punto está libre de calzadas (de coches)? para farolas, señales y mobiliario */
 let _RCG=null;
 function roadFree(x,z,m){if(!_RCG){_RCG=new Map();for(const rp of ROADPATHS){if(rp.cls>5||rp.cls===4.5)continue;const P=rp.P;for(let i=0;i<P.length-2;i+=2){const x0=Math.min(P[i],P[i+2])-rp.hw-2,x1=Math.max(P[i],P[i+2])+rp.hw+2,z0=Math.min(P[i+1],P[i+3])-rp.hw-2,z1=Math.max(P[i+1],P[i+3])+rp.hw+2;
@@ -4804,7 +4832,7 @@ function buildPublic(){const vc=new THREE.MeshLambertMaterial({vertexColors:true
 /* ============ «REPORTAR FALLO»: el jugador marca un fallo del mapa y queda en la cola de los bots ============
    se guarda en Firebase (fh/bugs) con la posición exacta, la orientación, una nota y una miniatura de la pantalla;
    el bot Inspector la recoge en su siguiente turno y el Mecánico la arregla */
-const BUILD_ID='20261229-0527';
+const BUILD_ID='20261231-0524';
 function bugShot(){try{renderer.render(scene,camera);const s=renderer.domElement,c=cvs(384,Math.round(384*s.height/s.width)),g=c.getContext('2d');g.drawImage(s,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}catch(e){return''}}
 function bugQueue(r){let q=[];try{q=JSON.parse(localStorage.getItem('fhBugsQ')||'[]')}catch(e){}if(r)q.push(r);q=q.slice(-10);try{localStorage.setItem('fhBugsQ',JSON.stringify(q))}catch(e){}return q}
 /* el informe va en fh/bugs (ligero, lo leen los bots) y la miniatura aparte en fh/bugimg/<id> */
