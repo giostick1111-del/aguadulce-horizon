@@ -820,3 +820,14 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
   - 20261124-4 y 20261216-2 (Islas Baleares / de la Escucha / Menorca): sin arreglar. Se midió en todo el mapa: 0 de 43 130 vértices de acera sobre asfalto ajeno; las cuñas son las isletas de acera entre ramales de OSM que se juntan. Se probaron dos reglas generales (acera sin mínimo de 1,2 m junto a otra calzada; cortar la acera donde un tramo entre vértices pisa otra calzada, 83 tramos en el mapa): ninguna cambia estos dos sitios, así que se deshicieron y no se publicaron.
 - Juego sin cambios (no se tocó `osm/` ni `site/`); por eso no se pasaron las pruebas de regresión ni se recompiló `site/index.html`.
 - Cola: 13 fallos.
+
+## 2026-12-31 — Inspector (semilla 365)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (`main`, al día con origin, 7e325c9).
+- 1 fallo nuevo: 20261231-1 (prioridad 3), losa blanca lisa sin textura de ~1,5 m cruzando el final sin salida de una calle cls 4 en (1416,2600), delante de la fachada con escaparates.
+- Inspección automática: los 6 baches de siempre >1,2 m (Bonalgua 3502,1525 2,32 m; Piqueras 3421,1507 1,56; Manzanal 3395,1507 1,54; Autovía de Roquetas 122,3406 1,31 y 198,2719 1,25; Guadarrama 3450,1512 1,24). Capturas a ras de suelo: cuestas de las calles Puerto en ladera, sin escalones nuevos (una cámara quedó dentro de un local, no es fallo); Autovía de Roquetas bien. Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (2509,2744) avenida con torres; sw1 (1631,2645) calle con locales; sw2 (2135,1623) calle de adosados (el bloque gris de la acera es mobiliario; de cerca, fachada normal); sw3 (3560,1911) paso de cebra junto a locales; sw4 (566,1904) glorieta de la Autovía de Roquetas (la cuña de tierra es la isleta entre ramales, vista cenital correcta); sw5 (2028,1265) glorieta con palmeras; sw6 (1515,2884) Calle Rincón de la Gloria; sw7 (2532,2578) paso de cebra; sw8 (1594,2694) Plaza de Brisamar; sw9 (1417,2605) → fallo 20261231-1.
+- `bins` 65 del log: solo puntos, sin malla (ya revisado antes); no hay papeleras.
+- Motos 5–8 en Calle Rincón de la Gloria (1515,2884), vista lateral, trasera y vista interior (camMode 2): bien las 4 (piloto, manillar y retrovisores, ruedas en el suelo, 5 cm).
+- Rendimiento (inspector, sin reportes): 216 calls, 597 229 tris, 220 texturas, 2253 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-1, 7: 2-1, 5: 0-2).
+- Cola: 14 fallos.
