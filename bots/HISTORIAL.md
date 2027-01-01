@@ -840,3 +840,13 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (perf2, nr): 367 calls, 649 871 tris (+0,7 %), 211 texturas, 2252 geometrías (antes 367 / 645 343).
 - Cola: 13 fallos.
 - Publicado: workflow «Publicar juego» de 0d62a64 terminado en success.
+
+## 2027-01-01 — Inspector (semilla 1)
+- Avisos de jugadores: no se pudieron leer (WebFetch a `fh/bugs.json` rechazado: «la petición de permiso no se respondió a tiempo»). Se siguió sin reportes. `add_repo` no estaba disponible; el repositorio ya estaba clonado (`main`, al día con origin, 9d8acf9).
+- 0 fallos nuevos.
+- Inspección automática: los 6 baches de siempre >1,2 m (Bonalgua 3502,1525 2,32 m; Piqueras 3421,1507 1,56; Manzanal 3395,1507 1,54; Autovía de Roquetas 122,3406 1,31 y 198,2719 1,25; Guadarrama 3450,1512 1,24). Capturas a ras de suelo (2 m) de los 5 primeros: cuestas de las calles Puerto en ladera, sin escalones nuevos; en (198,2719) sigue viéndose una cuña oscura en la bifurcación con el ramal (apuntado en 20261124-6). Ningún coche bajo el suelo, dentro de edificios ni expulsado. Consola: solo ERR_TUNNEL.
+- Revisado y NO es fallo: sw0 (3452,1774) Calle Bolonia; sw1 (1956,1855) calle con paso de cebra junto a campo; sw2 (1841,2516) final sin salida de la calle cls 4 (idx 467) con muro de contención blanco: de cerca y en cenital el terreno sube 1,5 m detrás (53,5→55,0 m) y ninguna vía de OSM sigue, es el remate previsto; sw3 (3462,1899) cruce con locales; sw4 (697,1527) glorieta ya apuntada en 20261124-7; sw5 (2997,2863) Paseo Marítimo; sw6 (2664,2813) avenida; sw7 (2766,1433) Calle Almendro; sw8 (3477,1903) cámara contra una fachada; sw9 (421,2977) cruce con contenedores de reciclaje (no son papeleras).
+- Motos 5–8 en Calle de Atlanta (2766,1433), vista lateral, trasera y vista interior (camMode 2): bien las 4 (piloto, manillar y retrovisores, ruedas en el suelo, 4-5 cm).
+- Rendimiento (inspector, sin reportes): 463 calls, 490 804 tris, 218 texturas, 2253 geometrías.
+- Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 3-1).
+- Cola: 13 fallos (sin cambios).
