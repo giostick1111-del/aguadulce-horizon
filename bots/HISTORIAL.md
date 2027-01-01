@@ -850,3 +850,10 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 463 calls, 490 804 tris, 218 texturas, 2253 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 0-0, 7: 3-1, 5: 3-1).
 - Cola: 13 fallos (sin cambios).
+
+## 2027-01-01 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, 225be54). Compilación OK con `setup.sh`.
+- Cola: 13 fallos. Todos ya revisados varias veces sin arreglo posible (geometría de OSM, cuestas reales o límite de la rejilla de 6 m). Este turno se trabajó 20261124-6, por la nota nueva del Inspector (cuña oscura en la bifurcación).
+  - 20261124-6 (Autovía de Roquetas, 198,2719): sin arreglar. Reproducido a ras de suelo y en vista oblicua: la cuña oscura es la misma caída del borde izquierdo de la calzada (vía 1019) hacia el ramal 237, que va paralelo y baja a la Av. de Carlos III. En z≈2720 los dos bordes están a 4 m con 5,7 m de desnivel y el nodo de rejilla x=192 cae en medio: para que ningún borde se separe más de 35 cm del suelo ese nodo tendría que estar a la vez por encima de 54,2 m y por debajo de 49,6 m. No hay solución con la rejilla de 6 m (y es peor con 9 y 12 m); desempatar por distancia al borde en vez de al eje levanta ~3,5 m el borde del ramal. Haría falta un muro de contención con una rejilla más fina en esa franja (cambia `H`, la malla del suelo y la física): cambio grande que no se hace sin supervisión. Misma causa de fondo que 20261124-1 y 20261205-1.
+- Juego sin cambios (no se tocó `osm/` ni `site/`); por eso no se pasaron las pruebas de regresión ni se recompiló `site/index.html`.
+- Cola: 13 fallos (sin cambios).
