@@ -867,3 +867,11 @@ Cada turno añade aquí una entrada (fecha, bot, qué encontró o arregló, resu
 - Rendimiento (inspector, sin reportes): 307 calls, 389 327 tris, 220 texturas, 2253 geometrías.
 - Pruebas: compilación OK; paseo-auto-nr done:true (airFr 0); autovia-auto-nr done:true (airFr 43, take 1); móvil (mobfb) `ok []`; fútbol (fb2): partidos de 11, 7 y 5 en juego (11: 1-1, 7: 3-1, 5: 4-2).
 - Cola: 13 fallos (sin cambios).
+
+## 2027-01-02 — Mecánico (turno de las 05:12)
+- `add_repo` no estaba disponible; el repositorio ya estaba clonado (HEAD suelto → `main`, al día con origin, c25cd9b). Compilación OK con `setup.sh` (solo cambia `BUILD_ID` respecto a `site/index.html`).
+- Cola: 13 fallos, todos ya revisados varias veces. Este turno se trabajó 20261124-7 (prioridad 3), el único que no se había vuelto a mirar desde el 11-12.
+  - 20261124-7 (glorieta de Calle Puerto de Guadarrama / Calle Genciana, 667,1486): no reproducible. Cenital a 45 y 90 m (centro 660,1500) y a ras de suelo desde (705,1495): no hay mancha de asfalto derramada; anillo con bordillo y jardín, ramales limpios. El hueco de acera exterior en el lado norte es propio de una glorieta interurbana junto a la autovía. Pasado a procesados.
+  - El resto (cuestas reales, vías de OSM pegadas, límite de la rejilla de 6 m) sigue sin arreglo posible sin un cambio grande sin supervisión; ver notas anteriores.
+- Juego sin cambios (no se tocó `osm/` ni `site/`); por eso no se pasaron las pruebas de regresión ni se publicó un juego nuevo.
+- Cola: 12 fallos.

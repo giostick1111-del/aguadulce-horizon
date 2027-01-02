@@ -1076,5 +1076,20 @@
     "fecha": "2026-12-31",
     "causa": "El «bloque blanco» era el muro de contención que se pone al fondo de las calles cls 3-4 sin salida que acaban contra una ladera entre fachadas (f3b_env.js): aquí la calle muere contra la fachada del bloque 4185 del Catastro, cuyo terreno sube detrás, y el muro liso de ~1,5 m quedaba 1,5 m delante de los escaparates cruzando la calzada. Además el bloque se apoyaba en la cota de sus esquinas (58,2 m) y no en la de la calle rebajada frente a su fachada (56,7 m), con 1 m de zócalo.",
     "arreglo": "Reglas generales: (1) no se pone el muro de fondo si por delante del final, a menos de 5 m y en todo el ancho de la calzada, hay un edificio (su fachada ya cierra la calle): 2 finales en el mapa, (1416,2600) y (1142,2548); (2) buildBuildings mira también el terreno a lo largo de las paredes pegadas a una calzada (cada 1,5 m) para la cota de la planta baja, con el tope de 2,2 m de siempre: 29 edificios, máx. 1,04 m (este), el resto ≤0,43 m."
+  },
+  {
+    "id": "20261124-7",
+    "origen": "visual",
+    "tipo": "calzada_irregular",
+    "x": 667,
+    "z": 1486,
+    "cam": null,
+    "detalle": "Calle Puerto de Guadarrama (zona oeste, cerca de la Autovía del Mediterráneo): mancha de asfalto de forma irregular, sin bordillo ni acera, que se derrama sobre el terreno en un cruce (captura al azar sw8). | 2026-12-11 Mecánico: revisado en cenital (30 y 60 m) y a ras de suelo: no se ve la mancha irregular en la glorieta; el anillo no tiene acera por fuera en el lado norte (cuña de tierra entre ramal y anillo, como 20261203-2). Se deja en la cola. | 2026-12-25 Inspector: sigue visible desde Calle Genciana (705,1504) en sw2 de la semilla 359 (asfalto de borde irregular sobre tierra sin acera a la entrada del anillo); en cenital (45 y 90 m) es la misma glorieta y el mismo hueco de acera exterior en el lado norte. No es fallo nuevo. | 2027-01-02 Mecánico: revisado en cenital (45 y 90 m, centro 660,1500) y a ras de suelo desde Calle Genciana (705,1495): no se ve ninguna mancha de asfalto derramada; el anillo tiene bordillo y jardín interior, los ramales llegan limpios. Lo único que falta es acera por fuera en el lado norte, que es correcto para una glorieta interurbana junto a la autovía (no hay peatones ni acera en OSM/ortofoto). Pasado a procesados como no reproducible.",
+    "reporte": null,
+    "prioridad": 3,
+    "estado": "no reproducible",
+    "fecha": "2027-01-02",
+    "causa": "La mancha irregular de asfalto no se reproduce (ya no se vio el 2026-12-11 ni hoy); el hueco de acera exterior es el de una glorieta interurbana sin peatones.",
+    "arreglo": "Sin cambios en el juego."
   }
 ]

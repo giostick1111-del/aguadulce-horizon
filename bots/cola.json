@@ -92,17 +92,6 @@
     "prioridad": 2
   },
   {
-    "id": "20261124-7",
-    "origen": "visual",
-    "tipo": "calzada_irregular",
-    "x": 667,
-    "z": 1486,
-    "cam": null,
-    "detalle": "Calle Puerto de Guadarrama (zona oeste, cerca de la Autovía del Mediterráneo): mancha de asfalto de forma irregular, sin bordillo ni acera, que se derrama sobre el terreno en un cruce (captura al azar sw8). | 2026-12-11 Mecánico: revisado en cenital (30 y 60 m) y a ras de suelo: no se ve la mancha irregular en la glorieta; el anillo no tiene acera por fuera en el lado norte (cuña de tierra entre ramal y anillo, como 20261203-2). Se deja en la cola. | 2026-12-25 Inspector: sigue visible desde Calle Genciana (705,1504) en sw2 de la semilla 359 (asfalto de borde irregular sobre tierra sin acera a la entrada del anillo); en cenital (45 y 90 m) es la misma glorieta y el mismo hueco de acera exterior en el lado norte. No es fallo nuevo.",
-    "reporte": null,
-    "prioridad": 3
-  },
-  {
     "id": "20261203-2",
     "origen": "visual",
     "tipo": "terreno_entre_calzadas",
